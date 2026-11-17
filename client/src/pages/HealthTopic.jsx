@@ -94,7 +94,8 @@ export default function HealthTopic() {
                   <li key={s} className="text-sm text-red-800 flex gap-2"><span>•</span><span>{s}</span></li>
                 ))}
               </ul>
-              <Link to="/vets" className="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-red-700">
+              <Link to={guide.severity === 'emergency' ? '/vets?service=emergency' : '/vets'}
+                className="inline-flex items-center gap-1.5 bg-red-600 text-white text-xs font-semibold px-3 py-2 rounded-lg hover:bg-red-700">
                 <MapPin size={13} /> Find the nearest vet
               </Link>
             </div>

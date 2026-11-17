@@ -2,17 +2,25 @@
  * Seed runner.
  *   npm run seed            → all seeds
  *   npm run seed:health     → health guidance only
+ *   npm run seed:vets       → Lahore vet clinics only
  * Uses MONGO_URI from server/.env. Safe to run repeatedly.
  */
 import { connectDB, disconnectDB } from '../config/db.js';
 import { HealthGuide } from '../models/HealthGuide.js';
 import { seedHealthGuides } from './seedHealthGuides.js';
+import { VetClinic } from '../models/VetClinic.js';
+import { seedVetClinics } from './seedVetClinics.js';
 
 const SEEDS = {
   health: async () => {
     await HealthGuide.syncIndexes();
     const r = await seedHealthGuides();
     return `Health guides: ${r.total} topics (${r.inserted} new, ${r.refreshed} refreshed, ${r.removed} removed)`;
+  },
+  vets: async () => {
+    await VetClinic.syncIndexes(); // creates the 2dsphere index used for "nearest to me"
+    const r = await seedVetClinics();
+    return `Vet clinics: ${r.total} clinics (${r.inserted} new, ${r.refreshed} refreshed, ${r.removed} removed)`;
   },
 };
 

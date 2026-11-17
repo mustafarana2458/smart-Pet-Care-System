@@ -1,0 +1,217 @@
+/**
+ * Lahore veterinary clinics, researched on 2026-11-17.
+ *
+ * Rules used to build this list:
+ *  - Only clinics found in a public source (OpenStreetMap, the clinic's/organisation's own
+ *    website, or a public listing); the source is stored with each clinic.
+ *  - Nothing is guessed: empty phones/timings/services mean "not listed in the source".
+ *  - ALL entries are `verified: false`. Call each clinic, correct the fields below, then set
+ *    `verified: true` and `lastChecked: 'YYYY-MM-DD'` and run `npm run seed`.
+ *  - Coordinates: "exact" = the clinic's own point on OpenStreetMap; "approximate" = the
+ *    area/landmark from the address (OpenStreetMap Nominatim), not the building itself.
+ *
+ * Excluded during research:
+ *  - "Surraya Azeem Waqf Hospital": tagged as veterinary on OpenStreetMap but it is a hospital for people.
+ *  - "Richmond Crawford Veterinary Hospital": one blog lists it under Lahore, but it is in Karachi.
+ *  - Two OpenStreetMap entries that are only a person's name with a personal email ("Dr.Yasir", "Dr kashif").
+ *  - Several "clinic" websites hosted on free app-builder domains that could not be confirmed as real businesses.
+ *
+ * Coordinates are [longitude, latitude].
+ */
+
+const OSM = (type, id) => ({ label: 'OpenStreetMap', url: `https://www.openstreetmap.org/${type}/${id}` });
+const base = { city: 'Lahore', verified: false, lastChecked: null, notes: '' };
+
+const PETXPRESS = {
+  phones: ['+92 305 8883494'],
+  timings: 'Open 24/7 (as advertised)',
+  open24h: true,
+  services: ['emergency', 'surgery', 'vaccination', 'laboratory', 'xray_ultrasound'],
+  locationPrecision: 'approximate',
+  source: { label: 'PetXpress website (branches)', url: 'https://www.petxpress.pk/' },
+  osmData: false,
+};
+
+export const vetClinics = [
+  {
+    ...base,
+    slug: 'uvas-pet-centre',
+    name: 'UVAS Pet Centre (University of Veterinary and Animal Sciences)',
+    area: 'City Campus, Outfall Road',
+    address: 'UVAS City Campus, Syed Abdul Qadir Jillani (Outfall) Road, Lahore',
+    phones: ['+92 42 99211374', '+92 42 99211449'],
+    timings: '',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.2996, 31.57493] },
+    locationPrecision: 'approximate',
+    source: { label: 'UVAS website', url: 'https://uvas.edu.pk/academics/faculties/FVS/Dept-Veterinary-Medicine/Services.htm' },
+    osmData: false,
+    notes: 'University teaching hospital (founded 1882 as a dog hospital). Phone numbers are the university’s main lines; ask for the Pet Centre.',
+  },
+  {
+    ...base,
+    slug: 'round-lake-animal-hospital',
+    name: 'Round Lake Animal Hospital',
+    area: 'DHA Phase 6',
+    address: 'Phase-6 Ext 2, Sector E, DHA, Lahore 54792',
+    phones: ['+92 42 111 500 600', '+92 314 6397211'],
+    timings: '',
+    open24h: false,
+    services: ['surgery', 'vaccination', 'laboratory', 'xray_ultrasound', 'boarding', 'grooming'],
+    location: { type: 'Point', coordinates: [74.45108, 31.47163] },
+    locationPrecision: 'approximate',
+    source: { label: 'DHA Lahore website', url: 'https://dhalahore.org/round-lake-animal-hospital/' },
+    osmData: false,
+    notes: 'Also lists dental care, laser treatment, microchipping, training and a pet shop. Website: roundlakeanimalhospital.com.pk',
+  },
+  {
+    ...base,
+    ...PETXPRESS,
+    slug: 'petxpress-dha-phase-3',
+    name: 'PetXpress Veterinary Complex: DHA',
+    area: 'DHA Phase 3',
+    address: '80 Y Block, Commercial Area, DHA Phase 3, Lahore Cantt',
+    location: { type: 'Point', coordinates: [74.37739, 31.474] },
+    notes: 'Phone is the PetXpress 24/7 helpline shared by all branches.',
+  },
+  {
+    ...base,
+    ...PETXPRESS,
+    slug: 'petxpress-uvas',
+    name: 'PetXpress Veterinary Complex: Outfall Road (opposite UVAS)',
+    area: 'Outfall Road',
+    address: '16/2 Outfall Road, opposite UVAS, Lahore',
+    location: { type: 'Point', coordinates: [74.2990, 31.5745] },
+    notes: 'Phone is the PetXpress 24/7 helpline shared by all branches. Location placed opposite the UVAS campus.',
+  },
+  {
+    ...base,
+    ...PETXPRESS,
+    slug: 'petxpress-gt-road',
+    name: 'PetXpress Veterinary Complex: GT Road (UET)',
+    area: 'GT Road, near UET',
+    address: 'Near UET Orange Line Station, GT Road, Lahore',
+    location: { type: 'Point', coordinates: [74.36074, 31.57732] },
+    notes: 'Phone is the PetXpress 24/7 helpline shared by all branches.',
+  },
+  {
+    ...base,
+    ...PETXPRESS,
+    slug: 'petxpress-lake-city',
+    name: 'PetXpress Veterinary Complex: Lake City',
+    area: 'Lake City',
+    address: 'Pine Avenue, Eden Lane Villas 2, Lake City, Lahore',
+    location: { type: 'Point', coordinates: [74.25268, 31.35361] },
+    notes: 'Phone is the PetXpress 24/7 helpline shared by all branches.',
+  },
+  {
+    ...base,
+    slug: 'lahore-pets-daycare-hospital',
+    name: 'Lahore Pets Daycare & Hospital',
+    area: 'Model Town',
+    address: 'Shop 65, Bank Square Market, C-Block, Model Town, Lahore',
+    phones: [],
+    timings: '24/7 (according to the listing)',
+    open24h: true,
+    services: [],
+    location: { type: 'Point', coordinates: [74.3245, 31.4835] },
+    locationPrecision: 'approximate',
+    source: { label: 'InstaCare listing', url: 'https://instacare.pk/hospitals/lahore/model-town/lahore-pets-hospital' },
+    osmData: false,
+    notes: 'The listing only shows the booking platform’s phone number, so no clinic phone is listed.',
+  },
+  {
+    ...base,
+    slug: 'asim-pets-clinic-model-town',
+    name: 'Asim Pets Clinic',
+    area: 'Model Town',
+    address: 'Circular Road, Model Town, Lahore',
+    phones: [],
+    timings: '',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.325223, 31.48836] },
+    locationPrecision: 'exact',
+    source: OSM('node', 5263454896),
+    osmData: true,
+    notes: 'A 2016 newspaper article also mentions branches in Faisal Town and DHA.',
+  },
+  {
+    ...base,
+    slug: 'saad-pet-clinic',
+    name: 'Saad Pet Clinic',
+    area: 'DHA (near Fort Villas)',
+    address: 'DHA, Lahore (exact street not listed)',
+    phones: ['+92 324 4720275'],
+    timings: 'Mon–Sat 12:00–22:00, Sun 12:00–18:00',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.390292, 31.470334] },
+    locationPrecision: 'exact',
+    source: OSM('node', 9833908773),
+    osmData: true,
+  },
+  {
+    ...base,
+    slug: 'zia-veterinary-clinic',
+    name: 'Zia Veterinary Clinic',
+    area: 'DHA Phase 1',
+    address: 'First floor, Sector G Commercial, DHA Phase 1, Lahore',
+    phones: [],
+    timings: '',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.394313, 31.483694] },
+    locationPrecision: 'exact',
+    source: OSM('way', 545158238),
+    osmData: true,
+  },
+  {
+    ...base,
+    slug: 'jamshed-pets-hospital',
+    name: 'Jamshed Pets Hospital',
+    area: 'DHA Phase 1',
+    address: 'First floor, Sector D Commercial, DHA Phase 1, Lahore',
+    phones: [],
+    timings: '',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.391265, 31.484837] },
+    locationPrecision: 'exact',
+    source: OSM('way', 545994890),
+    osmData: true,
+  },
+  {
+    ...base,
+    slug: 'saleem-veterinary-clinic',
+    name: 'Saleem Veterinary Clinic',
+    area: 'Multan Road (near Awan Town)',
+    address: '8 km Multan Road, Lahore 54786',
+    phones: ['+92 345 4743353'],
+    timings: '',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.274282, 31.513046] },
+    locationPrecision: 'exact',
+    source: OSM('node', 3686417823),
+    osmData: true,
+    notes: 'OpenStreetMap lists two different timings for this clinic, so none are shown. Please confirm by phone.',
+  },
+  {
+    ...base,
+    slug: 'govt-veterinary-hospital-manhala',
+    name: 'Government Veterinary Hospital Manhala',
+    area: 'Manhala',
+    address: 'Masoor Pati, Manhala, Lahore',
+    phones: [],
+    timings: '',
+    open24h: false,
+    services: [],
+    location: { type: 'Point', coordinates: [74.538882, 31.52518] },
+    locationPrecision: 'exact',
+    source: OSM('node', 13479137012),
+    osmData: true,
+    notes: 'Government (Livestock Department) veterinary hospital.',
+  },
+];

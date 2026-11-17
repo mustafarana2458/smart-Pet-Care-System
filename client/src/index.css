@@ -144,3 +144,26 @@
 @keyframes growBar {
   from { width: 0; }
 }
+
+/* Vet Locator map pins (drawn with CSS so they also work offline) */
+.vet-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--dark);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.vet-pin > span {
+  transform: rotate(45deg);
+  font-size: 14px;
+  line-height: 1;
+}
+.vet-pin--selected {
+  background: #dc2626;
+  transform: rotate(-45deg) scale(1.2);
+}
