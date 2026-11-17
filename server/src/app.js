@@ -9,6 +9,7 @@ import { env } from './config/env.js';
 import apiRoutes from './routes/index.js';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import { HttpError } from './utils/httpError.js';
+import { UPLOAD_ROOT, PUBLIC_PREFIX } from './services/storage/localStorage.js';
 
 export function createApp() {
   const app = express();
@@ -29,6 +30,14 @@ export function createApp() {
   );
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
+
+  // Uploaded images (local storage driver). File names are random UUIDs, so URLs are
+  // unguessable; `fallthrough: false` returns 404 for missing files instead of hitting routes.
+  app.use(
+    PUBLIC_PREFIX,
+    helmet.crossOriginResourcePolicy({ policy: 'cross-origin' }), // allow <img> from the client's origin
+    express.static(UPLOAD_ROOT, { fallthrough: false, index: false, dotfiles: 'deny', maxAge: '7d' })
+  );
 
   app.use('/api', apiRoutes);
 

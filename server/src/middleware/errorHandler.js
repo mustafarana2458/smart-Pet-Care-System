@@ -16,6 +16,14 @@ export function errorHandler(err, _req, res, _next) {
     return res.status(err.status).json({ message: err.message, ...(err.details || {}) });
   }
 
+  // Static file errors from express.static: missing file (404) or blocked path (403)
+  if (err?.status === 404 || err?.statusCode === 404) {
+    return res.status(404).json({ message: 'File not found.' });
+  }
+  if (err?.status === 403 || err?.statusCode === 403) {
+    return res.status(403).json({ message: 'Forbidden.' });
+  }
+
   // Malformed JSON body
   if (err?.type === 'entity.parse.failed') {
     return res.status(400).json({ message: 'Invalid JSON in request body.' });

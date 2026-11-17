@@ -69,7 +69,7 @@ export default function BreedDetection() {
               <Camera size={15}/> Take Photo
             </button>
           </div>
-          <p className="text-xs text-text-muted mt-5">Supported: JPG, PNG, HEIC · Max 10 MB</p>
+          <p className="text-xs text-text-muted mt-5">Supported: JPG, PNG, WebP · Max 5 MB</p>
           <input ref={fileRef} type="file" accept="image/*" className="hidden"
             onChange={e=>handleFile(e.target.files[0])} />
         </div>

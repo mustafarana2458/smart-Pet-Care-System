@@ -15,13 +15,15 @@ export class ApiError extends Error {
 }
 
 async function request(method, path, body) {
+  // FormData (file uploads) is sent as multipart; the browser sets the boundary header itself.
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData
   let res
   try {
     res = await fetch(`${BASE_URL}${path}`, {
       method,
       credentials: 'include',
-      headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      headers: body !== undefined && !isForm ? { 'Content-Type': 'application/json' } : undefined,
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, 'Cannot reach the server. Check your connection and that the API is running.')
@@ -33,6 +35,17 @@ async function request(method, path, body) {
     throw new ApiError(res.status, data.message || fallback, data.errors || {})
   }
   return data
+}
+
+/**
+ * Turn a file URL returned by the API (e.g. "/api/uploads/pets/x.jpg") into one the browser
+ * can load. Relative URLs work as-is when the API is same-origin (dev proxy); if VITE_API_URL
+ * points to another domain, the API's origin is prefixed.
+ */
+export function assetUrl(url) {
+  if (!url) return null
+  if (/^https?:\/\//i.test(url) || !/^https?:\/\//i.test(BASE_URL)) return url
+  return new URL(url, BASE_URL).toString()
 }
 
 export const http = {

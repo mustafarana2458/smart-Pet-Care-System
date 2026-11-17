@@ -32,6 +32,14 @@ const schema = z.object({
     .default('false')
     .transform((v) => v === 'true'),
   COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+
+  // File storage for uploaded images. Only "local" exists for now; a cloud driver
+  // (e.g. Cloudinary/S3) can be added in services/storage without touching controllers.
+  STORAGE_DRIVER: z.enum(['local']).default('local'),
+  // Folder for the local driver (relative paths are resolved from the server/ folder)
+  UPLOAD_DIR: z.string().default('uploads'),
+  // Max upload size in megabytes
+  MAX_UPLOAD_MB: z.coerce.number().positive().max(20).default(5),
 });
 
 const parsed = schema.safeParse(process.env);
