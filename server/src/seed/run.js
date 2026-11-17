@@ -3,6 +3,7 @@
  *   npm run seed            → all seeds
  *   npm run seed:health     → health guidance only
  *   npm run seed:vets       → Lahore vet clinics only
+ *   npm run seed:breeds     → breed health profiles only
  * Uses MONGO_URI from server/.env. Safe to run repeatedly.
  */
 import { connectDB, disconnectDB } from '../config/db.js';
@@ -10,6 +11,8 @@ import { HealthGuide } from '../models/HealthGuide.js';
 import { seedHealthGuides } from './seedHealthGuides.js';
 import { VetClinic } from '../models/VetClinic.js';
 import { seedVetClinics } from './seedVetClinics.js';
+import { BreedProfile } from '../models/BreedProfile.js';
+import { seedBreeds } from './seedBreeds.js';
 
 const SEEDS = {
   health: async () => {
@@ -21,6 +24,12 @@ const SEEDS = {
     await VetClinic.syncIndexes(); // creates the 2dsphere index used for "nearest to me"
     const r = await seedVetClinics();
     return `Vet clinics: ${r.total} clinics (${r.inserted} new, ${r.refreshed} refreshed, ${r.removed} removed)`;
+  },
+  breeds: async () => {
+    await BreedProfile.syncIndexes();
+    const r = await seedBreeds();
+    const tiers = Object.entries(r.tiers).map(([t, n]) => `${n} ${t}`).join(', ');
+    return `Breed profiles: ${r.total} (${tiers}; ${r.inserted} new, ${r.refreshed} refreshed, ${r.removed} removed)`;
   },
 };
 

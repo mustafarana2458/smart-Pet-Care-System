@@ -9,6 +9,7 @@ import { predictBreed, aiStatus } from '../services/aiClient.js';
 import { storage, safeRemove } from '../services/storage/index.js';
 import { HttpError, asyncHandler } from '../utils/httpError.js';
 import { toPetFields } from './pets.controller.js';
+import { findBreedProfile } from '../services/breedMatch.js';
 
 const DETECTION_FOLDER = 'detections';
 const PET_FOLDER = 'pets';
@@ -95,7 +96,8 @@ export const applyToPet = asyncHandler(async (req, res) => {
   const pet = await Pet.findOne({ _id: petId, owner: req.user._id });
   if (!pet) throw new HttpError(404, 'Pet not found.');
 
-  pet.set({ type: detection.species, breed: detection.breed });
+  const profile = await findBreedProfile(detection.breed, detection.species);
+  pet.set({ type: detection.species, breed: profile ? profile.name : detection.breed, breedSlug: profile ? profile.slug : null });
   await pet.save();
   detection.pet = pet._id;
   await detection.save();
@@ -111,6 +113,7 @@ export const applyToPet = asyncHandler(async (req, res) => {
  */
 export const createPetFromDetection = asyncHandler(async (req, res) => {
   const detection = await findOwnDetection(req);
+  const fields = await toPetFields(req.body);
 
   let photoKey = null;
   if (req.image) {
@@ -120,7 +123,7 @@ export const createPetFromDetection = asyncHandler(async (req, res) => {
   }
 
   try {
-    const pet = await Pet.create({ ...toPetFields(req.body), owner: req.user._id, photo: { key: photoKey } });
+    const pet = await Pet.create({ ...fields, owner: req.user._id, photo: { key: photoKey } });
     detection.pet = pet._id;
     await detection.save();
     await detection.populate('pet', 'name');

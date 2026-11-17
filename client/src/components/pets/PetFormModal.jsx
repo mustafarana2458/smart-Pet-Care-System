@@ -6,16 +6,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { X, Save, ImagePlus, Trash2 } from 'lucide-react'
 import { petsApi } from '../../api/pets'
+import { breedsApi } from '../../api/breeds'
 import { assetUrl } from '../../api/http'
 import { FormAlert } from '../auth/AuthLayout'
 import { Spinner } from '../ui/States'
-import { PET_TYPE_EMOJI } from '../../utils/pets'
+import { PET_TYPE_EMOJI, NEUTER_LABEL, ACTIVITY_LABEL } from '../../utils/pets'
 
 const MAX_PHOTO_MB = 5
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 
 const BLANK = {
-  name: '', type: 'dog', breed: '', gender: 'unknown',
+  name: '', type: 'dog', breed: '', gender: 'unknown', neutered: 'unknown', activityLevel: 'normal',
   ageYears: '', ageMonths: '', weightKg: '', notes: '',
 }
 
@@ -27,6 +28,8 @@ function toFormValues(pet) {
     type: pet.type,
     breed: pet.breed || '',
     gender: pet.gender || 'unknown',
+    neutered: pet.neutered || 'unknown',
+    activityLevel: pet.activityLevel || 'normal',
     ageYears: pet.age ? String(pet.age.years) : '',
     ageMonths: pet.age ? String(pet.age.months) : '',
     weightKg: pet.weightKg ?? '',
@@ -94,6 +97,17 @@ export default function PetFormModal({ open, pet, defaults, defaultPhotoUrl, tit
     setErrors({})
     setFormError('')
   }, [open, pet, defaults])
+
+  // Breed suggestions for the selected pet type (choosing one links the breed profile)
+  const [breedNames, setBreedNames] = useState([])
+  useEffect(() => {
+    if (!open) return undefined
+    let cancelled = false
+    breedsApi.list({ species: values.type })
+      .then(({ breeds }) => { if (!cancelled) setBreedNames(breeds.map((b) => b.name)) })
+      .catch(() => { if (!cancelled) setBreedNames([]) })
+    return () => { cancelled = true }
+  }, [open, values.type])
 
   // Local preview URL for a newly selected file (revoked when it changes)
   const previewUrl = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo])
@@ -240,9 +254,13 @@ export default function PetFormModal({ open, pet, defaults, defaultPhotoUrl, tit
             <label htmlFor="pet-breed" className={labelCls}>
               Breed <span className="font-normal text-text-muted">(optional)</span>
             </label>
-            <input id="pet-breed" value={values.breed} onChange={set('breed')}
-              placeholder="e.g. Golden Retriever, or leave empty if unsure"
-              className={`${inputCls} ${errCls(errors.breed)}`} maxLength={60} />
+            <input id="pet-breed" value={values.breed} onChange={set('breed')} list="pet-breed-options"
+              placeholder="Start typing, e.g. German Shepherd, or Mixed / local"
+              className={`${inputCls} ${errCls(errors.breed)}`} maxLength={60} autoComplete="off" />
+            <datalist id="pet-breed-options">
+              {breedNames.map((n) => <option key={n} value={n} />)}
+            </datalist>
+            <p className="text-[11px] text-text-muted mt-1">Pick a breed from the list to see its breed health and use it in diet plans.</p>
             <FieldError msg={errors.breed} />
           </div>
 
@@ -274,6 +292,22 @@ export default function PetFormModal({ open, pet, defaults, defaultPhotoUrl, tit
               value={values.weightKg} onChange={set('weightKg')} placeholder="e.g. 28.5"
               className={`${inputCls} ${errCls(errors.weightKg)}`} />
             <FieldError msg={errors.weightKg} />
+          </div>
+
+          {/* Neutered + activity (used by the diet planner) */}
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="pet-neutered" className={labelCls}>Neutered / spayed</label>
+              <select id="pet-neutered" value={values.neutered} onChange={set('neutered')} className={inputCls}>
+                {Object.entries(NEUTER_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="pet-activity" className={labelCls}>Activity level</label>
+              <select id="pet-activity" value={values.activityLevel} onChange={set('activityLevel')} className={inputCls}>
+                {Object.entries(ACTIVITY_LABEL).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+              </select>
+            </div>
           </div>
 
           {/* Notes */}

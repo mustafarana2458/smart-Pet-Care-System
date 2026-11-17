@@ -10,8 +10,10 @@ import PetAvatar from '../components/pets/PetAvatar'
 import PetFormModal from '../components/pets/PetFormModal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import PetHealthTips from '../components/health/PetHealthTips'
+import PetBreedHealthCard from '../components/breeds/PetBreedHealthCard'
+import LatestDietCard from '../components/diet/LatestDietCard'
 import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
-import { formatAge, formatWeight, GENDER_LABEL, PET_TYPE_LABEL } from '../utils/pets'
+import { formatAge, formatWeight, GENDER_LABEL, PET_TYPE_LABEL, ACTIVITY_LABEL } from '../utils/pets'
 
 export default function PetProfile() {
   const navigate = useNavigate()
@@ -152,6 +154,14 @@ export default function PetProfile() {
                 <span className="inline-flex items-center gap-1 px-3 py-1 bg-cream-light rounded-full text-xs font-medium text-text-soft">
                   🐾 {PET_TYPE_LABEL[selected.type]}
                 </span>
+                {selected.neutered !== 'unknown' && (
+                  <span className="inline-flex items-center gap-1 px-3 py-1 bg-cream-light rounded-full text-xs font-medium text-text-soft">
+                    {selected.neutered === 'yes' ? 'Neutered' : 'Not neutered'}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1 px-3 py-1 bg-cream-light rounded-full text-xs font-medium text-text-soft">
+                  {ACTIVITY_LABEL[selected.activityLevel]?.split(' (')[0]} activity
+                </span>
                 {selected.gender !== 'unknown' && (
                   <span className="inline-flex items-center gap-1 px-3 py-1 bg-cream-light rounded-full text-xs font-medium text-text-soft">
                     {selected.gender === 'male' ? '♂️' : '♀️'} {GENDER_LABEL[selected.gender]}
@@ -195,13 +205,15 @@ export default function PetProfile() {
               </div>
             </div>
 
+            <PetBreedHealthCard pet={selected} onEditBreed={() => openEdit(selected)} />
+            <LatestDietCard pet={selected} />
             <PetHealthTips pet={selected} />
 
             {/* Quick Actions */}
             <div className="grid grid-cols-3 gap-3">
               {[
                 { emoji: '📷', label: 'Breed Detection', path: '/detect' },
-                { emoji: '🍽️', label: 'Diet Plan', path: '/diet' },
+                { emoji: '🍽️', label: 'Diet Plan', path: `/diet?pet=${selected.id}` },
                 { emoji: '❤️', label: 'Health Guide', path: `/health?species=${selected.type}` },
               ].map(({ emoji, label, path }) => (
                 <button key={label} onClick={() => navigate(path)} className="qa-card text-center py-4 px-2">

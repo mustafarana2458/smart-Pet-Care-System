@@ -4,7 +4,7 @@
  * numbers are coerced.
  */
 import { z } from 'zod';
-import { PET_TYPES, PET_GENDERS } from '../models/Pet.js';
+import { PET_TYPES, PET_GENDERS, NEUTER_STATUS, ACTIVITY_LEVELS } from '../models/Pet.js';
 
 /** Treat "", null and undefined as "not provided". */
 const blankToUndefined = (v) => (v === '' || v === null || v === undefined ? undefined : v);
@@ -29,7 +29,11 @@ export const petSchema = z
       .max(40, 'Pet name must be at most 40 characters.'),
     type: z.enum(PET_TYPES, { error: 'Please choose Dog or Cat.' }),
     breed: z.string().trim().max(60, 'Breed must be at most 60 characters.').optional().default(''),
+    // Chosen from the breed picker; empty = match the breed text automatically
+    breedSlug: z.preprocess(blankToUndefined, z.string().trim().max(80).regex(/^[a-z0-9-]+$/, 'Invalid breed.').optional()),
     gender: z.enum(PET_GENDERS, { error: 'Please choose a valid gender.' }).optional().default('unknown'),
+    neutered: z.enum(NEUTER_STATUS, { error: 'Please choose yes, no or unknown.' }).optional().default('unknown'),
+    activityLevel: z.enum(ACTIVITY_LEVELS, { error: 'Please choose an activity level.' }).optional().default('normal'),
     ageYears: optionalInt(0, 30, 'Years'),
     ageMonths: optionalInt(0, 11, 'Months'),
     weightKg: z.preprocess(

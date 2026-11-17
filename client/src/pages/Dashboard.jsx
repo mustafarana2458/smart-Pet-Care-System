@@ -45,6 +45,7 @@ export default function Dashboard() {
     { icon: '🐕', label: 'Dogs',       value: data?.stats.dogs,      bg: 'bg-[#E8F5E9]' },
     { icon: '🐈', label: 'Cats',       value: data?.stats.cats,      bg: 'bg-[#FFF3E0]' },
     { icon: '🔬', label: 'Breed Detections', value: data?.stats.detections, bg: 'bg-[#F3E5F5]' },
+    { icon: '🍽️', label: 'Pets with Diet Plans', value: data?.stats.dietPlans, bg: 'bg-[#FFF3E0]' },
   ]
 
   return (
@@ -59,7 +60,7 @@ export default function Dashboard() {
 
       {/* Stats */}
       {status !== 'error' && (
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-7">
           {stats.map(({ icon, label, value, bg }) => (
             <div key={label} className="stat-card">
               <div className={`w-11 h-11 ${bg} rounded-xl flex items-center justify-center text-xl mb-3`}>{icon}</div>

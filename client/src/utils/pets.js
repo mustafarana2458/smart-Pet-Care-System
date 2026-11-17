@@ -17,3 +17,12 @@ export function formatAge(age) {
 export function formatWeight(kg) {
   return kg === null || kg === undefined ? 'Unknown' : `${kg} kg`
 }
+
+export const NEUTER_LABEL = { unknown: 'Not sure', yes: 'Yes', no: 'No' }
+
+export const ACTIVITY_LABEL = {
+  low: 'Low (mostly resting / indoor)',
+  normal: 'Normal (daily walks / play)',
+  active: 'Active (long daily exercise)',
+  working: 'Working (guard, hunting, sport)',
+}

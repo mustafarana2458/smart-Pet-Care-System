@@ -1,7 +1,5 @@
 /**
  * API router: every feature module mounts its routes here under /api.
- * Upcoming phases add: /pets, /detections, /health-guides, /clinics
- * (and, if the client confirms, /diet and /admin).
  */
 import { Router } from 'express';
 import mongoose from 'mongoose';
@@ -11,6 +9,8 @@ import dashboardRoutes from './dashboard.routes.js';
 import detectionRoutes from './detections.routes.js';
 import healthGuideRoutes from './healthGuides.routes.js';
 import clinicRoutes from './clinics.routes.js';
+import breedRoutes from './breeds.routes.js';
+import dietPlanRoutes from './dietPlans.routes.js';
 
 const router = Router();
 
@@ -30,5 +30,7 @@ router.use('/dashboard', dashboardRoutes);
 router.use('/detections', detectionRoutes);
 router.use('/health-guides', healthGuideRoutes);
 router.use('/clinics', clinicRoutes);
+router.use('/breeds', breedRoutes);
+router.use('/diet-plans', dietPlanRoutes);
 
 export default router;

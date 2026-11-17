@@ -5,7 +5,7 @@
 import mongoose from 'mongoose';
 
 export const HEALTH_SPECIES = ['dog', 'cat'];
-export const HEALTH_CATEGORIES = ['infectious', 'parasites', 'skin', 'emergency', 'vaccination', 'care'];
+export const HEALTH_CATEGORIES = ['infectious', 'parasites', 'skin', 'emergency', 'conditions', 'vaccination', 'care'];
 export const HEALTH_SEVERITIES = ['info', 'moderate', 'serious', 'emergency'];
 
 const sourceSchema = new mongoose.Schema(

@@ -5,6 +5,7 @@ export const CATEGORIES = [
   { id: 'parasites',   label: 'Parasites',           emoji: '🪲', bg: 'bg-[#FFF3E0]' },
   { id: 'skin',        label: 'Skin & allergies',    emoji: '🩹', bg: 'bg-[#F3E5F5]' },
   { id: 'emergency',   label: 'Emergencies',         emoji: '🚨', bg: 'bg-[#FDE2E2]' },
+  { id: 'conditions',  label: 'Long-term conditions', emoji: '🫀', bg: 'bg-[#FCE7F3]' },
   { id: 'vaccination', label: 'Vaccination',         emoji: '💉', bg: 'bg-[#E8F0FD]' },
   { id: 'care',        label: 'General care',        emoji: '💚', bg: 'bg-[#E8F5E9]' },
 ]

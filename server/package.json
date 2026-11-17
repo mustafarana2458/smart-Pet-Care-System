@@ -13,7 +13,9 @@
     "start": "node src/server.js",
     "seed": "node src/seed/run.js",
     "seed:health": "node src/seed/run.js health",
-    "seed:vets": "node src/seed/run.js vets"
+    "seed:vets": "node src/seed/run.js vets",
+    "seed:breeds": "node src/seed/run.js breeds",
+    "test": "node --test"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

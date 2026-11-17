@@ -5,20 +5,46 @@
 import mongoose from 'mongoose';
 import { Pet } from '../models/Pet.js';
 import { Detection } from '../models/Detection.js';
+import { DietPlan } from '../models/DietPlan.js';
+import { BreedProfile } from '../models/BreedProfile.js';
+import { findBreedProfile } from '../services/breedMatch.js';
 import { storage, safeRemove } from '../services/storage/index.js';
 import { HttpError, asyncHandler } from '../utils/httpError.js';
 import { birthDateFromAge } from '../utils/age.js';
 
 const PHOTO_FOLDER = 'pets';
 
+/**
+ * Link the pet to a breed profile:
+ *  - breedSlug chosen in the breed picker → must exist for this pet type; breed text = profile name
+ *  - otherwise the breed text is matched automatically (AI names, profile names, aliases)
+ */
+async function resolveBreed({ type, breed, breedSlug }) {
+  if (breedSlug) {
+    const profile = await BreedProfile.findOne({ slug: breedSlug, species: type });
+    if (!profile) {
+      throw new HttpError(400, 'Please choose a breed that matches the pet type.', {
+        errors: { breed: 'Please choose a breed that matches the pet type.' },
+      });
+    }
+    return { breed: profile.name, breedSlug: profile.slug };
+  }
+  const text = (breed || '').trim();
+  if (!text) return { breed: '', breedSlug: null };
+  const profile = await findBreedProfile(text, type);
+  return { breed: text, breedSlug: profile ? profile.slug : null };
+}
+
 /** Map validated form fields to model fields (also used when creating a pet from a detection). */
-export function toPetFields(body) {
+export async function toPetFields(body) {
   const hasAge = body.ageYears !== undefined || body.ageMonths !== undefined;
   return {
     name: body.name,
     type: body.type,
-    breed: body.breed,
+    ...(await resolveBreed(body)),
     gender: body.gender,
+    neutered: body.neutered,
+    activityLevel: body.activityLevel,
     birthDate: hasAge ? birthDateFromAge(body.ageYears ?? 0, body.ageMonths ?? 0) : null,
     weightKg: body.weightKg ?? null,
     notes: body.notes,
@@ -48,13 +74,14 @@ export const getPet = asyncHandler(async (req, res) => {
 
 /** POST /api/pets (multipart; optional "photo" file) */
 export const createPet = asyncHandler(async (req, res) => {
+  const fields = await toPetFields(req.body); // validate the breed before saving any file
   let photoKey = null;
   if (req.image) {
     ({ key: photoKey } = await storage.save(req.image.buffer, { folder: PHOTO_FOLDER, ext: req.image.ext }));
   }
 
   try {
-    const pet = await Pet.create({ ...toPetFields(req.body), owner: req.user._id, photo: { key: photoKey } });
+    const pet = await Pet.create({ ...fields, owner: req.user._id, photo: { key: photoKey } });
     res.status(201).json({ pet: pet.toPublicJSON() });
   } catch (err) {
     await safeRemove(photoKey); // don't leave an orphaned file behind
@@ -65,6 +92,7 @@ export const createPet = asyncHandler(async (req, res) => {
 /** PUT /api/pets/:id (multipart; optional new "photo", or removePhoto=true) */
 export const updatePet = asyncHandler(async (req, res) => {
   const pet = await findOwnPet(req);
+  const fields = await toPetFields(req.body);
   const oldKey = pet.photo?.key || null;
 
   let newKey = oldKey;
@@ -74,7 +102,7 @@ export const updatePet = asyncHandler(async (req, res) => {
     newKey = null;
   }
 
-  pet.set({ ...toPetFields(req.body), photo: { key: newKey } });
+  pet.set({ ...fields, photo: { key: newKey } });
   try {
     await pet.save();
   } catch (err) {
@@ -93,6 +121,8 @@ export const deletePet = asyncHandler(async (req, res) => {
   await pet.deleteOne();
   // Keep detection history, but unlink it from the deleted pet
   await Detection.updateMany({ owner: req.user._id, pet: pet._id }, { $set: { pet: null } });
+  // Diet plans belong to the pet, so they are removed with it
+  await DietPlan.deleteMany({ owner: req.user._id, pet: pet._id });
   await safeRemove(pet.photo?.key);
   res.json({ message: 'Pet deleted.', id: pet._id.toString() });
 });

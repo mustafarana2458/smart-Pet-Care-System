@@ -68,6 +68,7 @@ export default function HealthGuide() {
       <div className="mb-5">
         <h1 className="font-display text-2xl font-bold text-text-main">Health Guide</h1>
         <p className="text-sm text-text-muted mt-0.5">Common diseases, parasites, emergencies, vaccinations and care tips for dogs and cats in Pakistan.</p>
+        <Link to="/breeds" className="inline-block text-sm font-semibold text-mid hover:text-dark mt-1">Looking for a specific breed? Browse breed health →</Link>
       </div>
 
       <div className="space-y-3 mb-5">

@@ -26,6 +26,9 @@ const S = {
   esccap: { title: 'ESCCAP: European Scientific Counsel Companion Animal Parasites', url: 'https://www.esccap.org/' },
   aspca: { title: 'ASPCA Animal Poison Control', url: 'https://www.aspca.org/pet-care/animal-poison-control' },
   avma: { title: 'American Veterinary Medical Association: Pet owner resources', url: 'https://www.avma.org/resources-tools/pet-owners' },
+  ofa: { title: 'Orthopedic Foundation for Animals (OFA): hip and elbow screening', url: 'https://ofa.org/' },
+  boasCambridge: { title: 'University of Cambridge: Brachycephalic (BOAS) research', url: 'https://www.vet.cam.ac.uk/boas' },
+  wsavaNutrition: { title: 'WSAVA Global Nutrition Guidelines and toolkit', url: 'https://wsava.org/global-guidelines/global-nutrition-guidelines/' },
 };
 
 const base = { lastReviewed: LAST_REVIEWED, reviewedBy: '' };
@@ -639,6 +642,172 @@ export const healthGuides = [
     urgentSigns: ['A male cat straining with no urine: this is an emergency, go to a vet now'],
     tags: ['urinary blockage', 'blocked cat', 'flutd', 'cannot pee', 'urine', 'straining'],
     sources: [S.cornell, S.icatcare, S.merck],
+  },
+
+  // ═════════════════════════ LONG-TERM CONDITIONS ═══════════════════════════
+  {
+    ...base,
+    slug: 'hip-and-elbow-dysplasia',
+    title: 'Hip and Elbow Dysplasia',
+    species: ['dog'],
+    category: 'conditions',
+    severity: 'moderate',
+    summary:
+      'Inherited abnormal development of the hip or elbow joints, mainly in medium, large and giant breeds. It leads to pain and arthritis, but good management keeps most dogs comfortable.',
+    symptoms: [
+      'Stiffness after rest, difficulty getting up or climbing stairs',
+      'Limping, or "bunny hopping" with both back legs together',
+      'Reluctance to run, jump or play',
+      'Loss of thigh muscle',
+    ],
+    causes: [
+      'Mainly genetic, made worse by fast growth, overfeeding and excess weight in puppies',
+      'Common in breeds such as German Shepherd, Labrador, Golden Retriever, Rottweiler and giant breeds',
+    ],
+    prevention: [
+      'Buy puppies from parents with official hip and elbow scores (e.g. OFA or BVA/KC schemes)',
+      'Feed large-breed puppies a large-breed puppy food, avoid overfeeding and do not add calcium supplements',
+      'Keep your dog lean for life: extra weight greatly worsens arthritis',
+      'Avoid long, high-impact exercise (jumping, stairs, running on hard ground) in growing puppies',
+    ],
+    vetCare: [
+      'Examination and X-rays to confirm the diagnosis',
+      'Weight management, controlled exercise, physiotherapy and pain relief prescribed by the vet',
+      'Surgery in some dogs',
+    ],
+    urgentSigns: ['Sudden inability to stand or walk', 'Severe pain or crying when moving'],
+    tags: ['hip dysplasia', 'elbow dysplasia', 'arthritis', 'limping', 'joint'],
+    sources: [S.ofa, S.merck],
+  },
+  {
+    ...base,
+    slug: 'bloat-gdv',
+    title: 'Bloat (Gastric Dilatation-Volvulus)',
+    species: ['dog'],
+    category: 'conditions',
+    severity: 'emergency',
+    summary:
+      'A life-threatening emergency in which the stomach fills with gas and can twist. Large and giant deep-chested dogs are most at risk. Without surgery it is usually fatal within hours.',
+    symptoms: [
+      'Swollen, tight belly',
+      'Retching or trying to vomit without bringing anything up',
+      'Drooling, restlessness, pacing, looking at the belly',
+      'Weakness, pale gums, collapse',
+    ],
+    causes: [
+      'Exact cause unknown; risk is highest in large and giant deep-chested breeds (e.g. Great Dane, German Shepherd, Saint Bernard, Weimaraner)',
+      'Risk factors include one large meal a day, eating fast, older age, and a close relative that had bloat',
+    ],
+    prevention: [
+      'Feed two or more smaller meals a day instead of one large meal',
+      'Use a slow-feeder bowl for fast eaters',
+      'Avoid vigorous exercise for about an hour before and after meals',
+      'Ask your vet about preventive gastropexy (stomach tacking) for high-risk breeds, often done at the time of neutering',
+    ],
+    vetCare: ['Emergency stabilisation, decompression of the stomach and surgery to untwist and secure it'],
+    urgentSigns: ['Swollen belly with unproductive retching: go to a vet immediately'],
+    tags: ['bloat', 'gdv', 'twisted stomach', 'swollen belly', 'retching'],
+    sources: [S.merck, S.avma],
+  },
+  {
+    ...base,
+    slug: 'brachycephalic-breathing',
+    title: 'Breathing Problems in Flat-Faced Breeds (BOAS)',
+    species: ['dog', 'cat'],
+    category: 'conditions',
+    severity: 'serious',
+    summary:
+      'Flat-faced breeds such as Pugs, French and English Bulldogs, Shih Tzus and Persian cats often have narrow nostrils and crowded airways that make breathing hard, especially in heat.',
+    symptoms: [
+      'Loud breathing, snoring or snorting even at rest',
+      'Tiring quickly on walks, struggling in hot weather',
+      'Gagging or regurgitating, especially while eating',
+      'Sleeping sitting up, or waking up gasping',
+      'Blue or grey gums during exercise or heat (emergency)',
+    ],
+    causes: ['Inherited short skull shape (brachycephaly): narrow nostrils, long soft palate, narrow windpipe'],
+    prevention: [
+      'Keep the pet lean: extra weight makes breathing much worse',
+      'Use a harness, not a collar',
+      'Avoid exercise and outdoor time in the heat; keep the home cool',
+      'Where possible, choose breeders whose dogs have been assessed for BOAS',
+    ],
+    vetCare: [
+      'Airway assessment by a vet',
+      'Surgery to widen the nostrils and shorten the soft palate can greatly improve breathing in affected dogs',
+    ],
+    urgentSigns: ['Blue or grey gums', 'Collapse or severe breathing difficulty, especially in heat'],
+    pakistanNote: 'Flat-faced pets are at very high risk of heat stroke in Lahore summers. Never walk them in the heat of the day.',
+    tags: ['boas', 'brachycephalic', 'flat face', 'snoring', 'breathing', 'pug', 'bulldog', 'persian'],
+    sources: [S.boasCambridge, S.merck],
+  },
+  {
+    ...base,
+    slug: 'obesity',
+    title: 'Obesity and Weight Management',
+    species: ['dog', 'cat'],
+    category: 'conditions',
+    severity: 'moderate',
+    summary:
+      'Excess body fat is one of the most common health problems in pets. It shortens life and raises the risk of arthritis, diabetes and breathing problems.',
+    symptoms: [
+      'You cannot easily feel the ribs under a thin layer of fat',
+      'No visible waist when viewed from above',
+      'Low energy, tiring quickly; difficulty grooming in cats',
+    ],
+    causes: [
+      'Too many calories and treats, especially table scraps',
+      'Too little exercise; neutering lowers energy needs',
+      'Some breeds gain weight easily (e.g. Labrador, Beagle, Pug)',
+    ],
+    prevention: [
+      'Weigh food with a kitchen scale and follow a calculated daily amount',
+      'Keep treats under 10% of daily calories',
+      'Weigh your pet every few weeks and adjust portions',
+      'Daily exercise and play suited to the breed and age',
+    ],
+    vetCare: [
+      'Body condition scoring and a weight-loss plan with a safe target and rate of loss',
+      'Checks for medical causes such as hypothyroidism in dogs',
+      'Cats must never be starved: rapid weight loss can cause serious liver disease (hepatic lipidosis)',
+    ],
+    urgentSigns: ['An overweight cat that stops eating for more than 1–2 days'],
+    tags: ['obesity', 'overweight', 'fat', 'weight loss', 'diet'],
+    sources: [S.wsavaNutrition, S.avma],
+  },
+  {
+    ...base,
+    slug: 'heart-disease',
+    title: 'Heart Disease (DCM, HCM and Mitral Valve Disease)',
+    species: ['dog', 'cat'],
+    category: 'conditions',
+    severity: 'serious',
+    summary:
+      'Several inherited heart diseases are common in particular breeds. Screening by a vet can find them before signs appear.',
+    symptoms: [
+      'Coughing, faster breathing at rest or during sleep',
+      'Tiring easily, fainting',
+      'Swollen belly',
+      'Cats: open-mouth breathing, hiding, or sudden painful paralysis of the back legs (blood clot)',
+    ],
+    causes: [
+      'Dilated cardiomyopathy (DCM) in large breeds such as Doberman, Great Dane and Boxer',
+      'Mitral valve disease in small breeds, especially the Cavalier King Charles Spaniel',
+      'Hypertrophic cardiomyopathy (HCM) in cats, especially Maine Coon, Ragdoll, Sphynx and British Shorthair',
+    ],
+    prevention: [
+      'Regular check-ups; ask your vet about heart screening (echocardiography, ECG) for high-risk breeds',
+      'DNA tests exist for some HCM mutations in Maine Coon and Ragdoll cats',
+      'Choose breeders who screen their breeding animals',
+    ],
+    vetCare: ['Heart examination, imaging and prescribed long-term medication'],
+    urgentSigns: [
+      'Breathing difficulty or blue/grey gums',
+      'Fainting or collapse',
+      'A cat suddenly unable to use its back legs and in pain',
+    ],
+    tags: ['heart', 'dcm', 'hcm', 'mitral valve', 'murmur', 'cardiomyopathy'],
+    sources: [S.merck, S.cornell],
   },
 
   // ═══════════════════════════════ VACCINATION ══════════════════════════════

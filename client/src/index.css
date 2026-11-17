@@ -167,3 +167,14 @@
   background: #dc2626;
   transform: rotate(-45deg) scale(1.2);
 }
+
+/* ── Print (diet plans, health pages): only the content, no navigation ── */
+@media print {
+  .no-print { display: none !important; }
+  body, main, .bg-\[\#F0E8D0\] { background: #fff !important; }
+  main { overflow: visible !important; }
+  .card, .stat-card { box-shadow: none !important; break-inside: avoid; }
+  .print-section { break-inside: avoid; }
+  a { color: inherit !important; text-decoration: none !important; }
+  .page-enter { animation: none !important; }
+}

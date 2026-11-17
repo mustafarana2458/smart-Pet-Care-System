@@ -9,7 +9,7 @@ export default function Topbar() {
   const initial = user?.name?.trim()?.charAt(0)?.toUpperCase() || '?'
 
   return (
-    <header className="h-16 bg-parchment border-b border-border px-7 flex items-center
+    <header className="no-print h-16 bg-parchment border-b border-border px-7 flex items-center
                        justify-end sticky top-0 z-10 shrink-0">
       <div className="flex items-center gap-3">
         <div className="text-right hidden sm:block">

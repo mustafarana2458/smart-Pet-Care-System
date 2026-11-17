@@ -8,6 +8,7 @@ import { Link } from 'react-router-dom'
 import { Camera, Image as ImageIcon, AlertTriangle, CheckCircle2, WifiOff, RefreshCw } from 'lucide-react'
 import { detectionsApi } from '../api/detections'
 import DetectionResult from '../components/detection/DetectionResult'
+import DetectionBreedHealth from '../components/breeds/DetectionBreedHealth'
 import DetectionHistory from '../components/detection/DetectionHistory'
 import ApplyToPetDialog from '../components/detection/ApplyToPetDialog'
 import PetFormModal from '../components/pets/PetFormModal'
@@ -214,6 +215,7 @@ export default function BreedDetection() {
         <div className="mb-6">
           <DetectionResult detection={current} onReset={reset}
             onCreatePet={() => setCreateFor(current)} onApplyToPet={() => setApplyFor(current)} />
+          <DetectionBreedHealth detection={current} />
         </div>
       )}
 

@@ -24,7 +24,7 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="w-60 bg-parchment border-r border-border flex flex-col shrink-0
+    <aside className="no-print w-60 bg-parchment border-r border-border flex flex-col shrink-0
                       sticky top-0 h-screen overflow-y-auto">
       {/* Brand */}
       <div className="px-5 py-5 border-b border-border flex items-center gap-3">
