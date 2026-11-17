@@ -7,6 +7,7 @@
   "scripts": {
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
     "setup:ai": "node scripts/setup-ai.mjs",
+    "seed": "npm run seed --prefix server",
     "dev": "concurrently -n api,web,ai -c yellow,cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"node scripts/run-ai.mjs\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",

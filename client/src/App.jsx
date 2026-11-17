@@ -8,6 +8,7 @@ import Dashboard      from './pages/Dashboard'
 import PetProfile     from './pages/PetProfile'
 import BreedDetection from './pages/BreedDetection'
 import HealthGuide    from './pages/HealthGuide'
+import HealthTopic    from './pages/HealthTopic'
 import DietPlan       from './pages/DietPlan'
 import VetLocator     from './pages/VetLocator'
 import AppLayout      from './components/AppLayout'
@@ -33,9 +34,9 @@ export default function App() {
               <Route path="/pets"      element={<PetProfile />} />
               <Route path="/detect"    element={<BreedDetection />} />
               <Route path="/health"    element={<HealthGuide />} />
+              <Route path="/health/:slug" element={<HealthTopic />} />
               <Route path="/diet"      element={<DietPlan />} />
               <Route path="/vets"      element={<VetLocator />} />
-              {/* /admin/* will be added here behind <RoleRoute roles={['admin']} /> if confirmed */}
             </Route>
           </Route>
 

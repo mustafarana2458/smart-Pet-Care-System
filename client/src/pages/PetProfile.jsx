@@ -9,6 +9,7 @@ import { petsApi } from '../api/pets'
 import PetAvatar from '../components/pets/PetAvatar'
 import PetFormModal from '../components/pets/PetFormModal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
+import PetHealthTips from '../components/health/PetHealthTips'
 import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
 import { formatAge, formatWeight, GENDER_LABEL, PET_TYPE_LABEL } from '../utils/pets'
 
@@ -194,12 +195,14 @@ export default function PetProfile() {
               </div>
             </div>
 
+            <PetHealthTips pet={selected} />
+
             {/* Quick Actions */}
             <div className="grid grid-cols-3 gap-3">
               {[
                 { emoji: '📷', label: 'Breed Detection', path: '/detect' },
                 { emoji: '🍽️', label: 'Diet Plan', path: '/diet' },
-                { emoji: '❤️', label: 'Health Guide', path: '/health' },
+                { emoji: '❤️', label: 'Health Guide', path: `/health?species=${selected.type}` },
               ].map(({ emoji, label, path }) => (
                 <button key={label} onClick={() => navigate(path)} className="qa-card text-center py-4 px-2">
                   <div className="text-2xl mb-2">{emoji}</div>

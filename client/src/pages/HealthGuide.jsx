@@ -1,147 +1,154 @@
-import { useState } from 'react'
-import { Search, ChevronDown, ChevronUp } from 'lucide-react'
+/**
+ * Health Guide: searchable, filterable list of health topics for dogs and cats.
+ * Filters live in the URL (?species=dog&category=parasites&q=tick) so links can pre-select them.
+ */
+import { useCallback, useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Search, X, Users } from 'lucide-react'
+import { healthApi } from '../api/healthGuides'
+import HealthDisclaimer from '../components/health/HealthDisclaimer'
+import SeasonalAlert from '../components/health/SeasonalAlert'
+import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
+import { CATEGORIES, CATEGORY_BY_ID, SEVERITY } from '../utils/health'
+import { PET_TYPE_EMOJI } from '../utils/pets'
 
-const categories = [
-  { label:'All Diseases', count:24, emoji:'🩺', bg:'bg-[#E8F0FD]' },
-  { label:'Infectious',   count:8,  emoji:'⚠️', bg:'bg-[#FFE4E4]' },
-  { label:'Genetic',      count:6,  emoji:'🧬', bg:'bg-[#F3E5F5]' },
-  { label:'Common',       count:10, emoji:'💚', bg:'bg-[#E8F5E9]' },
+const SPECIES_TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'dog', label: '🐕 Dogs' },
+  { id: 'cat', label: '🐈 Cats' },
 ]
-
-const diseases = [
-  {
-    id:1, name:'Canine Parvovirus', category:'Infectious', severity:'Critical',
-    desc:'Highly contagious viral illness affecting the gastrointestinal tract of puppies and dogs.',
-    emoji:'⚠️',
-    symptoms:['Severe vomiting','Bloody diarrhea','Lethargy & weakness','Loss of appetite'],
-    causes:['Contact with infected feces','Contaminated surfaces','Unvaccinated dogs'],
-    treatment:['Immediate hospitalisation','IV fluid therapy','Antibiotic course'],
-    prevention:['Complete vaccination series','Avoid infected dogs','Regular disinfection'],
-  },
-  {
-    id:2, name:'Hip Dysplasia', category:'Genetic', severity:'Moderate',
-    desc:"A skeletal condition where the hip joint doesn't fit into the hip socket properly, common in large breeds.",
-    emoji:'🦴',
-    symptoms:['Difficulty rising','Limping or lameness','Reluctance to exercise','Thigh muscle loss'],
-    causes:['Genetic predisposition','Rapid weight gain','High-impact exercise in pups'],
-    treatment:['Anti-inflammatory meds','Physical therapy','Surgical correction'],
-    prevention:['Maintain healthy weight','Controlled exercise','Screen breeding dogs'],
-  },
-  {
-    id:3, name:'Feline Upper Respiratory Infection', category:'Infectious', severity:'Moderate',
-    desc:'Common cold-like illness in cats affecting the nose, throat and sinuses.',
-    emoji:'😿',
-    symptoms:['Sneezing','Nasal discharge','Eye discharge','Reduced appetite'],
-    causes:['Herpesvirus or Calicivirus','Direct contact with sick cats','Shared food bowls'],
-    treatment:['Supportive care','Antiviral medication','Antibiotics for secondary infection'],
-    prevention:['Regular vaccination','Keep cats indoors','Good hygiene'],
-  },
-]
-
-const SevBadge = ({ sev }) => {
-  const map = { Critical:'bg-red-100 text-red-600', Moderate:'bg-yellow-100 text-yellow-700', Mild:'bg-green-100 text-green-700' }
-  return <span className={`tag ${map[sev]||'bg-gray-100 text-gray-600'}`}>{sev}</span>
-}
-
-function DiseaseCard({ d }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="card mb-4">
-      <div className="flex items-start gap-3 mb-3">
-        <div className="w-11 h-11 bg-cream-light rounded-xl flex items-center justify-center text-2xl shrink-0">{d.emoji}</div>
-        <div className="flex-1">
-          <h3 className="font-display text-lg font-bold text-text-main">{d.name}</h3>
-          <p className="text-xs text-text-muted mt-0.5">{d.desc}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="tag bg-blue-100 text-blue-700 text-xs">{d.category}</span>
-          <SevBadge sev={d.severity} />
-          <button onClick={()=>setOpen(p=>!p)}
-            className="p-1 rounded hover:bg-cream-light transition-colors text-text-muted">
-            {open ? <ChevronUp size={16}/> : <ChevronDown size={16}/>}
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <div className="grid grid-cols-4 gap-4 pt-4 border-t border-border page-enter">
-          {[
-            ['🔴 Symptoms',   d.symptoms  ],
-            ['⚡ Causes',     d.causes    ],
-            ['💊 Treatment',  d.treatment ],
-            ['🛡️ Prevention', d.prevention],
-          ].map(([title, items]) => (
-            <div key={title}>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-text-soft mb-2">{title}</p>
-              <ul className="space-y-1">
-                {items.map(item => (
-                  <li key={item} className="text-xs text-text-soft flex items-start gap-1.5">
-                    <span className="text-mid mt-0.5">•</span>{item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
-  )
-}
 
 export default function HealthGuide() {
-  const [query, setQuery]   = useState('')
-  const [active, setActive] = useState('All Diseases')
+  const [params, setParams] = useSearchParams()
+  const species = ['dog', 'cat'].includes(params.get('species')) ? params.get('species') : 'all'
+  const category = CATEGORY_BY_ID[params.get('category')] ? params.get('category') : 'all'
+  const q = params.get('q') || ''
 
-  const filtered = diseases.filter(d => {
-    const q = query.toLowerCase()
-    const matchQ = !q || d.name.toLowerCase().includes(q) || d.category.toLowerCase().includes(q)
-    const matchC = active==='All Diseases' || d.category===active
-    return matchQ && matchC
-  })
+  const [query, setQuery] = useState(q) // input value (debounced into the URL)
+  const [guides, setGuides] = useState([])
+  const [counts, setCounts] = useState(null)
+  const [status, setStatus] = useState('loading')
+  const [error, setError] = useState('')
+
+  const setParam = (key, value) => {
+    const next = new URLSearchParams(params)
+    if (!value || value === 'all') next.delete(key)
+    else next.set(key, value)
+    setParams(next, { replace: true })
+  }
+
+  // Debounce typing → URL
+  useEffect(() => {
+    const t = setTimeout(() => { if (query.trim() !== q) setParam('q', query.trim()) }, 300)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query])
+
+  const load = useCallback(async () => {
+    setStatus('loading')
+    try {
+      const sp = species === 'all' ? undefined : species
+      const [list, cats] = await Promise.all([
+        healthApi.list({ species: sp, category: category === 'all' ? undefined : category, q }),
+        healthApi.categories(sp),
+      ])
+      setGuides(list.guides)
+      setCounts(cats)
+      setStatus('ready')
+    } catch (err) {
+      setError(err.message)
+      setStatus('error')
+    }
+  }, [species, category, q])
+
+  useEffect(() => { load() }, [load])
 
   return (
-    <div className="p-7">
-      <div className="mb-6">
+    <div className="p-4 sm:p-7">
+      <div className="mb-5">
         <h1 className="font-display text-2xl font-bold text-text-main">Health Guide</h1>
-        <p className="text-sm text-text-muted mt-0.5">Comprehensive information about common pet diseases</p>
+        <p className="text-sm text-text-muted mt-0.5">Common diseases, parasites, emergencies, vaccinations and care tips for dogs and cats in Pakistan.</p>
       </div>
 
-      {/* Search */}
-      <div className="flex items-center gap-2 bg-parchment border border-border rounded-xl
-                      px-4 py-3 mb-5 shadow-card">
-        <Search size={15} className="text-text-muted shrink-0" />
-        <input className="flex-1 bg-transparent outline-none text-sm text-text-main
-                          placeholder:text-text-muted font-body"
-          placeholder="Search diseases by name or category…"
-          value={query} onChange={e=>setQuery(e.target.value)} />
+      <div className="space-y-3 mb-5">
+        <HealthDisclaimer />
+        <SeasonalAlert />
       </div>
 
-      {/* Category Cards */}
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        {categories.map(({ label, count, emoji, bg }) => (
-          <button key={label} onClick={()=>setActive(label)}
-            className={`card text-left cursor-pointer transition-all duration-150
-                        hover:shadow-lg hover:-translate-y-0.5
-                        ${active===label?'ring-2 ring-dark':''}`}>
-            <div className={`w-12 h-12 ${bg} rounded-xl flex items-center justify-center text-2xl mb-3`}>{emoji}</div>
-            <p className="text-sm font-semibold text-text-main">{label}</p>
-            <p className="font-display text-2xl font-bold text-mid mt-1">{count}</p>
+      {/* Species + search */}
+      <div className="flex flex-col md:flex-row gap-3 mb-4">
+        <div className="flex bg-parchment border border-border rounded-xl p-1 shadow-card shrink-0" role="tablist">
+          {SPECIES_TABS.map((t) => (
+            <button key={t.id} role="tab" aria-selected={species === t.id} onClick={() => setParam('species', t.id)}
+              className={`flex-1 md:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-colors
+                          ${species === t.id ? 'bg-dark text-cream' : 'text-text-soft hover:bg-cream-light'}`}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex-1 flex items-center gap-2 bg-parchment border border-border rounded-xl px-4 py-2.5 shadow-card">
+          <Search size={15} className="text-text-muted shrink-0" />
+          <input className="flex-1 bg-transparent outline-none text-sm text-text-main placeholder:text-text-muted font-body"
+            placeholder="Search by disease, symptom or keyword (e.g. vomiting, ticks, rabies)…"
+            aria-label="Search health topics" value={query} onChange={(e) => setQuery(e.target.value)} />
+          {query && (
+            <button onClick={() => setQuery('')} aria-label="Clear search" className="text-text-muted hover:text-text-main">
+              <X size={15} />
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Category chips (real counts) */}
+      <div className="flex gap-2 overflow-x-auto pb-2 mb-5 -mx-1 px-1">
+        <button onClick={() => setParam('category', 'all')}
+          className={`filter-btn shrink-0 ${category === 'all' ? 'active' : ''}`}>
+          All topics{counts && ` (${counts.total})`}
+        </button>
+        {CATEGORIES.map((c) => (
+          <button key={c.id} onClick={() => setParam('category', c.id)}
+            className={`filter-btn shrink-0 ${category === c.id ? 'active' : ''}`}>
+            {c.emoji} {c.label}{counts && ` (${counts.counts[c.id] ?? 0})`}
           </button>
         ))}
       </div>
 
-      {/* Disease Cards */}
-      <div>
-        {filtered.length ? (
-          filtered.map(d => <DiseaseCard key={d.id} d={d} />)
-        ) : (
-          <div className="card text-center py-12">
-            <div className="text-4xl mb-3">🔍</div>
-            <p className="font-semibold text-text-main">No results found</p>
-            <p className="text-sm text-text-muted mt-1">Try a different search term.</p>
-          </div>
-        )}
-      </div>
+      {status === 'loading' && <LoadingState label="Loading health topics…" />}
+      {status === 'error' && <ErrorState message={error} onRetry={load} />}
+      {status === 'ready' && guides.length === 0 && (
+        <EmptyState emoji="🔍" title="No topics found"
+          description={q ? `Nothing matches "${q}". Try another word or clear the filters.` : 'No topics in this category yet.'}
+          action={(q || category !== 'all' || species !== 'all') && (
+            <button onClick={() => { setQuery(''); setParams({}, { replace: true }) }} className="btn-outline">Clear filters</button>
+          )} />
+      )}
+
+      {status === 'ready' && guides.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {guides.map((g) => {
+            const cat = CATEGORY_BY_ID[g.category]
+            return (
+              <Link key={g.slug} to={`/health/${g.slug}`}
+                className="card flex gap-3 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                <div className={`w-11 h-11 ${cat.bg} rounded-xl flex items-center justify-center text-2xl shrink-0`}>{cat.emoji}</div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-display text-base font-bold text-text-main leading-snug">{g.title}</h3>
+                  <div className="flex flex-wrap items-center gap-1.5 mt-1.5 mb-2">
+                    <span className={`tag ${SEVERITY[g.severity].cls}`}>{SEVERITY[g.severity].label}</span>
+                    <span className="tag bg-cream-light text-text-soft">{g.species.map((s) => PET_TYPE_EMOJI[s]).join(' ')}</span>
+                    {g.zoonotic && (
+                      <span className="tag bg-purple-100 text-purple-700" title="Can spread to people">
+                        <Users size={11} className="mr-1" /> Spreads to people
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-text-muted leading-relaxed line-clamp-3">{g.summary}</p>
+                </div>
+              </Link>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 }

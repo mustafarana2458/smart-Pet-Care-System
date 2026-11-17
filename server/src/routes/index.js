@@ -9,6 +9,7 @@ import authRoutes from './auth.routes.js';
 import petRoutes from './pets.routes.js';
 import dashboardRoutes from './dashboard.routes.js';
 import detectionRoutes from './detections.routes.js';
+import healthGuideRoutes from './healthGuides.routes.js';
 
 const router = Router();
 
@@ -26,5 +27,6 @@ router.use('/auth', authRoutes);
 router.use('/pets', petRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/detections', detectionRoutes);
+router.use('/health-guides', healthGuideRoutes);
 
 export default router;

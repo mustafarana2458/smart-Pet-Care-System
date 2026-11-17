@@ -2,7 +2,8 @@
  * Shows one detection: photo, species, breed, confidence bar, top 3, the
  * "possibly a mixed or local breed" warning, and the create/update pet actions.
  */
-import { AlertTriangle, PawPrint, PlusCircle, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { AlertTriangle, HeartPulse, PawPrint, PlusCircle, RefreshCw } from 'lucide-react'
 import { assetUrl } from '../../api/http'
 import { PET_TYPE_EMOJI, PET_TYPE_LABEL } from '../../utils/pets'
 
@@ -76,6 +77,10 @@ export default function DetectionResult({ detection, onCreatePet, onApplyToPet, 
                      px-5 py-2.5 rounded-xl hover:bg-cream transition-colors">
           <PawPrint size={15} /> Update existing pet
         </button>
+        <Link to={`/health?species=${species}`}
+          className="flex items-center justify-center gap-1.5 text-sm font-semibold text-mid hover:text-dark px-3 py-2.5">
+          <HeartPulse size={15} /> Health guide for {species === 'dog' ? 'dogs' : 'cats'}
+        </Link>
         {onReset && (
           <button onClick={onReset}
             className="flex items-center justify-center gap-1.5 text-sm text-text-muted hover:text-dark px-3 py-2.5">
