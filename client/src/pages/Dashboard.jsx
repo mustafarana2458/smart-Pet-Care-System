@@ -44,8 +44,7 @@ export default function Dashboard() {
     { icon: '🐾', label: 'Total Pets', value: data?.stats.totalPets, bg: 'bg-[#E8F0FD]' },
     { icon: '🐕', label: 'Dogs',       value: data?.stats.dogs,      bg: 'bg-[#E8F5E9]' },
     { icon: '🐈', label: 'Cats',       value: data?.stats.cats,      bg: 'bg-[#FFF3E0]' },
-    // Breed detection is implemented in Phase 3; until then this is a real 0.
-    { icon: '🔬', label: 'Breed Detections', value: data?.stats.detections ?? 0, bg: 'bg-[#F3E5F5]' },
+    { icon: '🔬', label: 'Breed Detections', value: data?.stats.detections, bg: 'bg-[#F3E5F5]' },
   ]
 
   return (

@@ -8,6 +8,7 @@ import mongoose from 'mongoose';
 import authRoutes from './auth.routes.js';
 import petRoutes from './pets.routes.js';
 import dashboardRoutes from './dashboard.routes.js';
+import detectionRoutes from './detections.routes.js';
 
 const router = Router();
 
@@ -24,5 +25,6 @@ router.get('/health', (_req, res) => {
 router.use('/auth', authRoutes);
 router.use('/pets', petRoutes);
 router.use('/dashboard', dashboardRoutes);
+router.use('/detections', detectionRoutes);
 
 export default router;

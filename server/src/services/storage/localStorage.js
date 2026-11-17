@@ -36,6 +36,17 @@ export const localStorage = {
     return { key };
   },
 
+  /** Duplicate a stored file into another folder (e.g. detection photo → pet photo). */
+  async copy(key, { folder }) {
+    if (!key || !SAFE_KEY.test(key)) throw new Error('Invalid storage key');
+    const ext = key.split('.').pop();
+    const newKey = `${folder}/${crypto.randomUUID()}.${ext}`;
+    const target = path.join(UPLOAD_ROOT, newKey);
+    await fs.mkdir(path.dirname(target), { recursive: true });
+    await fs.copyFile(path.join(UPLOAD_ROOT, key), target);
+    return { key: newKey };
+  },
+
   /** Delete a stored file. Missing files are ignored. */
   async remove(key) {
     if (!key || !SAFE_KEY.test(key)) return;

@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "Smart Pet Care System: React client, Express API and Python AI service",
+  "type": "module",
   "scripts": {
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
-    "dev": "concurrently -n api,web -c yellow,cyan \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "setup:ai": "node scripts/setup-ai.mjs",
+    "dev": "concurrently -n api,web,ai -c yellow,cyan,magenta \"npm run dev --prefix server\" \"npm run dev --prefix client\" \"node scripts/run-ai.mjs\"",
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
+    "dev:ai": "node scripts/run-ai.mjs",
     "build": "npm run build --prefix client"
   },
   "devDependencies": {

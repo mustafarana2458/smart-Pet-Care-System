@@ -4,14 +4,15 @@
  */
 import mongoose from 'mongoose';
 import { Pet } from '../models/Pet.js';
+import { Detection } from '../models/Detection.js';
 import { storage, safeRemove } from '../services/storage/index.js';
 import { HttpError, asyncHandler } from '../utils/httpError.js';
 import { birthDateFromAge } from '../utils/age.js';
 
 const PHOTO_FOLDER = 'pets';
 
-/** Map validated form fields to model fields. */
-function toPetFields(body) {
+/** Map validated form fields to model fields (also used when creating a pet from a detection). */
+export function toPetFields(body) {
   const hasAge = body.ageYears !== undefined || body.ageMonths !== undefined;
   return {
     name: body.name,
@@ -90,6 +91,8 @@ export const updatePet = asyncHandler(async (req, res) => {
 export const deletePet = asyncHandler(async (req, res) => {
   const pet = await findOwnPet(req);
   await pet.deleteOne();
+  // Keep detection history, but unlink it from the deleted pet
+  await Detection.updateMany({ owner: req.user._id, pet: pet._id }, { $set: { pet: null } });
   await safeRemove(pet.photo?.key);
   res.json({ message: 'Pet deleted.', id: pet._id.toString() });
 });

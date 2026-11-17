@@ -1,0 +1,12 @@
+# Smart Pet Care AI service (CPU only).
+# Install with:  pip install -r requirements.txt
+# The extra index provides the small CPU-only PyTorch build (no CUDA download).
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.6
+transformers>=4.46
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pillow>=10.4
+python-dotenv>=1.0

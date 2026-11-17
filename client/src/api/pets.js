@@ -5,7 +5,7 @@ import { http } from './http'
  * `values` are the form fields; `photo` is a File (new upload) or null;
  * `removePhoto` deletes the current photo when editing.
  */
-function toFormData(values, { photo, removePhoto } = {}) {
+export function toFormData(values, { photo, removePhoto } = {}) {
   const fd = new FormData()
   for (const [key, value] of Object.entries(values)) {
     fd.append(key, value === null || value === undefined ? '' : String(value))

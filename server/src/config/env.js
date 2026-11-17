@@ -40,6 +40,15 @@ const schema = z.object({
   UPLOAD_DIR: z.string().default('uploads'),
   // Max upload size in megabytes
   MAX_UPLOAD_MB: z.coerce.number().positive().max(20).default(5),
+
+  // Python AI service (breed detection). Only this server calls it.
+  AI_SERVICE_URL: z
+    .string()
+    .default('http://127.0.0.1:8000')
+    .transform((v) => v.replace(/\/+$/, '')),
+  // Shared secret sent as X-Service-Token; must match AI_SERVICE_TOKEN in ai-service/.env
+  AI_SERVICE_TOKEN: z.string().default(''),
+  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
 });
 
 const parsed = schema.safeParse(process.env);

@@ -65,8 +65,18 @@ function FieldError({ msg }) {
   return msg ? <p className="text-xs text-red-600 mt-1">{msg}</p> : null
 }
 
-export default function PetFormModal({ open, pet, onClose, onSaved }) {
+/**
+ * Props:
+ *  - pet: existing pet to edit, or null to create a new one
+ *  - defaults: initial values for a new pet (e.g. { type, breed } from a detection result)
+ *  - defaultPhotoUrl: photo used for a new pet unless the user changes/removes it
+ *  - title: optional heading override
+ *  - onSubmit(payload, { photo, removePhoto }): optional custom save (must resolve to { pet })
+ */
+export default function PetFormModal({ open, pet, defaults, defaultPhotoUrl, title, onSubmit, onClose, onSaved }) {
   const editing = !!pet
+  // The photo shown before the user picks a new one: the pet's own, or the provided default
+  const existingPhotoUrl = editing ? pet.photoUrl : defaultPhotoUrl
   const fileRef = useRef(null)
   const [values, setValues] = useState(BLANK)
   const [photo, setPhoto] = useState(null) // newly chosen File
@@ -78,12 +88,12 @@ export default function PetFormModal({ open, pet, onClose, onSaved }) {
   // Reset the form whenever the modal opens (for a new pet or a different pet)
   useEffect(() => {
     if (!open) return
-    setValues(toFormValues(pet))
+    setValues(pet ? toFormValues(pet) : { ...BLANK, ...defaults })
     setPhoto(null)
     setRemovePhoto(false)
     setErrors({})
     setFormError('')
-  }, [open, pet])
+  }, [open, pet, defaults])
 
   // Local preview URL for a newly selected file (revoked when it changes)
   const previewUrl = useMemo(() => (photo ? URL.createObjectURL(photo) : null), [photo])
@@ -99,7 +109,7 @@ export default function PetFormModal({ open, pet, onClose, onSaved }) {
 
   if (!open) return null
 
-  const currentPhoto = previewUrl || (!removePhoto && pet?.photoUrl ? assetUrl(pet.photoUrl) : null)
+  const currentPhoto = previewUrl || (!removePhoto && existingPhotoUrl ? assetUrl(existingPhotoUrl) : null)
 
   const set = (name) => (e) => {
     setValues((p) => ({ ...p, [name]: e.target.value }))
@@ -125,7 +135,7 @@ export default function PetFormModal({ open, pet, onClose, onSaved }) {
 
   const clearPhoto = () => {
     setPhoto(null)
-    if (pet?.photoUrl) setRemovePhoto(true)
+    if (existingPhotoUrl) setRemovePhoto(true)
   }
 
   const submit = async (e) => {
@@ -138,9 +148,11 @@ export default function PetFormModal({ open, pet, onClose, onSaved }) {
     const payload = { ...values, name: values.name.trim(), breed: values.breed.trim(), notes: values.notes.trim() }
     setSaving(true)
     try {
-      const { pet: saved } = editing
-        ? await petsApi.update(pet.id, payload, { photo, removePhoto })
-        : await petsApi.create(payload, { photo })
+      const { pet: saved } = onSubmit
+        ? await onSubmit(payload, { photo, removePhoto })
+        : editing
+          ? await petsApi.update(pet.id, payload, { photo, removePhoto })
+          : await petsApi.create(payload, { photo })
       onSaved(saved)
     } catch (err) {
       setErrors(err.fieldErrors || {})
@@ -157,7 +169,7 @@ export default function PetFormModal({ open, pet, onClose, onSaved }) {
                    max-h-[95vh] overflow-y-auto p-5 sm:p-7">
         <div className="flex items-center justify-between mb-5">
           <h2 id="pet-form-title" className="font-display text-xl font-bold text-text-main">
-            {editing ? `Edit ${pet.name}` : 'Add New Pet'}
+            {title || (editing ? `Edit ${pet.name}` : 'Add New Pet')}
           </h2>
           <button onClick={onClose} disabled={saving} aria-label="Close"
             className="text-text-muted hover:text-text-main"><X size={18} /></button>
