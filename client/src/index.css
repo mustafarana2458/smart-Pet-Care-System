@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --dark:         #622B14;
+    --mid:          #995F2F;
+    --sage:         #978F66;
+    --cream:        #E4D6A9;
+    --cream-light:  #F5EED8;
+    --cream-dark:   #D4C48A;
+    --parchment:    #FEFCF5;
+    --text:         #2C1A0E;
+    --text-soft:    #6B4C30;
+    --text-muted:   #9B836A;
+    --border:       #D9C99A;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #F0E8D0;
+    color: var(--text);
+    margin: 0;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-light); }
+  ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--mid); }
+}
+
+@layer components {
+  /* ── AUTH ── */
+  .auth-input {
+    @apply w-full pl-10 pr-4 py-3 rounded-xl border border-border bg-cream-light
+           font-body text-sm text-text-main outline-none transition-all duration-200
+           focus:border-mid focus:bg-parchment focus:ring-2 focus:ring-mid/20
+           placeholder:text-text-muted;
+  }
+
+  .btn-primary {
+    @apply w-full py-3 rounded-xl bg-dark text-cream font-body font-semibold text-sm
+           tracking-wide transition-all duration-200 hover:bg-mid active:scale-[.98]
+           cursor-pointer border-none;
+  }
+
+  .btn-google {
+    @apply w-full py-3 rounded-xl border border-border bg-parchment font-body
+           font-medium text-sm text-text-main flex items-center justify-center gap-2
+           transition-all duration-200 hover:bg-cream-light hover:border-sage cursor-pointer;
+  }
+
+  .btn-outline {
+    @apply px-4 py-2 rounded-lg border border-border bg-transparent font-body
+           font-medium text-sm text-text-soft transition-all duration-150
+           hover:border-mid hover:text-mid cursor-pointer;
+  }
+
+  /* ── SIDEBAR NAV ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-[10px] rounded-xl cursor-pointer
+           transition-all duration-150 text-sm font-medium text-text-soft
+           hover:bg-cream-light hover:text-text-main;
+  }
+  .nav-item.active {
+    @apply bg-dark text-cream font-semibold hover:bg-mid hover:text-cream;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    @apply bg-parchment rounded-xl border border-border shadow-card p-5;
+  }
+
+  .stat-card {
+    @apply bg-parchment rounded-xl border border-border shadow-card p-5
+           hover:shadow-lg transition-shadow duration-200;
+  }
+
+  .qa-card {
+    @apply bg-parchment rounded-xl border border-border shadow-card p-5
+           cursor-pointer transition-all duration-200
+           hover:-translate-y-1 hover:shadow-lg hover:border-sage;
+  }
+
+  /* ── TAGS ── */
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  /* ── FILTER BUTTONS ── */
+  .filter-btn {
+    @apply px-4 py-2 rounded-full border border-border bg-parchment text-xs font-medium
+           text-text-soft cursor-pointer transition-all duration-150
+           hover:bg-dark hover:text-cream hover:border-dark;
+  }
+  .filter-btn.active {
+    @apply bg-dark text-cream border-dark;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .pbar-track {
+    @apply h-2.5 bg-cream rounded-full overflow-hidden;
+  }
+  .pbar-fill {
+    @apply h-full rounded-full transition-all duration-700;
+  }
+}
+
+/* Absolute icon inside input */
+.abs-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Page transition */
+.page-enter {
+  animation: pageIn 0.25s ease forwards;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Upload zone hover */
+.upload-zone {
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-zone:hover {
+  border-color: var(--mid);
+  background: var(--cream);
+}
+
+/* Confidence bar animation */
+.confidence-bar {
+  animation: growBar 1s ease forwards;
+}
+@keyframes growBar {
+  from { width: 0; }
+}

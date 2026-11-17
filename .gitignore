@@ -1,0 +1,37 @@
+# ── Secrets / environment ──
+.env
+.env.*
+!.env.example
+
+# ── Node ──
+node_modules/
+npm-debug.log*
+dist/
+coverage/
+
+# ── Uploaded files (user content, never committed) ──
+server/uploads/
+
+# ── Python / AI service ──
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Downloaded model weights / Hugging Face cache
+ai-service/models/
+ai-service/.cache/
+*.safetensors
+*.onnx
+
+# ── Client documents (contain personal data; kept out of git on purpose) ──
+*.pdf
+PROJECT_ANALYSIS.md
+
+# ── OS / editors ──
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

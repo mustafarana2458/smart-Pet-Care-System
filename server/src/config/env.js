@@ -1,0 +1,52 @@
+/**
+ * Loads environment variables from server/.env and validates them once at startup,
+ * so the rest of the code can import a typed, trusted `env` object.
+ * If a required variable is missing the server refuses to start with a clear message.
+ */
+import dotenv from 'dotenv';
+import { z } from 'zod';
+
+dotenv.config({ quiet: true });
+
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
+  PORT: z.coerce.number().int().positive().default(5000),
+
+  // MongoDB connection string (Atlas "mongodb+srv://..." or local "mongodb://127.0.0.1:27017/smart_pet_care")
+  MONGO_URI: z
+    .string({ error: 'is required (see server/.env.example)' })
+    .min(1, 'is required (see server/.env.example)'),
+
+  // JWT signing secret: long random string, never committed
+  JWT_SECRET: z
+    .string({ error: 'is required (see server/.env.example)' })
+    .min(32, 'must be at least 32 characters long'),
+  JWT_EXPIRES_IN: z.string().default('7d'),
+
+  // Frontend origin(s) allowed by CORS, comma-separated (e.g. "http://localhost:5173,https://app.example.com")
+  CLIENT_URL: z.string().default('http://localhost:5173'),
+
+  // Cookie settings: for a cross-site deployment use COOKIE_SECURE=true and COOKIE_SAMESITE=none
+  COOKIE_SECURE: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+  COOKIE_SAMESITE: z.enum(['lax', 'strict', 'none']).default('lax'),
+});
+
+const parsed = schema.safeParse(process.env);
+
+if (!parsed.success) {
+  console.error('\n[config] Invalid or missing environment variables:');
+  for (const issue of parsed.error.issues) {
+    console.error(`  - ${issue.path.join('.')}: ${issue.message}`);
+  }
+  console.error('\nCopy server/.env.example to server/.env and fill in the values.\n');
+  process.exit(1);
+}
+
+export const env = {
+  ...parsed.data,
+  CLIENT_ORIGINS: parsed.data.CLIENT_URL.split(',').map((s) => s.trim()).filter(Boolean),
+  isProduction: parsed.data.NODE_ENV === 'production',
+};

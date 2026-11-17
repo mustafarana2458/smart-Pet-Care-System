@@ -1,0 +1,47 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import { ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards'
+import LandingPage    from './pages/LandingPage'
+import SignUp         from './pages/SignUp'
+import SignIn         from './pages/SignIn'
+import Dashboard      from './pages/Dashboard'
+import PetProfile     from './pages/PetProfile'
+import BreedDetection from './pages/BreedDetection'
+import HealthGuide    from './pages/HealthGuide'
+import DietPlan       from './pages/DietPlan'
+import VetLocator     from './pages/VetLocator'
+import AppLayout      from './components/AppLayout'
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public */}
+          <Route path="/" element={<LandingPage />} />
+
+          {/* Only for signed-out users */}
+          <Route element={<PublicOnlyRoute />}>
+            <Route path="/signup" element={<SignUp />} />
+            <Route path="/signin" element={<SignIn />} />
+          </Route>
+
+          {/* Signed-in users only (sidebar + topbar layout) */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<AppLayout />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/pets"      element={<PetProfile />} />
+              <Route path="/detect"    element={<BreedDetection />} />
+              <Route path="/health"    element={<HealthGuide />} />
+              <Route path="/diet"      element={<DietPlan />} />
+              <Route path="/vets"      element={<VetLocator />} />
+              {/* /admin/* will be added here behind <RoleRoute roles={['admin']} /> if confirmed */}
+            </Route>
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  )
+}
