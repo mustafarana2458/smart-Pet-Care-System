@@ -12,7 +12,7 @@ const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   PORT: z.coerce.number().int().positive().default(5000),
 
-  // MongoDB connection string (Atlas "mongodb+srv://..." or local "mongodb://127.0.0.1:27017/smart_pet_care")
+  // MongoDB connection string (default: local "mongodb://127.0.0.1:27017/smart_pet_care"; Atlas "mongodb+srv://..." also works)
   MONGO_URI: z
     .string({ error: 'is required (see server/.env.example)' })
     .min(1, 'is required (see server/.env.example)'),
