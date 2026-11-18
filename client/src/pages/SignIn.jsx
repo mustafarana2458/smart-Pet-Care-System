@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Mail, Lock } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { AuthCard, Field, FormAlert, SubmitButton } from '../components/auth/AuthLayout'
+import usePageTitle from '../hooks/usePageTitle'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -16,6 +17,7 @@ function validate({ email, password }) {
 }
 
 export default function SignIn() {
+  usePageTitle('Sign in')
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

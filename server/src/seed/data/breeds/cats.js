@@ -3,15 +3,18 @@
  * domestic / mixed cat. Cat weights and life expectancy are typical ranges from breed
  * registries and veterinary breed guides; where no reliable range exists it is left out.
  */
-import { SRC, ISSUE, w, wSex, life } from './common.js';
+import { SRC, ISSUE, w, life } from './common.js';
+
+/** Purina UK breed page (typical weight and lifespan used for every cat breed, one consistent source). */
+const purina = (slug) => ({ title: 'Purina UK: cat breed guide (weight and lifespan)', url: `https://www.purina.co.uk/find-a-pet/cat-breeds/${slug}` });
 
 export const catsFull = [
   {
     name: 'Persian',
+    weightKg: w(3.2, 5.4),
+    lifeExpectancyYears: life(10, 12),
     aliases: ['Persian cat'],
     sizeGroup: 'medium',
-    weightKg: w(3, 5.5),
-    lifeExpectancyYears: life(12, 15),
     overview: 'A calm, affectionate cat with a long coat and a flat face. Very popular in Pakistan. Needs daily grooming.',
     healthIssues: [
       {
@@ -51,14 +54,14 @@ export const catsFull = [
       heatNote: 'Flat face and thick coat: keep in a cool room in summer; a short "lion cut" by a groomer can help.',
     },
     dietNotes: ['Hairball care: daily brushing; a hairball-control food may help.', 'Flat-faced cats may prefer shallow bowls and kibble shaped for easy pick-up.'],
-    sources: [SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
+    sources: [purina('persian'), SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
   },
   {
     name: 'Siamese',
+    weightKg: w(5, 6.5),
+    lifeExpectancyYears: life(8, 15),
     aliases: ['Siamese cat'],
     sizeGroup: 'medium',
-    weightKg: null,
-    lifeExpectancyYears: life(15, 20),
     overview: 'A slim, very vocal and social cat with blue eyes and a pointed coat pattern. Needs company and play.',
     healthIssues: [
       {
@@ -90,15 +93,15 @@ export const catsFull = [
       heatNote: 'Short coat helps, but keep water fresh and the home cool in summer.',
     },
     dietNotes: ['Slim build: monitor body condition rather than weight alone.'],
-    note: 'No reliable weight range is given because Siamese body type varies a lot between lines.',
-    sources: [SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
+    note: 'Siamese body type varies a lot between lines (slim modern vs heavier traditional), so judge body condition rather than the weight range alone.',
+    sources: [purina('siamese'), SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
   },
   {
     name: 'Maine Coon',
+    weightKg: w(4.8, 8.2),
+    lifeExpectancyYears: life(9, 15),
     aliases: [],
     sizeGroup: 'large',
-    weightKg: wSex([6, 8], [4, 5.5]),
-    lifeExpectancyYears: life(12, 15),
     overview: 'A large, friendly, long-haired cat that matures slowly (up to 3–4 years).',
     healthIssues: [
       ISSUE.hcmCat('Maine Coon'),
@@ -124,14 +127,14 @@ export const catsFull = [
       heatNote: 'Thick coat: keep cool in summer and brush out loose undercoat.',
     },
     dietNotes: ['Large, slow-maturing breed: a kitten food is often used until about 12 months; ask your vet.'],
-    sources: [SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
+    sources: [purina('maine-coon'), SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
   },
   {
     name: 'Ragdoll',
+    weightKg: w(4.5, 9),
+    lifeExpectancyYears: life(12, 17),
     aliases: [],
     sizeGroup: 'large',
-    weightKg: wSex([7, 9], [4.5, 7]),
-    lifeExpectancyYears: life(12, 15),
     overview: 'A large, gentle, blue-eyed cat known for relaxing when picked up.',
     healthIssues: [
       ISSUE.hcmCat('Ragdoll'),
@@ -150,14 +153,14 @@ export const catsFull = [
       heatNote: 'Keep indoors and cool in summer.',
     },
     dietNotes: ['Measure food: Ragdolls are prone to weight gain.'],
-    sources: [SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
+    sources: [purina('ragdoll'), SRC.cfa, SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
   },
   {
     name: 'Bengal',
+    weightKg: w(3.6, 7.7),
+    lifeExpectancyYears: life(10, 16),
     aliases: [],
     sizeGroup: 'medium',
-    weightKg: w(3.6, 6.8),
-    lifeExpectancyYears: life(12, 16),
     overview: 'An energetic, athletic cat with a spotted "wild" coat. Needs a lot of activity.',
     healthIssues: [
       {
@@ -183,14 +186,14 @@ export const catsFull = [
       heatNote: 'Keep play sessions to the cooler parts of the day in summer.',
     },
     dietNotes: ['Active cats may need more calories; adjust by body condition.'],
-    sources: [SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
+    sources: [purina('bengal'), SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
   },
   {
     name: 'British Shorthair',
+    weightKg: w(3, 7.7),
+    lifeExpectancyYears: life(12, 17),
     aliases: ['British Blue', 'BSH'],
     sizeGroup: 'medium',
-    weightKg: wSex([4, 8], [3, 5.5]),
-    lifeExpectancyYears: life(12, 17),
     overview: 'A calm, sturdy cat with a dense coat; the blue-grey "British Blue" is popular in Pakistan.',
     healthIssues: [
       ISSUE.hcmCat('British Shorthair'),
@@ -216,7 +219,7 @@ export const catsFull = [
       heatNote: 'Dense coat: keep in a cool room during summer.',
     },
     dietNotes: ['Measure meals: prone to weight gain.'],
-    sources: [SRC.cfa, SRC.icatcare, SRC.gough],
+    sources: [purina('british-shorthair'), SRC.cfa, SRC.icatcare, SRC.gough],
   },
   {
     name: 'Domestic / mixed cat',
@@ -271,10 +274,21 @@ export const catsFull = [
 
 export const catsShort = [
   {
-    name: 'Abyssinian',
+    name: 'Egyptian Mau',
+    weightKg: w(2.7, 6),
+    lifeExpectancyYears: life(12, 15),
     sizeGroup: 'medium',
-    weightKg: null,
-    lifeExpectancyYears: null,
+    overview: 'An athletic, naturally spotted short-haired cat, known for its speed.',
+    healthIssues: [],
+    care: { coat: 'Short coat; weekly brushing.', exercise: 'Very active; daily play.', heatTolerance: 'moderate', heatNote: '' },
+    note: 'No common breed-specific disease is well documented for the Egyptian Mau; follow general cat care.',
+    sources: [purina('egyptian-mau'), SRC.icatcare],
+  },
+  {
+    name: 'Abyssinian',
+    weightKg: w(2.7, 4.5),
+    lifeExpectancyYears: life(9, 15),
+    sizeGroup: 'medium',
     overview: 'An active, curious, short-haired cat.',
     healthIssues: [
       {
@@ -300,13 +314,13 @@ export const catsShort = [
       },
     ],
     care: { coat: 'Short coat; weekly brushing.', exercise: 'Very active; daily play.', heatTolerance: 'moderate', heatNote: '' },
-    sources: [SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
+    sources: [purina('abyssinian'), SRC.icatcare, SRC.gough, SRC.ucdavisVgl],
   },
   {
     name: 'Sphynx',
+    weightKg: w(2.5, 5.5),
+    lifeExpectancyYears: life(8, 14),
     sizeGroup: 'medium',
-    weightKg: null,
-    lifeExpectancyYears: null,
     overview: 'A hairless, very affectionate cat that needs regular skin care.',
     healthIssues: [
       ISSUE.hcmCat('Sphynx'),
@@ -331,13 +345,13 @@ export const catsShort = [
       heatTolerance: 'moderate',
       heatNote: 'Keep out of direct sun (sunburn) and provide a cool room in summer.',
     },
-    sources: [SRC.icatcare, SRC.gough],
+    sources: [purina('sphynx'), SRC.icatcare, SRC.gough],
   },
   {
     name: 'Bombay',
+    weightKg: w(3.6, 6.8),
+    lifeExpectancyYears: life(12, 20),
     sizeGroup: 'medium',
-    weightKg: null,
-    lifeExpectancyYears: null,
     overview: 'A sleek, black, short-haired cat developed from the Burmese.',
     healthIssues: [
       {
@@ -349,30 +363,30 @@ export const catsShort = [
       },
     ],
     care: { coat: 'Short glossy coat; weekly brushing.', exercise: 'Playful; daily play.', heatTolerance: 'moderate', heatNote: '' },
-    sources: [SRC.icatcare, SRC.ucdavisVgl],
+    sources: [purina('bombay'), SRC.icatcare, SRC.ucdavisVgl],
   },
   {
     name: 'Birman',
+    weightKg: w(2.7, 5.4),
+    lifeExpectancyYears: life(12, 16),
     sizeGroup: 'medium',
-    weightKg: null,
-    lifeExpectancyYears: null,
     overview: 'A gentle, semi-long-haired cat with a pointed coat and white "gloves".',
     healthIssues: [],
     care: { coat: 'Semi-long coat; brush 2–3 times a week.', exercise: 'Calm; daily play.', heatTolerance: 'moderate', heatNote: '' },
     note: 'No common breed-specific disease is well documented for the Birman; follow general cat care.',
-    sources: [SRC.icatcare],
+    sources: [purina('birman'), SRC.icatcare],
   },
   {
     name: 'Russian Blue',
+    weightKg: w(3, 7),
+    lifeExpectancyYears: life(10, 15),
     sizeGroup: 'medium',
-    weightKg: null,
-    lifeExpectancyYears: null,
     overview: 'A quiet, gentle cat with a dense blue-grey coat.',
     healthIssues: [],
     care: { coat: 'Dense short coat; weekly brushing.', exercise: 'Daily play.', heatTolerance: 'moderate', heatNote: '' },
     note: 'No common breed-specific disease is well documented for the Russian Blue; follow general cat care.',
-    sources: [SRC.icatcare],
+    sources: [purina('russian-blue'), SRC.icatcare],
   },
 ];
 
-export const catsBasic = [{ name: 'Egyptian Mau', sizeGroup: 'medium' }];
+export const catsBasic = [];

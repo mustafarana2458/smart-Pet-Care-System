@@ -10,6 +10,7 @@ import { dashboardApi } from '../api/pets'
 import PetAvatar from '../components/pets/PetAvatar'
 import { ErrorState, Spinner } from '../components/ui/States'
 import { formatAge, PET_TYPE_LABEL } from '../utils/pets'
+import usePageTitle from '../hooks/usePageTitle'
 
 const quickActions = [
   { icon: '📤', title: 'Upload Pet Image',  sub: 'Detect breed using AI',     path: '/detect' },
@@ -19,6 +20,7 @@ const quickActions = [
 ]
 
 export default function Dashboard() {
+  usePageTitle('Dashboard')
   const navigate = useNavigate()
   const { user } = useAuth()
   const firstName = user?.name?.split(' ')[0] || 'there'
@@ -60,7 +62,7 @@ export default function Dashboard() {
 
       {/* Stats */}
       {status !== 'error' && (
-        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mb-7">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-7 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
           {stats.map(({ icon, label, value, bg }) => (
             <div key={label} className="stat-card">
               <div className={`w-11 h-11 ${bg} rounded-xl flex items-center justify-center text-xl mb-3`}>{icon}</div>

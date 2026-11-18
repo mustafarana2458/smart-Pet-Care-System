@@ -1,0 +1,2187 @@
+{
+ "German Shepherd": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 41
+   },
+   "female": {
+    "min": 23,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/german-shepherd-dog/",
+  "akcWeightText": "65-90 pounds (male) | 50-70 pounds (female)",
+  "note": null
+ },
+ "Labrador Retriever": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 36
+   },
+   "female": {
+    "min": 25,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/labrador-retriever/",
+  "akcWeightText": "65-80 pounds (male) | 55-70 pounds (female)",
+  "note": null
+ },
+ "Golden Retriever": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 34
+   },
+   "female": {
+    "min": 25,
+    "max": 29
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/golden-retriever/",
+  "akcWeightText": "65-75 pounds (male) | 55-65 pounds (female)",
+  "note": null
+ },
+ "Siberian Husky": {
+  "weightKg": {
+   "male": {
+    "min": 20,
+    "max": 27
+   },
+   "female": {
+    "min": 16,
+    "max": 23
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/siberian-husky/",
+  "akcWeightText": "45-60 pounds (male) | 35-50 pounds (female)",
+  "note": null
+ },
+ "Rottweiler": {
+  "weightKg": {
+   "male": {
+    "min": 43,
+    "max": 61
+   },
+   "female": {
+    "min": 36,
+    "max": 45
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 9,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/rottweiler/",
+  "akcWeightText": "95-135 pounds (male) | 80-100 pounds (female)",
+  "note": null
+ },
+ "Doberman": {
+  "weightKg": {
+   "male": {
+    "min": 34,
+    "max": 45
+   },
+   "female": {
+    "min": 27,
+    "max": 41
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/doberman-pinscher/",
+  "akcWeightText": "75-100 pounds (male) | 60-90 pounds (female)",
+  "note": null
+ },
+ "Belgian Malinois": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 36
+   },
+   "female": {
+    "min": 18,
+    "max": 27
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 14,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/belgian-malinois/",
+  "akcWeightText": "60-80 pounds (male) | 40-60 pounds (female)",
+  "note": null
+ },
+ "Pug": {
+  "weightKg": {
+   "male": {
+    "min": 6.4,
+    "max": 8.2
+   },
+   "female": {
+    "min": 6.4,
+    "max": 8.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/pug/",
+  "akcWeightText": "14-18 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Shih Tzu": {
+  "weightKg": {
+   "male": {
+    "min": 4.1,
+    "max": 7.3
+   },
+   "female": {
+    "min": 4.1,
+    "max": 7.3
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 18
+  },
+  "url": "https://www.akc.org/dog-breeds/shih-tzu/",
+  "akcWeightText": "9-16 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Pomeranian": {
+  "weightKg": {
+   "male": {
+    "min": 1.4,
+    "max": 3.2
+   },
+   "female": {
+    "min": 1.4,
+    "max": 3.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/pomeranian/",
+  "akcWeightText": "3-7 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Beagle": {
+  "weightKg": {
+   "male": {
+    "min": null,
+    "max": 14
+   },
+   "female": {
+    "min": null,
+    "max": 14
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/beagle/",
+  "akcWeightText": "under 20 pounds (13 inches & under) | 20-30 pounds (13-15 inches)",
+  "note": "AKC lists two sizes: under 20 lb (13 in & under) and 20–30 lb (13–15 in)."
+ },
+ "French Bulldog": {
+  "weightKg": {
+   "male": {
+    "min": null,
+    "max": 13
+   },
+   "female": {
+    "min": null,
+    "max": 13
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/french-bulldog/",
+  "akcWeightText": "under 28 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "English Bulldog": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 23
+   },
+   "female": {
+    "min": 18,
+    "max": 18
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 8,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/bulldog/",
+  "akcWeightText": "50 pounds (male) | 40 pounds (female)",
+  "note": null
+ },
+ "Chihuahua": {
+  "weightKg": {
+   "male": {
+    "min": null,
+    "max": 2.7
+   },
+   "female": {
+    "min": null,
+    "max": 2.7
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 14,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/chihuahua/",
+  "akcWeightText": "not exceeding 6 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Maltese": {
+  "weightKg": {
+   "male": {
+    "min": null,
+    "max": 3.2
+   },
+   "female": {
+    "min": null,
+    "max": 3.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/maltese/",
+  "akcWeightText": "under 7 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Pekingese": {
+  "weightKg": {
+   "male": {
+    "min": null,
+    "max": 6.4
+   },
+   "female": {
+    "min": null,
+    "max": 6.4
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/pekingese/",
+  "akcWeightText": "up to 14 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Cavalier King Charles Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 5.9,
+    "max": 8.2
+   },
+   "female": {
+    "min": 5.9,
+    "max": 8.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/cavalier-king-charles-spaniel/",
+  "akcWeightText": "13-18 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Yorkshire Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 3.2,
+    "max": 3.2
+   },
+   "female": {
+    "min": 3.2,
+    "max": 3.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/yorkshire-terrier/",
+  "akcWeightText": "7 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Miniature Schnauzer": {
+  "weightKg": {
+   "male": {
+    "min": 5.0,
+    "max": 9.1
+   },
+   "female": {
+    "min": 5.0,
+    "max": 9.1
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/miniature-schnauzer/",
+  "akcWeightText": "11-20 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Boxer": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 36
+   },
+   "female": {
+    "min": 23,
+    "max": 29
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/boxer/",
+  "akcWeightText": "65-80 pounds (male) | females are about 15 pounds less than male",
+  "note": "Female range derived from AKC: \"females are about 15 pounds less than male\"."
+ },
+ "Dalmatian": {
+  "weightKg": {
+   "male": {
+    "min": 20,
+    "max": 32
+   },
+   "female": {
+    "min": 20,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/dalmatian/",
+  "akcWeightText": "45-70 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Great Dane": {
+  "weightKg": {
+   "male": {
+    "min": 64,
+    "max": 79
+   },
+   "female": {
+    "min": 50,
+    "max": 64
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 7,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/great-dane/",
+  "akcWeightText": "140-175 pounds (male) | 110-140 pounds (female)",
+  "note": null
+ },
+ "Saint Bernard": {
+  "weightKg": {
+   "male": {
+    "min": 64,
+    "max": 82
+   },
+   "female": {
+    "min": 54,
+    "max": 64
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 8,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/saint-bernard/",
+  "akcWeightText": "140-180 pounds (male) | 120-140 pounds (female)",
+  "note": null
+ },
+ "Bernese Mountain Dog": {
+  "weightKg": {
+   "male": {
+    "min": 36,
+    "max": 52
+   },
+   "female": {
+    "min": 32,
+    "max": 43
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 7,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/bernese-mountain-dog/",
+  "akcWeightText": "80-115 pounds (male) | 70-95 pounds (female)",
+  "note": null
+ },
+ "Newfoundland": {
+  "weightKg": {
+   "male": {
+    "min": 59,
+    "max": 68
+   },
+   "female": {
+    "min": 45,
+    "max": 54
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 9,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/newfoundland/",
+  "akcWeightText": "130-150 pounds (male) | 100-120 pounds (female)",
+  "note": null
+ },
+ "Alaskan Malamute": {
+  "weightKg": {
+   "male": {
+    "min": 39,
+    "max": 39
+   },
+   "female": {
+    "min": 34,
+    "max": 34
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/alaskan-malamute/",
+  "akcWeightText": "85 pounds (male) | 75 pounds (female)",
+  "note": null
+ },
+ "Samoyed": {
+  "weightKg": {
+   "male": {
+    "min": 20,
+    "max": 29
+   },
+   "female": {
+    "min": 16,
+    "max": 23
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/samoyed/",
+  "akcWeightText": "45-65 pounds (male) | 35-50 pounds (female)",
+  "note": null
+ },
+ "Chow Chow": {
+  "weightKg": {
+   "male": {
+    "min": 20,
+    "max": 32
+   },
+   "female": {
+    "min": 20,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 8,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/chow-chow/",
+  "akcWeightText": "45-70 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Cocker Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 11,
+    "max": 14
+   },
+   "female": {
+    "min": 9.1,
+    "max": 11
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/cocker-spaniel/",
+  "akcWeightText": "25-30 pounds (male) | 20-25 pounds (female)",
+  "note": null
+ },
+ "English Springer Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 23
+   },
+   "female": {
+    "min": 18,
+    "max": 18
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/english-springer-spaniel/",
+  "akcWeightText": "50 pounds (male) | 40 pounds (female)",
+  "note": null
+ },
+ "Border Collie": {
+  "weightKg": {
+   "male": {
+    "min": 14,
+    "max": 25
+   },
+   "female": {
+    "min": 14,
+    "max": 25
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/border-collie/",
+  "akcWeightText": "30-55 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Shetland Sheepdog": {
+  "weightKg": {
+   "male": {
+    "min": 6.8,
+    "max": 11
+   },
+   "female": {
+    "min": 6.8,
+    "max": 11
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/shetland-sheepdog/",
+  "akcWeightText": "15-25 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Rough Collie": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 34
+   },
+   "female": {
+    "min": 23,
+    "max": 29
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/collie/",
+  "akcWeightText": "60-75 pounds (male) | 50-65 pounds (female)",
+  "note": null
+ },
+ "Boston Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 5.4,
+    "max": 11
+   },
+   "female": {
+    "min": 5.4,
+    "max": 11
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/boston-terrier/",
+  "akcWeightText": "12-25 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Staffordshire Bull Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 13,
+    "max": 17
+   },
+   "female": {
+    "min": 11,
+    "max": 15
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/staffordshire-bull-terrier/",
+  "akcWeightText": "28-38 pounds (male) | 24-34 pounds (female)",
+  "note": null
+ },
+ "American Staffordshire Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 32
+   },
+   "female": {
+    "min": 18,
+    "max": 25
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/american-staffordshire-terrier/",
+  "akcWeightText": "55-70 pounds (male) | 40-55 pounds (female)",
+  "note": null
+ },
+ "Bullmastiff": {
+  "weightKg": {
+   "male": {
+    "min": 50,
+    "max": 59
+   },
+   "female": {
+    "min": 45,
+    "max": 54
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 7,
+   "max": 9
+  },
+  "url": "https://www.akc.org/dog-breeds/bullmastiff/",
+  "akcWeightText": "110-130 pounds (male) | 100-120 pounds (female)",
+  "note": null
+ },
+ "West Highland White Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 6.8,
+    "max": 9.1
+   },
+   "female": {
+    "min": 6.8,
+    "max": 9.1
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/west-highland-white-terrier/",
+  "akcWeightText": "15-20 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Lhasa Apso": {
+  "weightKg": {
+   "male": {
+    "min": 5.4,
+    "max": 8.2
+   },
+   "female": {
+    "min": 5.4,
+    "max": 8.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/lhasa-apso/",
+  "akcWeightText": "12-18 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Toy Poodle": {
+  "weightKg": {
+   "male": {
+    "min": 1.8,
+    "max": 2.7
+   },
+   "female": {
+    "min": 1.8,
+    "max": 2.7
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 18
+  },
+  "url": "https://www.akc.org/dog-breeds/poodle-toy/",
+  "akcWeightText": "4-6 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Miniature Poodle": {
+  "weightKg": {
+   "male": {
+    "min": 4.5,
+    "max": 6.8
+   },
+   "female": {
+    "min": 4.5,
+    "max": 6.8
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 18
+  },
+  "url": "https://www.akc.org/dog-breeds/poodle-miniature/",
+  "akcWeightText": "10-15 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Standard Poodle": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 32
+   },
+   "female": {
+    "min": 18,
+    "max": 23
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 18
+  },
+  "url": "https://www.akc.org/dog-breeds/poodle-standard/",
+  "akcWeightText": "60-70 pounds (male standard) | 40-50 pounds (female standard)",
+  "note": null
+ },
+ "Pembroke Welsh Corgi": {
+  "weightKg": {
+   "male": {
+    "min": null,
+    "max": 14
+   },
+   "female": {
+    "min": null,
+    "max": 13
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/pembroke-welsh-corgi/",
+  "akcWeightText": "up to 30 pounds (male) | up to 28 pounds (female)",
+  "note": null
+ },
+ "Weimaraner": {
+  "weightKg": {
+   "male": {
+    "min": 32,
+    "max": 41
+   },
+   "female": {
+    "min": 25,
+    "max": 34
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/weimaraner/",
+  "akcWeightText": "70-90 pounds (male) | 55-75 pounds (female)",
+  "note": null
+ },
+ "German Shorthaired Pointer": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 32
+   },
+   "female": {
+    "min": 20,
+    "max": 27
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/german-shorthaired-pointer/",
+  "akcWeightText": "55-70 pounds (male) | 45-60 pounds (female)",
+  "note": null
+ },
+ "Irish Setter": {
+  "weightKg": {
+   "male": {
+    "min": 32,
+    "max": 32
+   },
+   "female": {
+    "min": 27,
+    "max": 27
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/irish-setter/",
+  "akcWeightText": "70 pounds (male) | 60 pounds (female)",
+  "note": null
+ },
+ "Basenji": {
+  "weightKg": {
+   "male": {
+    "min": 11,
+    "max": 11
+   },
+   "female": {
+    "min": 10.0,
+    "max": 10.0
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/basenji/",
+  "akcWeightText": "24 pounds (male) | 22 pounds (female)",
+  "note": null
+ },
+ "Whippet": {
+  "weightKg": {
+   "male": {
+    "min": 11,
+    "max": 18
+   },
+   "female": {
+    "min": 11,
+    "max": 18
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/whippet/",
+  "akcWeightText": "25-40 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Afghan Hound": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 27
+   },
+   "female": {
+    "min": 23,
+    "max": 27
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 18
+  },
+  "url": "https://www.akc.org/dog-breeds/afghan-hound/",
+  "akcWeightText": "50-60 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Saluki": {
+  "weightKg": {
+   "male": {
+    "min": 18,
+    "max": 29
+   },
+   "female": {
+    "min": 18,
+    "max": 29
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 17
+  },
+  "url": "https://www.akc.org/dog-breeds/saluki/",
+  "akcWeightText": "40-65 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Rhodesian Ridgeback": {
+  "weightKg": {
+   "male": {
+    "min": 39,
+    "max": 39
+   },
+   "female": {
+    "min": 32,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/rhodesian-ridgeback/",
+  "akcWeightText": "85 pounds (male) | 70 pounds (female)",
+  "note": null
+ },
+ "Papillon": {
+  "weightKg": {
+   "male": {
+    "min": 2.3,
+    "max": 4.5
+   },
+   "female": {
+    "min": 2.3,
+    "max": 4.5
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 14,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/papillon/",
+  "akcWeightText": "5-10 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Miniature Pinscher": {
+  "weightKg": {
+   "male": {
+    "min": 3.6,
+    "max": 4.5
+   },
+   "female": {
+    "min": 3.6,
+    "max": 4.5
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/miniature-pinscher/",
+  "akcWeightText": "8-10 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Basset Hound": {
+  "weightKg": {
+   "male": {
+    "min": 18,
+    "max": 29
+   },
+   "female": {
+    "min": 18,
+    "max": 29
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/basset-hound/",
+  "akcWeightText": "40-65 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Bloodhound": {
+  "weightKg": {
+   "male": {
+    "min": 41,
+    "max": 50
+   },
+   "female": {
+    "min": 36,
+    "max": 45
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/bloodhound/",
+  "akcWeightText": "90-110 pounds (male) | 80-100 pounds (female)",
+  "note": null
+ },
+ "Great Pyrenees": {
+  "weightKg": {
+   "male": {
+    "min": 45,
+    "max": null
+   },
+   "female": {
+    "min": 39,
+    "max": null
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/great-pyrenees/",
+  "akcWeightText": "100 pounds & up (male) | 85 pounds & up (female)",
+  "note": null
+ },
+ "Tibetan Mastiff": {
+  "weightKg": {
+   "male": {
+    "min": 41,
+    "max": 68
+   },
+   "female": {
+    "min": 32,
+    "max": 54
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/tibetan-mastiff/",
+  "akcWeightText": "90-150 pounds (male) | 70-120 pounds (female)",
+  "note": null
+ },
+ "Japanese Chin": {
+  "weightKg": {
+   "male": {
+    "min": 3.2,
+    "max": 5.0
+   },
+   "female": {
+    "min": 3.2,
+    "max": 5.0
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/japanese-chin/",
+  "akcWeightText": "7-11 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Bluetick Coonhound": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 36
+   },
+   "female": {
+    "min": 20,
+    "max": 29
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/bluetick-coonhound/",
+  "akcWeightText": "55-80 pounds (male) | 45-65 pounds (female)",
+  "note": null
+ },
+ "Black and Tan Coonhound": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 50
+   },
+   "female": {
+    "min": 29,
+    "max": 50
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/black-and-tan-coonhound/",
+  "akcWeightText": "65-110 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Treeing Walker Coonhound": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 32
+   },
+   "female": {
+    "min": 23,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/treeing-walker-coonhound/",
+  "akcWeightText": "50-70 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "English Foxhound": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 34
+   },
+   "female": {
+    "min": 27,
+    "max": 34
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/english-foxhound/",
+  "akcWeightText": "60-75 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Redbone Coonhound": {
+  "weightKg": {
+   "male": {
+    "min": 20,
+    "max": 32
+   },
+   "female": {
+    "min": 20,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/redbone-coonhound/",
+  "akcWeightText": "45-70 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Borzoi": {
+  "weightKg": {
+   "male": {
+    "min": 34,
+    "max": 48
+   },
+   "female": {
+    "min": 27,
+    "max": 39
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 9,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/borzoi/",
+  "akcWeightText": "75-105 pounds (male) | 60-85 pounds (female)",
+  "note": null
+ },
+ "Irish Wolfhound": {
+  "weightKg": {
+   "male": {
+    "min": 54,
+    "max": 54
+   },
+   "female": {
+    "min": 48,
+    "max": 48
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 6,
+   "max": 8
+  },
+  "url": "https://www.akc.org/dog-breeds/irish-wolfhound/",
+  "akcWeightText": "120 pounds (male) | 105 pounds (female)",
+  "note": null
+ },
+ "Italian Greyhound": {
+  "weightKg": {
+   "male": {
+    "min": 3.2,
+    "max": 6.4
+   },
+   "female": {
+    "min": 3.2,
+    "max": 6.4
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 14,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/italian-greyhound/",
+  "akcWeightText": "7-14 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Ibizan Hound": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 23
+   },
+   "female": {
+    "min": 20,
+    "max": 20
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/ibizan-hound/",
+  "akcWeightText": "50 pounds (male) | 45 pounds (female)",
+  "note": null
+ },
+ "Norwegian Elkhound": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 25
+   },
+   "female": {
+    "min": 22,
+    "max": 22
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/norwegian-elkhound/",
+  "akcWeightText": "55 pounds (male) | 48 pounds (female)",
+  "note": null
+ },
+ "Otterhound": {
+  "weightKg": {
+   "male": {
+    "min": 52,
+    "max": 52
+   },
+   "female": {
+    "min": 36,
+    "max": 36
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/otterhound/",
+  "akcWeightText": "115 pounds (male) | 80 pounds (female)",
+  "note": null
+ },
+ "Scottish Deerhound": {
+  "weightKg": {
+   "male": {
+    "min": 39,
+    "max": 50
+   },
+   "female": {
+    "min": 34,
+    "max": 43
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 8,
+   "max": 11
+  },
+  "url": "https://www.akc.org/dog-breeds/scottish-deerhound/",
+  "akcWeightText": "85-110 pounds (male) | 75-95 pounds (female)",
+  "note": null
+ },
+ "Bedlington Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 7.7,
+    "max": 10
+   },
+   "female": {
+    "min": 7.7,
+    "max": 10
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/bedlington-terrier/",
+  "akcWeightText": "17-23 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Border Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 5.9,
+    "max": 7.0
+   },
+   "female": {
+    "min": 5.2,
+    "max": 6.4
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/border-terrier/",
+  "akcWeightText": "13-15.5 pounds (male) | 11.5-14 pounds (female)",
+  "note": null
+ },
+ "Kerry Blue Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 15,
+    "max": 18
+   },
+   "female": {
+    "min": null,
+    "max": 18
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/kerry-blue-terrier/",
+  "akcWeightText": "33-40 pounds (male) | females weigh proportionately less than males",
+  "note": "AKC: females \"females weigh proportionately less than males\"; only an upper limit is used."
+ },
+ "Irish Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 12,
+    "max": 12
+   },
+   "female": {
+    "min": 11,
+    "max": 11
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/irish-terrier/",
+  "akcWeightText": "27 pounds (male) | 25 pounds (female)",
+  "note": null
+ },
+ "Norfolk Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 5.0,
+    "max": 5.4
+   },
+   "female": {
+    "min": 5.0,
+    "max": 5.4
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/norfolk-terrier/",
+  "akcWeightText": "11-12 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Norwich Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 5.4,
+    "max": 5.4
+   },
+   "female": {
+    "min": 5.4,
+    "max": 5.4
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/norwich-terrier/",
+  "akcWeightText": "12 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Wire Fox Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 8.2,
+    "max": 8.2
+   },
+   "female": {
+    "min": null,
+    "max": 8.2
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/wire-fox-terrier/",
+  "akcWeightText": "18 pounds (male) | 15-17 (female)",
+  "note": "AKC: females \"15-17 (female)\"; only an upper limit is used."
+ },
+ "Lakeland Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 7.7,
+    "max": 7.7
+   },
+   "female": {
+    "min": null,
+    "max": 7.7
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/lakeland-terrier/",
+  "akcWeightText": "17 pounds (male) | slightly smaller (female)",
+  "note": "AKC: females \"slightly smaller (female)\"; only an upper limit is used."
+ },
+ "Sealyham Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 10,
+    "max": 11
+   },
+   "female": {
+    "min": null,
+    "max": 11
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/sealyham-terrier/",
+  "akcWeightText": "23-24 pounds (male) | slightly less (females)",
+  "note": "AKC: females \"slightly less (females)\"; only an upper limit is used."
+ },
+ "Airedale Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 32
+   },
+   "female": {
+    "min": 23,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/airedale-terrier/",
+  "akcWeightText": "50-70 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Cairn Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 6.4,
+    "max": 6.4
+   },
+   "female": {
+    "min": 5.9,
+    "max": 5.9
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/cairn-terrier/",
+  "akcWeightText": "14 pounds (male) | 13 pounds (female)",
+  "note": null
+ },
+ "Australian Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 6.8,
+    "max": 9.1
+   },
+   "female": {
+    "min": 6.8,
+    "max": 9.1
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/australian-terrier/",
+  "akcWeightText": "15-20 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Dandie Dinmont Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 8.2,
+    "max": 11
+   },
+   "female": {
+    "min": 8.2,
+    "max": 11
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/dandie-dinmont-terrier/",
+  "akcWeightText": "18-24 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Giant Schnauzer": {
+  "weightKg": {
+   "male": {
+    "min": 34,
+    "max": 43
+   },
+   "female": {
+    "min": 25,
+    "max": 36
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/giant-schnauzer/",
+  "akcWeightText": "75-95 pounds (male) | 55-80 pounds (female)",
+  "note": null
+ },
+ "Standard Schnauzer": {
+  "weightKg": {
+   "male": {
+    "min": 16,
+    "max": 23
+   },
+   "female": {
+    "min": 14,
+    "max": 20
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/standard-schnauzer/",
+  "akcWeightText": "35-50 pounds (male) | 30-45 pounds (female)",
+  "note": null
+ },
+ "Scottish Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 8.6,
+    "max": 10.0
+   },
+   "female": {
+    "min": 8.2,
+    "max": 9.5
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/scottish-terrier/",
+  "akcWeightText": "19-22 pounds (male) | 18-21 pounds (female)",
+  "note": null
+ },
+ "Tibetan Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 8.2,
+    "max": 14
+   },
+   "female": {
+    "min": null,
+    "max": 14
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 15,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/tibetan-terrier/",
+  "akcWeightText": "18-30 pounds (male) | slightly smaller (female)",
+  "note": "AKC: females \"slightly smaller (female)\"; only an upper limit is used."
+ },
+ "Silky Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 4.5,
+    "max": 4.5
+   },
+   "female": {
+    "min": 4.5,
+    "max": 4.5
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/silky-terrier/",
+  "akcWeightText": "around 10 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Soft Coated Wheaten Terrier": {
+  "weightKg": {
+   "male": {
+    "min": 16,
+    "max": 18
+   },
+   "female": {
+    "min": 14,
+    "max": 16
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/soft-coated-wheaten-terrier/",
+  "akcWeightText": "35-40 pounds (male) | 30-35 pounds (female)",
+  "note": null
+ },
+ "Flat-Coated Retriever": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 32
+   },
+   "female": {
+    "min": 27,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 8,
+   "max": 10
+  },
+  "url": "https://www.akc.org/dog-breeds/flat-coated-retriever/",
+  "akcWeightText": "60-70 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Curly-Coated Retriever": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 43
+   },
+   "female": {
+    "min": 27,
+    "max": 43
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/curly-coated-retriever/",
+  "akcWeightText": "60-95 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Chesapeake Bay Retriever": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 36
+   },
+   "female": {
+    "min": 25,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/chesapeake-bay-retriever/",
+  "akcWeightText": "65-80 pounds (male) | 55-70 pounds (female)",
+  "note": null
+ },
+ "Vizsla": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 27
+   },
+   "female": {
+    "min": 20,
+    "max": 25
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/vizsla/",
+  "akcWeightText": "55-60 pounds (male) | 44-55 pounds (female)",
+  "note": null
+ },
+ "English Setter": {
+  "weightKg": {
+   "male": {
+    "min": 29,
+    "max": 36
+   },
+   "female": {
+    "min": 20,
+    "max": 25
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/english-setter/",
+  "akcWeightText": "65-80 pounds (male) | 45-55 pounds (female)",
+  "note": null
+ },
+ "Gordon Setter": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 36
+   },
+   "female": {
+    "min": 20,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/gordon-setter/",
+  "akcWeightText": "55-80 pounds (male) | 45-70 pounds (female)",
+  "note": null
+ },
+ "Brittany": {
+  "weightKg": {
+   "male": {
+    "min": 14,
+    "max": 18
+   },
+   "female": {
+    "min": 14,
+    "max": 18
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/brittany/",
+  "akcWeightText": "30-40 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Clumber Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 32,
+    "max": 39
+   },
+   "female": {
+    "min": 25,
+    "max": 32
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/clumber-spaniel/",
+  "akcWeightText": "70-85 pounds (male) | 55-70 pounds (female)",
+  "note": null
+ },
+ "Welsh Springer Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 18,
+    "max": 25
+   },
+   "female": {
+    "min": 16,
+    "max": 23
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/welsh-springer-spaniel/",
+  "akcWeightText": "40-55 pounds (male) | 35-50 pounds (female)",
+  "note": null
+ },
+ "Sussex Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 16,
+    "max": 20
+   },
+   "female": {
+    "min": 16,
+    "max": 20
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/sussex-spaniel/",
+  "akcWeightText": "35-45 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Irish Water Spaniel": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 31
+   },
+   "female": {
+    "min": 20,
+    "max": 26
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/irish-water-spaniel/",
+  "akcWeightText": "55-68 pounds (male) | 45-58 pounds (female)",
+  "note": null
+ },
+ "Kuvasz": {
+  "weightKg": {
+   "male": {
+    "min": 45,
+    "max": 52
+   },
+   "female": {
+    "min": 32,
+    "max": 41
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/kuvasz/",
+  "akcWeightText": "100-115 pounds (male) | 70-90 pounds (female)",
+  "note": null
+ },
+ "Schipperke": {
+  "weightKg": {
+   "male": {
+    "min": 4.5,
+    "max": 7.3
+   },
+   "female": {
+    "min": 4.5,
+    "max": 7.3
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 16
+  },
+  "url": "https://www.akc.org/dog-breeds/schipperke/",
+  "akcWeightText": "10-16 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Belgian Groenendael": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 34
+   },
+   "female": {
+    "min": 20,
+    "max": 27
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 14
+  },
+  "url": "https://www.akc.org/dog-breeds/belgian-sheepdog/",
+  "akcWeightText": "55-75 pounds (male) | 45-60 pounds (female)",
+  "note": null
+ },
+ "Briard": {
+  "weightKg": {
+   "male": {
+    "min": 25,
+    "max": 45
+   },
+   "female": {
+    "min": 25,
+    "max": 45
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/briard/",
+  "akcWeightText": "55-100 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Komondor": {
+  "weightKg": {
+   "male": {
+    "min": 45,
+    "max": null
+   },
+   "female": {
+    "min": 36,
+    "max": null
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/komondor/",
+  "akcWeightText": "100 pounds or more (male) | 80 pounds or more (female)",
+  "note": null
+ },
+ "Old English Sheepdog": {
+  "weightKg": {
+   "male": {
+    "min": 27,
+    "max": 45
+   },
+   "female": {
+    "min": 27,
+    "max": 45
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/old-english-sheepdog/",
+  "akcWeightText": "60-100 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Bouvier des Flandres": {
+  "weightKg": {
+   "male": {
+    "min": 32,
+    "max": 50
+   },
+   "female": {
+    "min": 32,
+    "max": 50
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 10,
+   "max": 12
+  },
+  "url": "https://www.akc.org/dog-breeds/bouvier-des-flandres/",
+  "akcWeightText": "70-110 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Greater Swiss Mountain Dog": {
+  "weightKg": {
+   "male": {
+    "min": 52,
+    "max": 64
+   },
+   "female": {
+    "min": 39,
+    "max": 50
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 8,
+   "max": 11
+  },
+  "url": "https://www.akc.org/dog-breeds/greater-swiss-mountain-dog/",
+  "akcWeightText": "115-140 pounds (male) | 85-110 pounds (female)",
+  "note": null
+ },
+ "Entlebucher Mountain Dog": {
+  "weightKg": {
+   "male": {
+    "min": 23,
+    "max": 29
+   },
+   "female": {
+    "min": 18,
+    "max": 25
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 11,
+   "max": 13
+  },
+  "url": "https://www.akc.org/dog-breeds/entlebucher-mountain-dog/",
+  "akcWeightText": "50-65 pounds (male) | 40-55 pounds (female)",
+  "note": null
+ },
+ "Affenpinscher": {
+  "weightKg": {
+   "male": {
+    "min": 3.2,
+    "max": 4.5
+   },
+   "female": {
+    "min": 3.2,
+    "max": 4.5
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/affenpinscher/",
+  "akcWeightText": "7-10 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Leonberger": {
+  "weightKg": {
+   "male": {
+    "min": 50,
+    "max": 77
+   },
+   "female": {
+    "min": 41,
+    "max": 64
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 7,
+   "max": 7
+  },
+  "url": "https://www.akc.org/dog-breeds/leonberger/",
+  "akcWeightText": "110-170 pounds (male) | 90-140 pounds (female)",
+  "note": null
+ },
+ "Keeshond": {
+  "weightKg": {
+   "male": {
+    "min": 16,
+    "max": 20
+   },
+   "female": {
+    "min": 16,
+    "max": 20
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/keeshond/",
+  "akcWeightText": "35-45 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Brabançon Griffon": {
+  "weightKg": {
+   "male": {
+    "min": 3.6,
+    "max": 4.5
+   },
+   "female": {
+    "min": 3.6,
+    "max": 4.5
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/brussels-griffon/",
+  "akcWeightText": "8-10 pounds | LIFE EXPECTANCY",
+  "note": null
+ },
+ "Cardigan Welsh Corgi": {
+  "weightKg": {
+   "male": {
+    "min": 14,
+    "max": 17
+   },
+   "female": {
+    "min": 11,
+    "max": 15
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 12,
+   "max": 15
+  },
+  "url": "https://www.akc.org/dog-breeds/cardigan-welsh-corgi/",
+  "akcWeightText": "30-38 pounds (male) | 25-34 pounds (female)",
+  "note": null
+ },
+ "Mexican Hairless (Xoloitzcuintli)": {
+  "weightKg": {
+   "male": {
+    "min": 4.5,
+    "max": 14
+   },
+   "female": {
+    "min": 4.5,
+    "max": 14
+   }
+  },
+  "lifeExpectancyYears": {
+   "min": 13,
+   "max": 18
+  },
+  "url": "https://www.akc.org/dog-breeds/xoloitzcuintli/",
+  "akcWeightText": "10-15 pounds (toy) | 15-30 pounds (miniature)",
+  "note": null
+ }
+}

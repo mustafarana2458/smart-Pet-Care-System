@@ -43,6 +43,7 @@ const breedProfileSchema = new mongoose.Schema(
     sizeGroup: { type: String, enum: [...SIZE_GROUPS, null], default: null },
     weightKg: { male: rangeSchema, female: rangeSchema }, // typical adult weight
     lifeExpectancyYears: rangeSchema,
+    weightNote: { type: String, default: '' },          // e.g. how an AKC open range was interpreted
     overview: { type: String, default: '' },
     healthIssues: { type: [issueSchema], default: [] },
     care: {
@@ -61,7 +62,8 @@ const breedProfileSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-const range = (r) => (r && r.min != null && r.max != null ? { min: r.min, max: r.max } : null);
+/** { min, max } where either end may be null for open ranges ("up to 30 lb", "100 lb & up"). */
+const range = (r) => (r && (r.min != null || r.max != null) ? { min: r.min ?? null, max: r.max ?? null } : null);
 
 breedProfileSchema.methods.toSummaryJSON = function toSummaryJSON() {
   return {
@@ -84,6 +86,7 @@ breedProfileSchema.methods.toDetailJSON = function toDetailJSON() {
       ? { male: range(this.weightKg.male), female: range(this.weightKg.female) }
       : null,
     lifeExpectancyYears: range(this.lifeExpectancyYears),
+    weightNote: this.weightNote || '',
     overview: this.overview,
     healthIssues: this.healthIssues.map((i) => ({
       name: i.name,

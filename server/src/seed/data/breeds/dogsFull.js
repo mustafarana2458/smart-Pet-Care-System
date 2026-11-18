@@ -2,15 +2,14 @@
  * FULL breed profiles: dogs that are common in Pakistan, plus manual-only breeds
  * (English Bulldog, Bully Kutta) and the mixed / local (desi) dog.
  */
-import { SRC, ISSUE, w, wSex, life } from './common.js';
+import { SRC, ISSUE } from './common.js';
 
 export const dogsFull = [
   {
     name: 'German Shepherd',
     aliases: ['German Shepherd Dog', 'GSD', 'Alsatian'],
     sizeGroup: 'large',
-    weightKg: wSex([30, 40], [22, 32]),
-    lifeExpectancyYears: life(7, 10),
+   
     overview: 'An intelligent, loyal working dog, very popular in Pakistan as a family and guard dog. It needs daily exercise and training.',
     healthIssues: [
       ISSUE.hipElbow('German Shepherds are one of the breeds most often affected.'),
@@ -53,8 +52,7 @@ export const dogsFull = [
     name: 'Labrador Retriever',
     aliases: ['Labrador', 'Lab'],
     sizeGroup: 'large',
-    weightKg: wSex([29, 36], [25, 32]),
-    lifeExpectancyYears: life(11, 14),
+   
     overview: 'A friendly, outgoing family dog. Labradors are food-motivated and gain weight very easily.',
     healthIssues: [
       {
@@ -103,8 +101,7 @@ export const dogsFull = [
     name: 'Golden Retriever',
     aliases: ['Golden'],
     sizeGroup: 'large',
-    weightKg: wSex([29, 34], [25, 29]),
-    lifeExpectancyYears: life(10, 12),
+   
     overview: 'A gentle, friendly family dog with a long coat. The breed has a well-known higher risk of some cancers.',
     healthIssues: [
       {
@@ -144,8 +141,7 @@ export const dogsFull = [
     aliases: ['Husky'],
     extraAiLabels: ['Husky (Eskimo Dog)'],
     sizeGroup: 'medium',
-    weightKg: wSex([20, 27], [16, 23]),
-    lifeExpectancyYears: life(12, 14),
+   
     overview: 'An energetic sled dog bred for cold climates. Increasingly popular in Pakistan but poorly suited to hot weather.',
     healthIssues: [
       {
@@ -191,8 +187,7 @@ export const dogsFull = [
     name: 'Rottweiler',
     aliases: ['Rottie'],
     sizeGroup: 'large',
-    weightKg: wSex([43, 61], [36, 45]),
-    lifeExpectancyYears: life(9, 10),
+   
     overview: 'A powerful, confident guard dog. Needs early socialisation and firm, kind training.',
     healthIssues: [
       ISSUE.hipElbow(),
@@ -231,8 +226,7 @@ export const dogsFull = [
     name: 'Doberman',
     aliases: ['Doberman Pinscher', 'Dobermann'],
     sizeGroup: 'large',
-    weightKg: wSex([34, 45], [27, 41]),
-    lifeExpectancyYears: life(10, 12),
+   
     overview: 'An alert, athletic guard and family dog. Heart disease is the breed’s biggest health concern.',
     healthIssues: [
       {
@@ -277,8 +271,7 @@ export const dogsFull = [
     name: 'Belgian Malinois',
     aliases: ['Malinois'],
     sizeGroup: 'large',
-    weightKg: wSex([27, 36], [18, 27]),
-    lifeExpectancyYears: life(14, 16),
+   
     overview: 'A very driven working dog used by police and security services, including in Pakistan. Often confused with the German Shepherd. Not a good fit for owners who cannot provide hours of daily work.',
     healthIssues: [
       ISSUE.hipElbow(),
@@ -310,8 +303,6 @@ export const dogsFull = [
     name: 'Pug',
     aliases: [],
     sizeGroup: 'small',
-    weightKg: w(6, 8),
-    lifeExpectancyYears: life(13, 15),
     overview: 'A small, affectionate companion dog with a flat face. Breathing problems and heat sensitivity are major concerns.',
     healthIssues: [
       ISSUE.boas('Pug'),
@@ -351,8 +342,6 @@ export const dogsFull = [
     name: 'Shih Tzu',
     aliases: ['Shih-Tzu'],
     sizeGroup: 'small',
-    weightKg: w(4, 7),
-    lifeExpectancyYears: life(10, 18),
     overview: 'A friendly small companion dog with a long coat and a short muzzle, popular in Pakistani homes.',
     healthIssues: [
       ISSUE.boas('Shih Tzu'),
@@ -386,8 +375,6 @@ export const dogsFull = [
     name: 'Pomeranian',
     aliases: ['Pom'],
     sizeGroup: 'toy',
-    weightKg: w(1.4, 3.2),
-    lifeExpectancyYears: life(12, 16),
     overview: 'A lively toy dog with a thick, fluffy coat.',
     healthIssues: [
       ISSUE.patella(),
@@ -414,8 +401,6 @@ export const dogsFull = [
     name: 'Beagle',
     aliases: [],
     sizeGroup: 'medium',
-    weightKg: w(9, 14),
-    lifeExpectancyYears: life(10, 15),
     overview: 'A cheerful scent hound with a strong nose and appetite.',
     healthIssues: [
       ISSUE.obesity('Beagle'),
@@ -449,8 +434,6 @@ export const dogsFull = [
     name: 'French Bulldog',
     aliases: ['Frenchie'],
     sizeGroup: 'small',
-    weightKg: w(8, 13),
-    lifeExpectancyYears: life(10, 12),
     overview: 'A popular small companion dog with a flat face and "bat" ears. Breathing, spine and skin problems are common.',
     healthIssues: [
       ISSUE.boas('French Bulldog'),
@@ -484,8 +467,7 @@ export const dogsFull = [
     aliases: ['Bulldog', 'British Bulldog'],
     detectable: false,
     sizeGroup: 'medium',
-    weightKg: wSex([23, 25], [18, 23]),
-    lifeExpectancyYears: life(8, 10),
+   
     overview: 'A gentle, sturdy dog with a flat face and heavy build. It is one of the breeds with the most health problems linked to its body shape.',
     healthIssues: [
       ISSUE.boas('English Bulldog'),

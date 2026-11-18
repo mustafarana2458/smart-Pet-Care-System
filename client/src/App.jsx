@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards'
 import LandingPage    from './pages/LandingPage'
@@ -14,6 +14,7 @@ import BreedProfile   from './pages/BreedProfile'
 import DietPlan       from './pages/DietPlan'
 import VetLocator     from './pages/VetLocator'
 import AppLayout      from './components/AppLayout'
+import NotFound       from './pages/NotFound'
 
 export default function App() {
   return (
@@ -44,7 +45,7 @@ export default function App() {
             </Route>
           </Route>
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

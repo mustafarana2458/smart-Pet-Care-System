@@ -10,6 +10,7 @@ import HealthDisclaimer from '../components/health/HealthDisclaimer'
 import { LoadingState, ErrorState } from '../components/ui/States'
 import { CATEGORY_BY_ID, SEVERITY } from '../utils/health'
 import { PET_TYPE_LABEL } from '../utils/pets'
+import usePageTitle from '../hooks/usePageTitle'
 
 function Section({ title, items, icon }) {
   if (!items?.length) return null
@@ -33,6 +34,7 @@ export default function HealthTopic() {
   const { slug } = useParams()
   const [guide, setGuide] = useState(null)
   const [status, setStatus] = useState('loading')
+  usePageTitle(guide?.title || 'Health Guide')
   const [error, setError] = useState('')
 
   const load = useCallback(async () => {

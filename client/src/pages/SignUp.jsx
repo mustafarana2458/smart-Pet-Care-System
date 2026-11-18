@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { User, Mail, Phone, Lock } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { AuthCard, Field, FormAlert, SubmitButton } from '../components/auth/AuthLayout'
+import usePageTitle from '../hooks/usePageTitle'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^\+?[0-9\s-]{7,20}$/
@@ -31,6 +32,7 @@ function validate(f) {
 }
 
 export default function SignUp() {
+  usePageTitle('Create account')
   const { register } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '', agree: false })

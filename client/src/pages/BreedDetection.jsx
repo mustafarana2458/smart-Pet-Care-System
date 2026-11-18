@@ -14,12 +14,14 @@ import ApplyToPetDialog from '../components/detection/ApplyToPetDialog'
 import PetFormModal from '../components/pets/PetFormModal'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { Spinner } from '../components/ui/States'
+import usePageTitle from '../hooks/usePageTitle'
 
 const MAX_MB = 5
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const PAGE_SIZE = 12
 
 export default function BreedDetection() {
+  usePageTitle('Breed Detection')
   const galleryRef = useRef(null)
   const cameraRef = useRef(null)
 

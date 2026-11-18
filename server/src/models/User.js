@@ -1,13 +1,10 @@
 /**
- * User account.
- * `role` is already in place so the (pending) admin panel can be added without a migration.
+ * User account (pet owner).
  */
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
 const BCRYPT_ROUNDS = 12;
-
-export const USER_ROLES = ['user', 'admin'];
 
 const userSchema = new mongoose.Schema(
   {
@@ -23,7 +20,6 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, maxlength: 20, default: '' },
     // Never returned by queries unless explicitly requested with .select('+passwordHash')
     passwordHash: { type: String, required: true, select: false },
-    role: { type: String, enum: USER_ROLES, default: 'user' },
   },
   { timestamps: true }
 );
@@ -45,7 +41,6 @@ userSchema.methods.toPublicJSON = function toPublicJSON() {
     name: this.name,
     email: this.email,
     phone: this.phone,
-    role: this.role,
     createdAt: this.createdAt,
   };
 };

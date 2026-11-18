@@ -9,6 +9,7 @@ import HealthDisclaimer from '../components/health/HealthDisclaimer'
 import { LoadingState, ErrorState } from '../components/ui/States'
 import { HEAT_LABEL, SIZE_LABEL, TIER_LABEL, formatLife, formatWeightRange } from '../utils/breeds'
 import { PET_TYPE_EMOJI } from '../utils/pets'
+import usePageTitle from '../hooks/usePageTitle'
 
 const formatDate = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })
 
@@ -26,6 +27,7 @@ export default function BreedProfile() {
   const { slug } = useParams()
   const [breed, setBreed] = useState(null)
   const [status, setStatus] = useState('loading')
+  usePageTitle(breed?.name || 'Breed Health')
   const [error, setError] = useState('')
 
   const load = useCallback(async () => {
@@ -81,6 +83,7 @@ export default function BreedProfile() {
               <Fact label="Life expectancy" value={formatLife(breed.lifeExpectancyYears)} />
             </div>
           )}
+          {breed.weightNote && <p className="text-xs text-text-muted -mt-2">{breed.weightNote}</p>}
 
           {(breed.note || breed.generalGuidanceOnly) && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">

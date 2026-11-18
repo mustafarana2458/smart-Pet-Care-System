@@ -1,0 +1,3 @@
+# Extra packages for the evaluation script only (charts).
+# Installed automatically by "npm run evaluate".
+matplotlib>=3.9

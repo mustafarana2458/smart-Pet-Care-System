@@ -10,11 +10,13 @@ import ClinicCard from '../components/vets/ClinicCard'
 import { ErrorState, EmptyState, Spinner } from '../components/ui/States'
 import ErrorBoundary from '../components/ui/ErrorBoundary'
 import { LAHORE_CENTER, SERVICE_FILTERS, distanceKm, geolocationErrorMessage } from '../utils/clinics'
+import usePageTitle from '../hooks/usePageTitle'
 
 // Loaded separately so a map problem can never break the clinic list
 const ClinicMap = lazy(() => import('../components/vets/ClinicMap'))
 
 export default function VetLocator() {
+  usePageTitle('Vet Locator')
   const [params] = useSearchParams()
   const [query, setQuery] = useState('')
   const [debouncedQuery, setDebouncedQuery] = useState('')

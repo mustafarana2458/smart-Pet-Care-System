@@ -12,10 +12,12 @@ import DietPlanForm from '../components/diet/DietPlanForm'
 import DietPlanView from '../components/diet/DietPlanView'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { LoadingState, ErrorState, EmptyState, Spinner } from '../components/ui/States'
+import usePageTitle from '../hooks/usePageTitle'
 
 const formatDate = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 
 export default function DietPlan() {
+  usePageTitle('Diet Plan')
   const [params, setParams] = useSearchParams()
   const [pets, setPets] = useState([])
   const [status, setStatus] = useState('loading')

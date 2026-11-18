@@ -8,10 +8,12 @@ import { breedsApi } from '../api/breeds'
 import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
 import { SIZE_LABEL } from '../utils/breeds'
 import { PET_TYPE_EMOJI } from '../utils/pets'
+import usePageTitle from '../hooks/usePageTitle'
 
 const TABS = [{ id: 'dog', label: '🐕 Dogs' }, { id: 'cat', label: '🐈 Cats' }]
 
 export default function Breeds() {
+  usePageTitle('Breed Health')
   const [params, setParams] = useSearchParams()
   const species = params.get('species') === 'cat' ? 'cat' : 'dog'
   const [query, setQuery] = useState('')

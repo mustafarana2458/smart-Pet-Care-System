@@ -2,7 +2,6 @@
  * Route guards:
  *  - ProtectedRoute: only for signed-in users (otherwise → /signin, remembering where they wanted to go)
  *  - PublicOnlyRoute: sign-in / sign-up pages, signed-in users are sent to the dashboard
- *  - RoleRoute: prepared for the admin panel (pending client confirmation)
  * The server enforces the same rules; these guards only improve the user experience.
  */
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
@@ -31,11 +30,5 @@ export function PublicOnlyRoute() {
   const { status, isAuthenticated } = useAuth()
   if (status === 'loading') return <FullPageLoader />
   if (isAuthenticated) return <Navigate to="/dashboard" replace />
-  return <Outlet />
-}
-
-export function RoleRoute({ roles }) {
-  const { user } = useAuth()
-  if (!user || !roles.includes(user.role)) return <Navigate to="/dashboard" replace />
   return <Outlet />
 }

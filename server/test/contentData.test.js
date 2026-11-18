@@ -13,6 +13,20 @@ test('every AI breed label maps to exactly one breed profile (checked when the d
   assert.deepEqual([...tiers].sort(), ['basic', 'full', 'short']);
 });
 
+test('every cat breed and every non-basic dog breed has weight and life expectancy', () => {
+  const exempt = new Set(['bully-kutta']); // no official standard: deliberately left out
+  for (const b of breedProfiles) {
+    if (b.isMixed || exempt.has(b.slug)) continue;
+    if (b.species === 'cat' || b.tier !== 'basic') {
+      assert.ok(b.weightKg && (b.weightKg.male || b.weightKg.female), `${b.slug} has no weight range`);
+      assert.ok(b.lifeExpectancyYears, `${b.slug} has no life expectancy`);
+    }
+  }
+  for (const b of breedProfiles.filter((x) => x.species === 'cat' && !x.isMixed)) {
+    assert.notEqual(b.tier, 'basic', `${b.slug} must be at least a short profile`);
+  }
+});
+
 test('breed issues only link to existing health guide topics', () => {
   const slugs = new Set(healthGuides.map((g) => g.slug));
   for (const b of breedProfiles) {
@@ -27,7 +41,11 @@ test('full and short profiles have sources and sensible ranges', () => {
     assert.ok(b.sources.length > 0, `${b.slug} has no sources`);
     for (const sex of ['male', 'female']) {
       const r = b.weightKg?.[sex];
-      if (r) assert.ok(r.min > 0 && r.min <= r.max && r.max < 100, `${b.slug} ${sex} weight ${r.min}-${r.max}`);
+      if (!r) continue;
+      assert.ok(r.min != null || r.max != null, `${b.slug} ${sex} empty range`);
+      if (r.min != null) assert.ok(r.min > 0 && r.min < 100, `${b.slug} ${sex} min ${r.min}`);
+      if (r.max != null) assert.ok(r.max > 0 && r.max < 100, `${b.slug} ${sex} max ${r.max}`);
+      if (r.min != null && r.max != null) assert.ok(r.min <= r.max, `${b.slug} ${sex} ${r.min}>${r.max}`);
     }
     const l = b.lifeExpectancyYears;
     if (l) assert.ok(l.min >= 5 && l.min <= l.max && l.max <= 25, `${b.slug} life ${l.min}-${l.max}`);

@@ -26,7 +26,7 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
     throw new HttpError(401, 'Your session has expired. Please sign in again.');
   }
 
-  // Re-load the user so deleted accounts or changed roles take effect immediately.
+  // Re-load the user so a deleted account is signed out immediately.
   const user = await User.findById(payload.sub);
   if (!user) throw new HttpError(401, 'Account not found. Please sign in again.');
 

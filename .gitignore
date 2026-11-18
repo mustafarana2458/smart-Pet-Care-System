@@ -35,3 +35,13 @@ desktop.ini
 .vscode/
 .idea/
 *.log
+
+# ── Model evaluation: photos and results stay local (only the folder skeleton is kept) ──
+ai-service/evaluation/eval-data/**/*.jpg
+ai-service/evaluation/eval-data/**/*.jpeg
+ai-service/evaluation/eval-data/**/*.png
+ai-service/evaluation/eval-data/**/*.webp
+ai-service/evaluation/eval-data/**/*.JPG
+ai-service/evaluation/eval-data/**/*.JPEG
+ai-service/evaluation/eval-data/**/*.PNG
+ai-service/evaluation/results/

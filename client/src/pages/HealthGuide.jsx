@@ -11,6 +11,7 @@ import SeasonalAlert from '../components/health/SeasonalAlert'
 import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
 import { CATEGORIES, CATEGORY_BY_ID, SEVERITY } from '../utils/health'
 import { PET_TYPE_EMOJI } from '../utils/pets'
+import usePageTitle from '../hooks/usePageTitle'
 
 const SPECIES_TABS = [
   { id: 'all', label: 'All' },
@@ -19,6 +20,7 @@ const SPECIES_TABS = [
 ]
 
 export default function HealthGuide() {
+  usePageTitle('Health Guide')
   const [params, setParams] = useSearchParams()
   const species = ['dog', 'cat'].includes(params.get('species')) ? params.get('species') : 'all'
   const category = CATEGORY_BY_ID[params.get('category')] ? params.get('category') : 'all'

@@ -81,6 +81,18 @@ test('Weight check flags only beyond ±10% of the breed range, adults only', () 
   assert.equal(assessWeight({ stage: 'adult', weightKg: 20, sex: 'male', breedWeightKg: null }).status, 'not-assessed');
 });
 
+test('Open weight ranges (AKC "up to" / "& up") only flag the defined side', () => {
+  const beagle = { male: { min: null, max: 14 }, female: { min: null, max: 14 } };
+  assert.equal(assessWeight({ stage: 'adult', weightKg: 5, sex: 'male', breedWeightKg: beagle }).status, 'in-range');
+  assert.equal(assessWeight({ stage: 'adult', weightKg: 16, sex: 'male', breedWeightKg: beagle }).status, 'over');
+  const pyr = { male: { min: 45, max: null }, female: { min: 39, max: null } };
+  assert.equal(assessWeight({ stage: 'adult', weightKg: 70, sex: 'male', breedWeightKg: pyr }).status, 'in-range');
+  assert.equal(assessWeight({ stage: 'adult', weightKg: 38, sex: 'male', breedWeightKg: pyr }).status, 'under');
+  assert.match(assessWeight({ stage: 'adult', weightKg: 38, sex: 'male', breedWeightKg: pyr }).message, /45 kg and up/);
+  const malamute = { male: { min: 39, max: 39 }, female: { min: 34, max: 34 } };
+  assert.match(assessWeight({ stage: 'adult', weightKg: 40, sex: 'male', breedWeightKg: malamute }).message, /about 39 kg/);
+});
+
 test('Home-cooked dog example adds up to about the daily calories', () => {
   const items = homeCookedDogPlan(1000, 'chicken');
   const kcal = items.reduce((sum, i) => sum + i.kcal, 0);

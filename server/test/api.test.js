@@ -1,0 +1,259 @@
+/**
+ * API tests for the main routes. Uses a throwaway in-memory MongoDB and a fake AI service,
+ * so no real database, Python or models are needed.
+ * (The first run downloads a MongoDB binary of about 70 MB; later runs use the cache.)
+ *
+ * Run: npm test   (from the project root or server/)
+ */
+import { test, before, after, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+import zlib from 'node:zlib';
+import { MongoMemoryServer } from 'mongodb-memory-server';
+
+// ── tiny valid PNG for upload tests ─────────────────────────────────────────
+function makePng(w = 4, h = 4) {
+  const crcTable = Array.from({ length: 256 }, (_, n) => {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    return c >>> 0;
+  });
+  const crc = (buf) => { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
+    const td = Buffer.concat([Buffer.from(type), data]);
+    const c = Buffer.alloc(4); c.writeUInt32BE(crc(td));
+    return Buffer.concat([len, td, c]);
+  };
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+  const raw = Buffer.concat(Array.from({ length: h }, () => Buffer.concat([Buffer.from([0]), Buffer.alloc(w * 3, 0x80)])));
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
+}
+const PNG = makePng();
+
+// ── fake AI service: answers according to a mode set by each test ────────────
+let aiMode = 'dog';
+const fakeAi = http.createServer((req, res) => {
+  req.resume();
+  req.on('end', () => {
+    if (req.url === '/health') return res.end(JSON.stringify({ status: 'ready' }));
+    if (aiMode === 'notpet') {
+      res.writeHead(422, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ code: 'NOT_A_PET', message: "We couldn't find a cat or dog in this photo." }));
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({
+      isPet: true, species: 'dog', breed: 'German Shepherd', confidence: 0.91,
+      top3: [{ breed: 'German Shepherd', confidence: 0.91 }, { breed: 'Belgian Malinois', confidence: 0.06 }, { breed: 'Australian Kelpie', confidence: 0.01 }],
+      lowConfidence: false, lowConfidenceReasons: [], models: { gate: 'test', catBreeds: 'test' }, inferenceMs: 5,
+    }));
+  });
+});
+
+let mongo; let request; let app; let uploadDir; let disconnect;
+const agentA = () => request.agent(app); // separate cookie jars per user
+
+before(async () => {
+  mongo = await MongoMemoryServer.create();
+  await new Promise((r) => fakeAi.listen(0, '127.0.0.1', r));
+  uploadDir = await fs.mkdtemp(path.join(os.tmpdir(), 'spc-test-uploads-'));
+  Object.assign(process.env, {
+    NODE_ENV: 'test',
+    MONGO_URI: mongo.getUri('spc_test'),
+    JWT_SECRET: 'test-secret-test-secret-test-secret-1234',
+    UPLOAD_DIR: uploadDir,
+    AI_SERVICE_URL: `http://127.0.0.1:${fakeAi.address().port}`,
+    AI_SERVICE_TOKEN: '',
+    AI_TIMEOUT_MS: '5000',
+  });
+  // Import only after the environment is set (config is read on import)
+  const { connectDB, disconnectDB } = await import('../src/config/db.js');
+  const { createApp } = await import('../src/app.js');
+  const { seedHealthGuides } = await import('../src/seed/seedHealthGuides.js');
+  const { seedVetClinics } = await import('../src/seed/seedVetClinics.js');
+  const { seedBreeds } = await import('../src/seed/seedBreeds.js');
+  const { VetClinic } = await import('../src/models/VetClinic.js');
+  await connectDB();
+  await VetClinic.syncIndexes();
+  await Promise.all([seedHealthGuides(), seedVetClinics(), seedBreeds()]);
+  disconnect = disconnectDB;
+  app = createApp();
+  request = (await import('supertest')).default;
+});
+
+after(async () => {
+  await disconnect?.();
+  await mongo?.stop();
+  fakeAi.close();
+  await fs.rm(uploadDir, { recursive: true, force: true });
+});
+
+async function signUp(agent, email) {
+  const res = await agent.post('/api/auth/register').send({ name: 'Test User', email, password: 'secret123' });
+  assert.equal(res.status, 201, JSON.stringify(res.body));
+  return res.body.user;
+}
+
+describe('auth', () => {
+  test('register, me, logout, login, validation and wrong password', async () => {
+    const a = agentA();
+    assert.equal((await a.get('/api/auth/me')).status, 401);
+    const bad = await a.post('/api/auth/register').send({ name: 'A', email: 'nope', password: 'short' });
+    assert.equal(bad.status, 400);
+    assert.ok(bad.body.errors.email && bad.body.errors.password && bad.body.errors.name);
+    await signUp(a, 'auth@test.com');
+    assert.equal((await a.post('/api/auth/register').send({ name: 'Again', email: 'AUTH@test.com', password: 'secret123' })).status, 409);
+    const me = await a.get('/api/auth/me');
+    assert.equal(me.status, 200);
+    assert.equal(me.body.user.email, 'auth@test.com');
+    assert.equal(me.body.user.passwordHash, undefined);
+    await a.post('/api/auth/logout');
+    assert.equal((await a.get('/api/auth/me')).status, 401);
+    assert.equal((await a.post('/api/auth/login').send({ email: 'auth@test.com', password: 'wrong123' })).status, 401);
+    assert.equal((await a.post('/api/auth/login').send({ email: 'auth@test.com', password: 'secret123' })).status, 200);
+  });
+});
+
+describe('pets', () => {
+  test('create with photo and breed link, update, ownership, delete', async () => {
+    const owner = agentA(); const other = agentA();
+    await signUp(owner, 'owner@test.com'); await signUp(other, 'other@test.com');
+
+    const created = await owner.post('/api/pets')
+      .field('name', 'Rocky').field('type', 'dog').field('breed', 'German Shepherd').field('ageYears', '3').field('weightKg', '35')
+      .attach('photo', PNG, 'rocky.png');
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    const pet = created.body.pet;
+    assert.equal(pet.breedSlug, 'german-shepherd');
+    assert.equal(pet.age.years, 3);
+    assert.ok(pet.photoUrl.startsWith('/api/uploads/pets/'));
+    assert.equal((await owner.get(pet.photoUrl)).status, 200);
+
+    const fake = await owner.post('/api/pets').field('name', 'X').field('type', 'dog').attach('photo', Buffer.from('MZ not an image at all'), 'x.png');
+    assert.equal(fake.status, 415);
+
+    assert.equal((await other.get(`/api/pets/${pet.id}`)).status, 404);
+    assert.equal((await other.delete(`/api/pets/${pet.id}`)).status, 404);
+    assert.equal((await other.get('/api/pets')).body.pets.length, 0);
+
+    const updated = await owner.put(`/api/pets/${pet.id}`).field('name', 'Rocky II').field('type', 'dog').field('breedSlug', 'labrador-retriever').field('removePhoto', 'true');
+    assert.equal(updated.status, 200);
+    assert.equal(updated.body.pet.breed, 'Labrador Retriever');
+    assert.equal(updated.body.pet.photoUrl, null);
+    assert.equal((await owner.get(pet.photoUrl)).status, 404); // old file removed
+
+    assert.equal((await owner.delete(`/api/pets/${pet.id}`)).status, 200);
+    assert.equal((await owner.get(`/api/pets/${pet.id}`)).status, 404);
+  });
+});
+
+describe('detections (fake AI service)', () => {
+  test('detect, reject non-pet, history, create pet from result, dashboard count', async () => {
+    const a = agentA();
+    await signUp(a, 'detect@test.com');
+    aiMode = 'dog';
+    const det = await a.post('/api/detections').attach('image', PNG, 'dog.png');
+    assert.equal(det.status, 201, JSON.stringify(det.body));
+    assert.equal(det.body.detection.breed, 'German Shepherd');
+
+    aiMode = 'notpet';
+    const rejected = await a.post('/api/detections').attach('image', PNG, 'car.png');
+    assert.equal(rejected.status, 422);
+    assert.equal(rejected.body.code, 'NOT_A_PET');
+
+    const history = await a.get('/api/detections');
+    assert.equal(history.body.total, 1); // rejected photos are not saved
+
+    const created = await a.post(`/api/detections/${det.body.detection.id}/create-pet`).field('name', 'Shadow').field('type', 'dog').field('breed', 'German Shepherd');
+    assert.equal(created.status, 201);
+    assert.ok(created.body.pet.photoUrl, 'detection photo copied to the pet');
+    assert.equal(created.body.detection.pet.name, 'Shadow');
+
+    const summary = await a.get('/api/dashboard/summary');
+    assert.deepEqual(summary.body.stats, { totalPets: 1, dogs: 1, cats: 0, detections: 1, dietPlans: 0 });
+  });
+
+  test('AI service offline returns 503 with a clear message', async () => {
+    const a = agentA();
+    await signUp(a, 'offline@test.com');
+    const { env } = await import('../src/config/env.js');
+    const saved = env.AI_SERVICE_URL;
+    env.AI_SERVICE_URL = 'http://127.0.0.1:1'; // nothing listens here
+    try {
+      const res = await a.post('/api/detections').attach('image', PNG, 'dog.png');
+      assert.equal(res.status, 503);
+      assert.match(res.body.message, /AI service is not running/);
+    } finally {
+      env.AI_SERVICE_URL = saved;
+    }
+  });
+});
+
+describe('content', () => {
+  test('health guide search and filters', async () => {
+    const a = agentA(); await signUp(a, 'content@test.com');
+    const all = await a.get('/api/health-guides');
+    assert.ok(all.body.guides.length >= 30);
+    const tick = await a.get('/api/health-guides?q=chichri');
+    assert.ok(tick.body.guides.some((g) => g.slug === 'tick-fever'));
+    const cats = await a.get('/api/health-guides/categories?species=cat');
+    assert.ok(cats.body.total > 0);
+    assert.equal((await a.get('/api/health-guides/rabies')).body.guide.zoonotic, true);
+    assert.equal((await a.get('/api/health-guides/nope')).status, 404);
+  });
+
+  test('vet clinics: nearest first with distances, filters, validation', async () => {
+    const a = agentA(); await signUp(a, 'vets@test.com');
+    const near = await a.get('/api/clinics?lat=31.5107&lng=74.3446');
+    assert.equal(near.body.sortedBy, 'distance');
+    const d = near.body.clinics.map((c) => c.distanceKm);
+    assert.deepEqual(d, [...d].sort((x, y) => x - y));
+    const emergency = await a.get('/api/clinics?service=emergency&open24h=true');
+    assert.ok(emergency.body.clinics.every((c) => c.open24h && c.services.includes('emergency')));
+    assert.equal((await a.get('/api/clinics?lat=200&lng=74')).status, 400);
+  });
+
+  test('breeds: match AI names, legacy names, mixed guidance', async () => {
+    const a = agentA(); await signUp(a, 'breeds@test.com');
+    assert.equal((await a.get('/api/breeds/match?name=German%20Shepherd&species=dog')).body.profile.slug, 'german-shepherd');
+    assert.equal((await a.get('/api/breeds/match?name=Shih-Tzu&species=dog')).body.profile.slug, 'shih-tzu');
+    const low = await a.get('/api/breeds/match?name=Saluki&species=dog&lowConfidence=true');
+    assert.equal(low.body.mixedProfile.slug, 'mixed-dog');
+    const birman = await a.get('/api/breeds/birman');
+    assert.ok(birman.body.breed.weightKg && birman.body.breed.lifeExpectancyYears);
+  });
+});
+
+describe('diet plans', () => {
+  test('generate, validate, history, dashboard count, removed with the pet', async () => {
+    const a = agentA(); const other = agentA();
+    await signUp(a, 'diet@test.com'); await signUp(other, 'diet-other@test.com');
+    const cat = (await a.post('/api/pets').field('name', 'Luna').field('type', 'cat').field('breedSlug', 'persian').field('gender', 'female')).body.pet;
+
+    const missingAge = await a.post('/api/diet-plans').send({ petId: cat.id, weightKg: 4, neutered: 'yes', activityLevel: 'normal', foodType: 'dry' });
+    assert.equal(missingAge.status, 400);
+    assert.ok(missingAge.body.errors.ageYears);
+
+    const res = await a.post('/api/diet-plans').send({ petId: cat.id, weightKg: 4, ageYears: 3, neutered: 'yes', activityLevel: 'normal', foodType: 'dry' });
+    assert.equal(res.status, 201, JSON.stringify(res.body));
+    assert.equal(res.body.plan.result.kcalPerDay, 238); // 70 × 4^0.75 × 1.2
+    assert.equal(res.body.plan.result.portion.gramsPerDay, 63);
+    assert.ok(res.body.plan.guidance.foodsToAvoid.some((f) => /lilies/i.test(f.food)));
+    assert.equal(res.body.pet.neutered, 'yes'); // saved back to the pet
+
+    assert.equal((await other.post('/api/diet-plans').send({ petId: cat.id, weightKg: 4, ageYears: 3, neutered: 'yes', activityLevel: 'normal', foodType: 'dry' })).status, 404);
+    assert.equal((await a.get('/api/dashboard/summary')).body.stats.dietPlans, 1);
+
+    await a.delete(`/api/pets/${cat.id}`);
+    assert.equal((await a.get('/api/diet-plans')).body.plans.length, 0);
+  });
+});
+
+test('unknown API route returns JSON 404', async () => {
+  const res = await request(app).get('/api/does-not-exist');
+  assert.equal(res.status, 404);
+  assert.match(res.body.message, /Route not found/);
+});

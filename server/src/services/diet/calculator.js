@@ -105,20 +105,33 @@ export function getFactor({ species, stage, ageMonths, neutered, activity }) {
     : { factor: F.adult.normalNeutered, reason: 'Adult cat, neutered', notes };
 }
 
+/** "29–36 kg", "about 39 kg", "up to 14 kg" or "45 kg and up". */
+export function formatRange(min, max) {
+  if (min != null && max != null) return min === max ? `about ${min} kg` : `${min}–${max} kg`;
+  if (max != null) return `up to ${max} kg`;
+  return `${min} kg and up`;
+}
+
 /** Compare an adult's weight with the breed's typical range. */
 export function assessWeight({ stage, weightKg, sex, breedWeightKg }) {
   if (stage === 'young') return { status: 'not-assessed', message: 'Weight is not compared with adult ranges while still growing.' };
   if (!breedWeightKg) return { status: 'not-assessed', message: 'No typical weight range is available for this breed.' };
 
+  // Either end may be open (null), e.g. AKC "up to 30 pounds" or "100 pounds & up"
   const range = sex === 'male' ? breedWeightKg.male : sex === 'female' ? breedWeightKg.female : null;
-  const min = range ? range.min : Math.min(breedWeightKg.male.min, breedWeightKg.female.min);
-  const max = range ? range.max : Math.max(breedWeightKg.male.max, breedWeightKg.female.max);
-  const rangeText = `${min}–${max} kg${range ? '' : ' (males and females)'}`;
+  const pick = (fn, key) => {
+    const vals = [breedWeightKg.male?.[key], breedWeightKg.female?.[key]].filter((v) => v != null);
+    return vals.length === 2 ? fn(...vals) : null; // both sexes must define the bound
+  };
+  const min = range ? range.min : pick(Math.min, 'min');
+  const max = range ? range.max : pick(Math.max, 'max');
+  if (min == null && max == null) return { status: 'not-assessed', message: 'No typical weight range is available for this breed.' };
+  const rangeText = `${formatRange(min, max)}${range ? '' : ' (males and females)'}`;
 
-  if (weightKg > max * (1 + WEIGHT_FLAG_TOLERANCE)) {
+  if (max != null && weightKg > max * (1 + WEIGHT_FLAG_TOLERANCE)) {
     return { status: 'over', min, max, message: `Your pet may be overweight: the typical adult range for this breed is ${rangeText}. Please confirm with a vet: body shape matters more than the number. Do not cut food suddenly; ask your vet for a safe weight-loss plan.` };
   }
-  if (weightKg < min * (1 - WEIGHT_FLAG_TOLERANCE)) {
+  if (min != null && weightKg < min * (1 - WEIGHT_FLAG_TOLERANCE)) {
     return { status: 'under', min, max, message: `Your pet may be underweight: the typical adult range for this breed is ${rangeText}. Some individuals are naturally small, so please confirm with a vet, who can check for health problems.` };
   }
   return { status: 'in-range', min, max, message: `Within the typical range for the breed (${rangeText}).` };

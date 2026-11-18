@@ -14,8 +14,10 @@ import PetBreedHealthCard from '../components/breeds/PetBreedHealthCard'
 import LatestDietCard from '../components/diet/LatestDietCard'
 import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
 import { formatAge, formatWeight, GENDER_LABEL, PET_TYPE_LABEL, ACTIVITY_LABEL } from '../utils/pets'
+import usePageTitle from '../hooks/usePageTitle'
 
 export default function PetProfile() {
+  usePageTitle('Pet Profile')
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const selectedId = searchParams.get('id')
