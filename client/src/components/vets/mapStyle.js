@@ -3,7 +3,7 @@
  * Data: OpenFreeMap vector tiles (OpenMapTiles schema), free and without an API key.
  *
  * Labels are English first: name:en -> name_en -> name:latin (romanised) -> name.
- * In Lahore this shows English or a romanised name instead of Urdu script.
+ * In Pakistan this shows English or a romanised name instead of Urdu script.
  *
  * Two building layers: a flat footprint (always on) and a 3D extrusion ("building-3d")
  * whose visibility is switched by the 2D/3D toggle in ClinicMap.
@@ -213,6 +213,12 @@ export const mapStyle = {
         'text-transform': 'uppercase', 'text-letter-spacing': 0.08,
       },
       paint: { 'text-color': C.labelSoft, 'text-halo-color': C.halo, 'text-halo-width': 1.6 },
+    },
+    {
+      id: 'place-state', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place', maxzoom: 7,
+      filter: classIs('state', 'province'),
+      layout: { ...label(['interpolate', ['linear'], ['zoom'], 4, 11, 7, 14]), 'text-transform': 'uppercase', 'text-letter-spacing': 0.15 },
+      paint: { 'text-color': C.labelMuted, 'text-halo-color': C.halo, 'text-halo-width': 1.6 },
     },
     {
       id: 'place-town', type: 'symbol', source: 'openmaptiles', 'source-layer': 'place',

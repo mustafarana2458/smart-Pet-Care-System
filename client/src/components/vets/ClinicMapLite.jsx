@@ -5,7 +5,7 @@
  *
  * Default tiles: Esri World Street Map (English labels, no API key,
  * free for non-commercial use with attribution). Standard OpenStreetMap tiles show Urdu labels
- * in Lahore; they can be used instead via .env (see client/.env.example).
+ * in Pakistan; they can be used instead via .env (see client/.env.example).
  * - Markers are drawn with CSS (L.divIcon), so they show even when tile images can't load.
  * - If tiles fail (offline), a notice is shown; the clinic list on the page keeps working.
  * Tile server is configurable: VITE_MAP_TILE_URL / VITE_MAP_ATTRIBUTION.
@@ -15,7 +15,7 @@ import { MapContainer, TileLayer, Marker, Popup, CircleMarker, useMap } from 're
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { WifiOff } from 'lucide-react'
-import { LAHORE_CENTER } from '../../utils/clinics'
+import { PAKISTAN_VIEW } from '../../utils/clinics'
 
 const TILE_URL = import.meta.env.VITE_MAP_TILE_URL ||
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}'
@@ -71,7 +71,7 @@ export default function ClinicMapLite({ clinics, selectedId, onSelect, userPos }
 
   return (
     <div className="relative h-full w-full">
-      <MapContainer center={[LAHORE_CENTER.lat, LAHORE_CENTER.lng]} zoom={11} maxZoom={MAX_ZOOM} scrollWheelZoom
+      <MapContainer center={[PAKISTAN_VIEW.lat, PAKISTAN_VIEW.lng]} zoom={5} maxZoom={MAX_ZOOM} scrollWheelZoom
         className="h-full w-full rounded-xl" style={{ background: '#E9E3CF' }}>
         <TileLayer url={TILE_URL} attribution={ATTRIBUTION} maxZoom={MAX_ZOOM} eventHandlers={tileHandlers} />
         {clinics.map((c) => (

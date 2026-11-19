@@ -1,10 +1,11 @@
 import { http } from './http'
 
 export const clinicsApi = {
-  /** { q, area, services: [], open24h, lat, lng } → { clinics, sortedBy } */
-  list: ({ q, area, services = [], open24h, lat, lng } = {}) => {
+  /** { q, city, area, services: [], open24h, lat, lng } → { clinics, sortedBy } */
+  list: ({ q, city, area, services = [], open24h, lat, lng } = {}) => {
     const p = new URLSearchParams()
     if (q) p.set('q', q)
+    if (city) p.set('city', city)
     if (area) p.set('area', area)
     if (services.length) p.set('service', services.join(','))
     if (open24h) p.set('open24h', 'true')
@@ -12,5 +13,8 @@ export const clinicsApi = {
     const s = p.toString()
     return http.get(`/clinics${s ? `?${s}` : ''}`)
   },
-  areas: () => http.get('/clinics/areas'),
+  /** Areas of one city (or all) → { areas } */
+  areas: (city) => http.get(`/clinics/areas${city ? `?city=${encodeURIComponent(city)}` : ''}`),
+  /** → { cities: [{ city, count, major, lat, lng }], total } */
+  cities: () => http.get('/clinics/cities'),
 }

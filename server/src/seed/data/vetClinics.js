@@ -212,6 +212,6 @@ export const vetClinics = [
     locationPrecision: 'exact',
     source: OSM('node', 13479137012),
     osmData: true,
-    notes: 'Government (Livestock Department) veterinary hospital.',
+    notes: 'Government veterinary hospital (livestock department): call to check whether they see pets.',
   },
 ];

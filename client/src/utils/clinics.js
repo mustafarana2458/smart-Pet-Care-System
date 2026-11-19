@@ -1,6 +1,21 @@
 /** Vet Locator helpers. */
 
-export const LAHORE_CENTER = { lat: 31.5204, lng: 74.3587 }
+/** Whole-country map view (used before results load and in the Leaflet fallback). */
+export const PAKISTAN_VIEW = { lat: 30.2, lng: 69.6, zoom: 4.6 }
+
+/** A user within this distance of a city's clinics counts as being in that city. */
+export const MY_CITY_RADIUS_KM = 40
+
+/** Nearest city (from /clinics/cities, which gives each city's average clinic position). */
+export function nearestCity(pos, cities) {
+  let best = null
+  let bestKm = MY_CITY_RADIUS_KM
+  for (const c of cities) {
+    const d = distanceKm(pos, c)
+    if (d <= bestKm) { best = c; bestKm = d }
+  }
+  return best?.city || null
+}
 
 /** Filter chips. "24/7 Emergency" = emergency service AND open 24 hours. */
 export const SERVICE_FILTERS = [
@@ -23,7 +38,7 @@ export const SERVICE_LABEL = {
   xray_ultrasound: 'X-ray / Ultrasound',
 }
 
-/** Great-circle distance in km (used only to check whether the user is near Lahore). */
+/** Great-circle distance in km. */
 export function distanceKm(a, b) {
   const R = 6371.0088
   const toRad = (d) => (d * Math.PI) / 180

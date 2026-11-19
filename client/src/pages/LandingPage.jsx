@@ -11,7 +11,7 @@ const features = [
   { icon: Dna,             color: 'bg-[#FCE7F3]', label: 'Breed Health',       desc: 'Common health issues, care and heat tolerance for 130+ breeds, plus local mixed breeds.' },
   { icon: UtensilsCrossed, color: 'bg-[#E8F5E9]', label: 'Diet Plans',         desc: 'Daily calories, portions and foods to avoid, based on breed, age, weight and activity.' },
   { icon: BookOpen,        color: 'bg-[#E8F0FD]', label: 'Health Guide',       desc: 'Diseases, parasites, emergencies and vaccination schedules for Pakistan.' },
-  { icon: MapPin,          color: 'bg-[#F3E5F5]', label: 'Vet Locator',        desc: 'Find veterinary clinics in Lahore on a map, nearest first, with call and directions.' },
+  { icon: MapPin,          color: 'bg-[#F3E5F5]', label: 'Vet Locator',        desc: 'Find veterinary clinics across Pakistan on a map, nearest first, with call and directions.' },
 ]
 
 const steps = [
@@ -57,7 +57,7 @@ export default function LandingPage() {
         </h1>
         <p className="text-base sm:text-lg text-text-soft max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
           Identify your pet's breed with AI, learn about breed health, get a personalised diet plan,
-          explore the health guide and find vets in Lahore, all in one place.
+          explore the health guide and find vets across Pakistan, all in one place.
         </p>
         <div className="flex items-center justify-center gap-3 sm:gap-4 flex-wrap">
           <Link to={isAuthenticated ? '/dashboard' : '/signup'}

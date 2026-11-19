@@ -17,14 +17,17 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import Supercluster from 'supercluster'
 import { WifiOff, PawPrint, Box, Map as MapIcon, Navigation, Phone } from 'lucide-react'
-import { LAHORE_CENTER, directionsUrl, telHref } from '../../utils/clinics'
+import { PAKISTAN_VIEW, directionsUrl, telHref } from '../../utils/clinics'
 import { mapStyle, BUILDING_3D_LAYER } from './mapStyle'
 
 setWorkerUrl(maplibreWorkerUrl)
 
 const PITCH_3D = 55
 const BEARING_3D = -17
-const MIN_FPS_3D = 20 // below this while moving, 3D is switched off automatically
+const MIN_FPS_3D = 20
+
+/** In 3D the tilt grows with zoom: flat for the whole country, tilted in a city. */
+const pitchForZoom = (zoom) => (zoom < 8 ? 0 : zoom < 11 ? 30 : PITCH_3D) // below this while moving, 3D is switched off automatically
 
 export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowPower = false, autoDowngrade = true }) {
   const mapRef = useRef(null)
@@ -107,7 +110,8 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
     }
     if (is3d) {
       map.dragRotate.enable(); map.touchPitch.enable(); map.touchZoomRotate.enableRotation()
-      map.easeTo({ pitch: PITCH_3D, bearing: map.getBearing() || BEARING_3D, duration: duration(1200) })
+      const zoom = map.getZoom()
+      map.easeTo({ pitch: pitchForZoom(zoom), bearing: zoom < 8 ? 0 : map.getBearing() || BEARING_3D, duration: duration(1200) })
     } else {
       map.dragRotate.disable(); map.touchPitch.disable(); map.touchZoomRotate.disableRotation()
       map.easeTo({ pitch: 0, bearing: 0, duration: duration(900) })
@@ -148,16 +152,18 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
     const first = lastFitKey.current === ''
     lastFitKey.current = key
     const animate = { duration: first ? 0 : duration(1200), essential: true }
+    const tilt = (zoom) => (is3d ? { pitch: pitchForZoom(zoom), bearing: zoom < 8 ? 0 : map.getBearing() } : {})
     if (points.length === 1) {
-      map.easeTo({ center: points[0], zoom: 14, ...animate })
+      map.easeTo({ center: points[0], zoom: 14, ...tilt(14), ...animate })
       return
     }
     const lngs = points.map((p) => p[0])
     const lats = points.map((p) => p[1])
-    map.fitBounds(
+    const camera = map.cameraForBounds(
       [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
-      { padding: { top: 70, bottom: 40, left: 40, right: 40 }, maxZoom: 14, bearing: map.getBearing(), ...animate },
+      { padding: { top: 70, bottom: 50, left: 40, right: 40 }, maxZoom: 14 },
     )
+    if (camera) map.easeTo({ center: camera.center, zoom: camera.zoom, ...tilt(camera.zoom), ...animate })
   }, [clinics, userPos, loaded]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const zoomIntoCluster = (cluster) => {
@@ -173,13 +179,13 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
         ref={mapRef}
         mapStyle={mapStyle}
         initialViewState={{
-          longitude: LAHORE_CENTER.lng,
-          latitude: LAHORE_CENTER.lat,
-          zoom: 11,
-          pitch: is3d ? 40 : 0,
-          bearing: is3d ? BEARING_3D : 0,
+          longitude: PAKISTAN_VIEW.lng,
+          latitude: PAKISTAN_VIEW.lat,
+          zoom: PAKISTAN_VIEW.zoom,
+          pitch: 0,
+          bearing: 0,
         }}
-        minZoom={9}
+        minZoom={3.5}
         maxZoom={18.5}
         maxPitch={70}
         fadeDuration={lowPower ? 0 : 300}

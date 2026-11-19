@@ -2,7 +2,7 @@
  * Seed runner.
  *   npm run seed            → all seeds
  *   npm run seed:health     → health guidance only
- *   npm run seed:vets       → Lahore vet clinics only
+ *   npm run seed:vets       → vet clinics (all of Pakistan) only
  *   npm run seed:breeds     → breed health profiles only
  * Uses MONGO_URI from server/.env. Safe to run repeatedly.
  */

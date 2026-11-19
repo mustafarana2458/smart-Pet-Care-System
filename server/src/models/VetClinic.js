@@ -1,5 +1,6 @@
 /**
- * Veterinary clinic in Lahore. Content comes from server/src/seed/data/vetClinics.js.
+ * Veterinary clinic in Pakistan. Content comes from server/src/seed/data/: vetClinics.js (Lahore,
+ * by hand), vetClinicsPakistan.js (other major cities, by hand) and vetClinicsOsm.js (OpenStreetMap).
  * `verified` stays false until a person has called the clinic and confirmed the details.
  */
 import mongoose from 'mongoose';
@@ -12,7 +13,7 @@ const clinicSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true },
     area: { type: String, required: true, trim: true },
     address: { type: String, required: true, trim: true },
-    city: { type: String, default: 'Lahore' },
+    city: { type: String, required: true, trim: true },
     phones: { type: [String], default: [] },
     timings: { type: String, default: '' },      // free text, e.g. "Mon–Sat 12:00–22:00"
     open24h: { type: Boolean, default: false },
@@ -43,6 +44,7 @@ const clinicSchema = new mongoose.Schema(
 );
 
 clinicSchema.index({ location: '2dsphere' });
+clinicSchema.index({ city: 1, area: 1 });
 
 clinicSchema.methods.toPublicJSON = function toPublicJSON(distanceMeters) {
   const [lng, lat] = this.location.coordinates;

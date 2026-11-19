@@ -216,6 +216,41 @@ describe('content', () => {
     assert.equal((await a.get('/api/clinics?lat=200&lng=74')).status, 400);
   });
 
+  test('vet clinics: all of Pakistan, city filter, city counts, areas per city', async () => {
+    const a = agentA(); await signUp(a, 'cities@test.com');
+    const all = await a.get('/api/clinics');
+    const { body } = await a.get('/api/clinics/cities');
+    assert.equal(body.total, all.body.clinics.length);
+    assert.equal(body.cities.reduce((n, c) => n + c.count, 0), body.total);
+    const karachi = body.cities.find((c) => c.city === 'Karachi');
+    assert.ok(karachi && karachi.major && karachi.count > 0);
+    assert.ok(body.cities.some((c) => !c.major), 'small towns are listed too');
+    // Major cities come first
+    const firstOther = body.cities.findIndex((c) => !c.major);
+    assert.ok(body.cities.slice(firstOther).every((c) => !c.major));
+
+    const inKarachi = await a.get('/api/clinics?city=Karachi');
+    assert.equal(inKarachi.body.clinics.length, karachi.count);
+    assert.ok(inKarachi.body.clinics.every((c) => c.city === 'Karachi'));
+    const areas = await a.get('/api/clinics/areas?city=Karachi');
+    assert.ok(areas.body.areas.length > 0);
+    assert.ok(areas.body.areas.every((ar) => inKarachi.body.clinics.some((c) => c.area === ar)));
+
+    // Nearest-first works far from Lahore (Karachi, Saddar)
+    const near = await a.get('/api/clinics?lat=24.8556&lng=67.0225');
+    assert.equal(near.body.clinics[0].city, 'Karachi');
+  });
+
+  test('vet clinic seed data: unique slugs, sources, unverified, government note', async () => {
+    const { allVetClinics } = await import('../src/seed/seedVetClinics.js');
+    const slugs = new Set(allVetClinics.map((c) => c.slug));
+    assert.equal(slugs.size, allVetClinics.length);
+    assert.ok(allVetClinics.every((c) => c.city && c.source?.url?.startsWith('http') && c.verified === false));
+    const govt = allVetClinics.filter((c) => /\b(civil|govt\.?|government)\b/i.test(c.name));
+    assert.ok(govt.length > 0);
+    assert.ok(govt.every((c) => c.notes.includes('livestock department')), 'every government hospital has the agreed note');
+  });
+
   test('breeds: match AI names, legacy names, mixed guidance', async () => {
     const a = agentA(); await signUp(a, 'breeds@test.com');
     assert.equal((await a.get('/api/breeds/match?name=German%20Shepherd&species=dog')).body.profile.slug, 'german-shepherd');
