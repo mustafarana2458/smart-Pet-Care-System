@@ -49,6 +49,14 @@ const schema = z.object({
   // Shared secret sent as X-Service-Token; must match AI_SERVICE_TOKEN in ai-service/.env
   AI_SERVICE_TOKEN: z.string().default(''),
   AI_TIMEOUT_MS: z.coerce.number().int().positive().default(30000),
+
+  // Vet Locator map: this server downloads OpenFreeMap tiles and fonts once and keeps them on
+  // disk (relative paths are resolved from the server/ folder), so the map loads at local speed.
+  MAP_CACHE_DIR: z.string().default('map-cache'),
+  MAP_SOURCE_URL: z
+    .string()
+    .default('https://tiles.openfreemap.org')
+    .transform((v) => v.replace(/\/+$/, '')),
 });
 
 const parsed = schema.safeParse(process.env);

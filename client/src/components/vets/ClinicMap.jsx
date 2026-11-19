@@ -5,7 +5,9 @@
  *  - Custom HTML pins (they still show when tiles can't load), highlighted selected clinic,
  *    pulsing "you are here" dot, clustering of nearby clinics (supercluster)
  *  - Smooth fly-to when a clinic is selected (card click or pin click)
- *  - Offline / blocked tiles: a notice; the clinic list on the page keeps working
+ *  - Tiles come through our server's disk cache (see mapStyle.js). While tiles are still
+ *    arriving a small "Loading map…" chip shows; a warning appears only when tiles really
+ *    fail (after automatic retries) or the browser is offline. Slow is not an error.
  * If WebGL is missing, VetLocator shows ClinicMapLite (Leaflet) instead.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -18,7 +20,7 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import Supercluster from 'supercluster'
 import { WifiOff, PawPrint, Box, Map as MapIcon, Navigation, Phone } from 'lucide-react'
 import { PAKISTAN_VIEW, directionsUrl, telHref } from '../../utils/clinics'
-import { mapStyle, BUILDING_3D_LAYER } from './mapStyle'
+import { mapStyle, BUILDING_3D_LAYER, TILES_URL } from './mapStyle'
 
 setWorkerUrl(maplibreWorkerUrl)
 
@@ -35,7 +37,17 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
   const [is3d, setIs3d] = useState(!lowPower)
   const [zoom, setZoom] = useState(11)
   const [popupOpen, setPopupOpen] = useState(false)
-  const [tiles, setTiles] = useState({ loaded: false, failed: false, slow: false })
+  // Tile status. A "cycle" runs from the map starting to load until it is idle again; a cycle
+  // with tile errors is retried (3 times), and only then counts as failed. Slow is not failed.
+  const [loadedAny, setLoadedAny] = useState(false)
+  const [tilesFailed, setTilesFailed] = useState(false)
+  const cycleErrors = useRef(0)
+  const [busy, setBusy] = useState(true)
+  const [showLoading, setShowLoading] = useState(false)
+  const [offline, setOffline] = useState(() => typeof navigator !== 'undefined' && navigator.onLine === false)
+  const retries = useRef(0)
+  const retryTimer = useRef(null)
+  const watchdog = useRef(null)
   const [downgraded, setDowngraded] = useState(false)
   const fpsChecked = useRef(false)
   const lastFitKey = useRef('')
@@ -57,10 +69,24 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
 
   // ── Tile loading / offline detection ──
   useEffect(() => {
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) setTiles((t) => ({ ...t, failed: true }))
-    const timer = setTimeout(() => setTiles((t) => (t.loaded ? t : { ...t, slow: true })), 12000)
-    return () => clearTimeout(timer)
+    const on = () => setOffline(false)
+    const off = () => setOffline(true)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+      clearTimeout(retryTimer.current)
+      clearTimeout(watchdog.current)
+    }
   }, [])
+
+  // "Loading map…" only if loading takes more than a moment (no flicker on fast loads)
+  useEffect(() => {
+    if (!busy) { setShowLoading(false); return undefined }
+    const t = setTimeout(() => setShowLoading(true), 1200)
+    return () => clearTimeout(t)
+  }, [busy])
 
   const handleLoad = useCallback((e) => {
     const map = e.target
@@ -68,7 +94,35 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
     // Start the credits collapsed (the "i" button opens them) so they don't cover a small map
     map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
     map.on('sourcedata', (ev) => {
-      if (ev.sourceId === 'openmaptiles' && ev.tile) setTiles((t) => (t.loaded ? t : { ...t, loaded: true }))
+      if (ev.sourceId === 'openmaptiles' && ev.tile?.state === 'loaded') setLoadedAny(true)
+    })
+    map.on('dataloading', () => {
+      setBusy(true)
+      clearTimeout(watchdog.current) // the retry started a new load cycle
+    })
+
+    /** End of a load cycle: all good, retry (2.5 s, 5 s, 7.5 s), or give up and warn. */
+    const judge = (errors) => {
+      if (import.meta.env.DEV && errors) console.info(`[map] ${errors} tile error(s), retry ${retries.current}/3`)
+      if (!errors) { retries.current = 0; setTilesFailed(false); return }
+      if (retries.current >= 3) { setTilesFailed(true); return }
+      retries.current += 1
+      clearTimeout(retryTimer.current)
+      retryTimer.current = setTimeout(() => {
+        // Resetting the tile URL makes MapLibre request every tile again (loaded ones come
+        // from the browser cache); refreshTiles() alone skips tiles that already errored.
+        map.getSource('openmaptiles')?.setTiles([TILES_URL])
+        // If that starts no new load cycle, count it as another failed attempt
+        clearTimeout(watchdog.current)
+        watchdog.current = setTimeout(() => judge(1), 6000)
+      }, 2500 * retries.current)
+    }
+
+    map.on('idle', () => {
+      setBusy(false)
+      const errors = cycleErrors.current
+      cycleErrors.current = 0
+      judge(errors)
     })
   }, [])
 
@@ -91,15 +145,13 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
   }, [autoDowngrade])
 
   const handleError = useCallback((e) => {
-    // Tile / font / TileJSON fetch failures (offline, blocked network)
-    if (e?.sourceId || /fetch|network|load|AJAXError/i.test(e?.error?.message || '')) {
-      setTiles((t) => ({ ...t, failed: true }))
-    } else {
-      console.warn('[map]', e?.error || e)
-    }
+    // A tile really failed (server or network error, not just slow): judged when the map is idle
+    if (e?.sourceId === 'openmaptiles') { cycleErrors.current += 1; return }
+    console.warn('[map]', e?.error || e)
   }, [])
 
-  const tilesUnavailable = !tiles.loaded && (tiles.failed || tiles.slow)
+  const tilesUnavailable = offline || (tilesFailed && !loadedAny)
+  const tilesPartial = !tilesUnavailable && tilesFailed
 
   // ── 2D / 3D ──
   useEffect(() => {
@@ -207,7 +259,7 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
           if (f.properties.cluster) {
             const n = f.properties.point_count
             return (
-              <Marker key={`cluster-${f.properties.cluster_id}`} longitude={lng} latitude={lat} anchor="center">
+              <Marker key={`cluster-${f.properties.cluster_id}`} longitude={lng} latitude={lat} anchor="center" style={{ zIndex: 3 }}>
                 <button type="button" className="clinic-cluster" style={{ '--size': `${34 + Math.min(n, 10) * 3}px` }}
                   onClick={(e) => { e.stopPropagation(); zoomIntoCluster(f) }}
                   aria-label={`${n} clinics here, zoom in`}>
@@ -218,7 +270,7 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
           }
           const c = f.properties.clinic
           return (
-            <Marker key={c.id} longitude={lng} latitude={lat} anchor="bottom">
+            <Marker key={c.id} longitude={lng} latitude={lat} anchor="bottom" style={{ zIndex: 2 }}>
               <button type="button" className="clinic-pin" title={c.name} aria-label={`Show ${c.name}`}
                 onClick={(e) => { e.stopPropagation(); onSelect(c.id) }}>
                 <span className="clinic-pin__head"><PawPrint size={15} strokeWidth={2.4} /></span>
@@ -228,7 +280,7 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
         })}
 
         {selected && (
-          <Marker longitude={selected.lng} latitude={selected.lat} anchor="bottom" style={{ zIndex: 5 }}>
+          <Marker longitude={selected.lng} latitude={selected.lat} anchor="bottom" style={{ zIndex: 4 }}>
             <button type="button" className="clinic-pin is-selected" aria-label={`${selected.name} (selected)`}
               onClick={(e) => { e.stopPropagation(); setPopupOpen(true) }}>
               <span className="clinic-pin__glow" />
@@ -264,7 +316,8 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
         )}
 
         {userPos && (
-          <Marker longitude={userPos.lng} latitude={userPos.lat} anchor="center" style={{ zIndex: 4 }}>
+          // Lowest layer and click-through: the dot never hides a cluster count or a pin
+          <Marker longitude={userPos.lng} latitude={userPos.lat} anchor="center" style={{ zIndex: 1, pointerEvents: 'none' }}>
             <span className="user-dot" role="img" aria-label="You are here" title="You are here">
               <span className="user-dot__pulse" />
             </span>
@@ -281,10 +334,25 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
         {is3d ? '2D' : '3D'}
       </button>
 
+      {showLoading && !tilesUnavailable && (
+        <div role="status" aria-live="polite" className="absolute left-1/2 -translate-x-1/2 bottom-3 z-10 flex items-center gap-2
+                        rounded-full bg-parchment/95 border border-border px-3 py-1.5 text-[11px] font-semibold text-text-soft shadow-card">
+          <span className="w-3 h-3 rounded-full border-2 border-mid border-t-transparent animate-spin" />
+          Loading map…
+        </div>
+      )}
+
       {downgraded && !tilesUnavailable && (
         <div role="status" className="absolute left-3 right-14 top-3 z-10 rounded-lg bg-parchment/95 border border-border
                         px-3 py-2 text-xs text-text-soft shadow-card">
           Switched to the flat 2D map for smoother performance on this device. Tap <strong>3D</strong> to try again.
+        </div>
+      )}
+
+      {tilesPartial && (
+        <div role="status" className="absolute left-3 right-14 top-3 z-10 rounded-lg bg-white/95 border border-border
+                        px-3 py-2 text-xs text-text-soft shadow-card">
+          Some parts of the map couldn't load. Move the map a little to try again.
         </div>
       )}
 
@@ -293,9 +361,9 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
                         px-3 py-2 text-xs text-text-soft shadow-card">
           <WifiOff size={14} className="shrink-0 mt-0.5 text-red-500" />
           <span>
-            {tiles.failed
-              ? "Map tiles couldn't load (are you offline?). The clinic list still works."
-              : 'The map is taking a long time to load. The clinic list still works.'}
+            {offline
+              ? "You're offline, so new map areas can't load. Areas opened before still show, and the clinic list still works."
+              : "Map tiles couldn't load. The clinic list still works."}
           </span>
         </div>
       )}

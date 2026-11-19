@@ -231,6 +231,7 @@
 }
 
 .clinic-cluster {
+  position: relative;
   width: var(--size, 38px);
   height: var(--size, 38px);
   display: flex;
@@ -243,6 +244,7 @@
   background: var(--cream);
   border: 3px solid var(--dark);
   box-shadow: 0 0 0 5px rgba(228, 214, 169, 0.55), 0 3px 8px rgba(98, 43, 20, 0.35);
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff; /* the count stays readable over anything */
   cursor: pointer;
   transition: transform 0.18s ease;
 }
@@ -272,6 +274,8 @@
   100% { transform: scale(3.6); opacity: 0; }
 }
 
+/* Popups above every marker (markers use z-index 1–4: user dot < pins < clusters < selected) */
+.maplibregl-popup.clinic-popup { z-index: 5; }
 .clinic-popup .maplibregl-popup-content {
   background: var(--parchment, #FEFCF5);
   border: 1px solid #D9C99A;

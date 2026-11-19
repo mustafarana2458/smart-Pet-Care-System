@@ -1,16 +1,25 @@
 /**
  * MapLibre style for the Vet Locator, in the app's warm brown / cream palette.
- * Data: OpenFreeMap vector tiles (OpenMapTiles schema), free and without an API key.
+ * Data: OpenFreeMap vector tiles (OpenMapTiles schema), free and without an API key, loaded
+ * THROUGH OUR SERVER (/api/map/...), which keeps a copy on disk: OpenFreeMap is slow from
+ * Pakistani connections, so each tile is downloaded once and then served locally.
+ * Label fonts ship with the server (server/assets/map-fonts): labels never wait for the internet.
  *
- * Labels are English first: name:en -> name_en -> name:latin (romanised) -> name.
- * In Pakistan this shows English or a romanised name instead of Urdu script.
+ * Labels are English only: name:en -> name_en -> name:latin (romanised). There is deliberately
+ * no fallback to `name` (often Urdu script), which would also download extra font files.
  *
  * Two building layers: a flat footprint (always on) and a 3D extrusion ("building-3d")
  * whose visibility is switched by the 2D/3D toggle in ClinicMap.
  */
 
-export const TILE_SOURCE_URL = 'https://tiles.openfreemap.org/planet'
-const GLYPHS_URL = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf'
+// MapLibre needs absolute URLs; the API may be same-origin ("/api") or on another domain
+const API_BASE = new URL(`${(import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '')}/`, window.location.href).href
+export const TILES_URL = `${API_BASE}map/tiles/{z}/{x}/{y}.pbf`
+const GLYPHS_URL = `${API_BASE}map/fonts/{fontstack}/{range}.pbf`
+const ATTRIBUTION =
+  '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> ' +
+  '<a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> ' +
+  'Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
 
 export const BUILDING_3D_LAYER = 'building-3d'
 
@@ -38,11 +47,10 @@ const C = {
   halo: '#FEFCF5',
 }
 
-const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']]
+const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], '']
 
 const REGULAR = ['Noto Sans Regular']
 const BOLD = ['Noto Sans Bold']
-const ITALIC = ['Noto Sans Italic']
 
 const isLine = ['match', ['geometry-type'], ['LineString', 'MultiLineString'], true, false]
 const isPolygon = ['match', ['geometry-type'], ['Polygon', 'MultiPolygon'], true, false]
@@ -73,7 +81,9 @@ export const mapStyle = {
     'atmosphere-blend': 0,
   },
   sources: {
-    openmaptiles: { type: 'vector', url: TILE_SOURCE_URL },
+    // Tiles are listed directly (no TileJSON round trip). OpenMapTiles data stops at zoom 14;
+    // MapLibre over-zooms those tiles for closer views.
+    openmaptiles: { type: 'vector', tiles: [TILES_URL], minzoom: 0, maxzoom: 14, attribution: ATTRIBUTION },
   },
   layers: [
     { id: 'background', type: 'background', paint: { 'background-color': C.land } },
@@ -184,7 +194,7 @@ export const mapStyle = {
     // ── Labels ──
     {
       id: 'water-label', type: 'symbol', source: 'openmaptiles', 'source-layer': 'water_name',
-      layout: { ...label(12), 'text-font': ITALIC },
+      layout: { ...label(12), 'text-letter-spacing': 0.05 },
       paint: { 'text-color': C.waterLabel, 'text-halo-color': C.halo, 'text-halo-width': 1.2 },
     },
     {

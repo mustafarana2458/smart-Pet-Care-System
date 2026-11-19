@@ -16,7 +16,8 @@
     "seed:vets": "node src/seed/run.js vets",
     "seed:breeds": "node src/seed/run.js breeds",
     "test": "node --test",
-    "seed:demo": "node src/seed/demo.js"
+    "seed:demo": "node src/seed/demo.js",
+    "map:warm": "node scripts/warm-map-cache.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
