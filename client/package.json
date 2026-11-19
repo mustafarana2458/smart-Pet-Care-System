@@ -11,10 +11,13 @@
   "dependencies": {
     "leaflet": "1.9",
     "lucide-react": "^0.383.0",
+    "maplibre-gl": "^6.19.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-leaflet": "^4.2.1",
-    "react-router-dom": "^7.18.5"
+    "react-map-gl": "^8.1.3",
+    "react-router-dom": "^7.18.5",
+    "supercluster": "^9.1.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",

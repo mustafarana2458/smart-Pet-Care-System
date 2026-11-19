@@ -12,6 +12,11 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [react()],
+    // maplibre-gl (~1.1 MB) is its own chunk, loaded only when the Vet Locator map opens
+    build: { chunkSizeWarningLimit: 1200 },
+    // maplibre-gl ships as a ready-made ES module and loads its worker from next to itself;
+    // pre-bundling it in dev moves the file and breaks that (and can create two copies).
+    optimizeDeps: { exclude: ['maplibre-gl'] },
     server: {
       port: 5173,
       host: true,

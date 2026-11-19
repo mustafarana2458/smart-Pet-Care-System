@@ -102,8 +102,8 @@ scripts/           setup, run and packaging scripts
   `server/src/seed/data/vetClinics.js`, set `verified: true` and `lastChecked`, then `npm run seed`.
 - **Health and breed content:** sources are listed with every topic. After a vet has reviewed
   a topic or breed, fill in `reviewedBy` and run `npm run seed`.
-- **Map tiles:** Esri World Street Map (English labels) by default; see `client/.env.example`
-  for the OpenStreetMap alternative.
+- **Map:** MapLibre GL with free OpenFreeMap vector tiles (3D buildings, English labels, no API
+  key). Without WebGL the app falls back to a Leaflet map (Esri tiles); see `client/.env.example`.
 - **Configuration:** `server/.env`, `ai-service/.env`, `client/.env` (created by setup; the
   `.env.example` files explain every setting). Never share or commit `.env` files.
 

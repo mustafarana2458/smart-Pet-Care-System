@@ -1,8 +1,10 @@
 /**
  * Vet Locator (Lahore): search, service filters, "nearest to me", map + list.
  * `/vets?service=emergency` pre-selects the 24/7 emergency filter (used by emergency health topics).
+ * Map: MapLibre 3D map (ClinicMap); falls back to the Leaflet map (ClinicMapLite) when WebGL is
+ * missing or the 3D map fails. `/vets?map=lite|2d|3d` forces a mode for testing.
  */
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Search, X, LocateFixed, Info } from 'lucide-react'
 import { clinicsApi } from '../api/clinics'
@@ -10,10 +12,12 @@ import ClinicCard from '../components/vets/ClinicCard'
 import { ErrorState, EmptyState, Spinner } from '../components/ui/States'
 import ErrorBoundary from '../components/ui/ErrorBoundary'
 import { LAHORE_CENTER, SERVICE_FILTERS, distanceKm, geolocationErrorMessage } from '../utils/clinics'
+import { detectMapSupport } from '../utils/mapSupport'
 import usePageTitle from '../hooks/usePageTitle'
 
 // Loaded separately so a map problem can never break the clinic list
 const ClinicMap = lazy(() => import('../components/vets/ClinicMap'))
+const ClinicMapLite = lazy(() => import('../components/vets/ClinicMapLite'))
 
 export default function VetLocator() {
   usePageTitle('Vet Locator')
@@ -33,6 +37,7 @@ export default function VetLocator() {
   const [error, setError] = useState('')
   const [selectedId, setSelectedId] = useState(null)
   const cardRefs = useRef({})
+  const mapSupport = useMemo(() => detectMapSupport(params.get('map')), []) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Debounce typing
   useEffect(() => {
@@ -93,10 +98,11 @@ export default function VetLocator() {
 
   const select = (id) => {
     setSelectedId(id)
-    cardRefs.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    if (id) cardRefs.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
   }
 
   const hasFilters = query || area || activeFilters.length > 0
+  const mapProps = { clinics: status === 'ready' ? clinics : [], selectedId, onSelect: select, userPos }
   const anyOsm = clinics.some((c) => c.osmData)
 
   return (
@@ -147,7 +153,7 @@ export default function VetLocator() {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-5">
         {/* Map (above the list on phones, sticky on the right on desktop) */}
         <div className="lg:order-2">
-          {/* `isolate` keeps Leaflet's high z-index layers below the sticky top bar and dialogs */}
+          {/* `isolate` keeps the map's own z-index layers below the sticky top bar and dialogs */}
           <div className="isolate h-72 sm:h-96 lg:h-[calc(100vh-9rem)] lg:sticky lg:top-20 rounded-xl border border-border shadow-card overflow-hidden">
             <ErrorBoundary fallback={
               <div className="h-full flex items-center justify-center text-center p-6 bg-cream-light text-sm text-text-muted">
@@ -155,7 +161,14 @@ export default function VetLocator() {
               </div>
             }>
               <Suspense fallback={<div className="h-full flex items-center justify-center bg-cream-light"><Spinner /></div>}>
-                <ClinicMap clinics={status === 'ready' ? clinics : []} selectedId={selectedId} onSelect={select} userPos={userPos} />
+                {mapSupport.mode === 'gl' ? (
+                  // If the 3D map can't start (e.g. the GPU refuses a WebGL context), use the Leaflet map
+                  <ErrorBoundary fallback={<ClinicMapLite {...mapProps} />}>
+                    <ClinicMap {...mapProps} lowPower={mapSupport.lowPower} autoDowngrade={mapSupport.reason !== 'forced'} />
+                  </ErrorBoundary>
+                ) : (
+                  <ClinicMapLite {...mapProps} />
+                )}
               </Suspense>
             </ErrorBoundary>
           </div>
