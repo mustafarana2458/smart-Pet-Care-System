@@ -43,11 +43,11 @@ export default function Dashboard() {
   useEffect(() => { load() }, [load])
 
   const stats = [
-    { icon: '🐾', label: 'Total Pets', value: data?.stats.totalPets, bg: 'bg-[#E8F0FD]' },
-    { icon: '🐕', label: 'Dogs',       value: data?.stats.dogs,      bg: 'bg-[#E8F5E9]' },
-    { icon: '🐈', label: 'Cats',       value: data?.stats.cats,      bg: 'bg-[#FFF3E0]' },
-    { icon: '🔬', label: 'Breed Detections', value: data?.stats.detections, bg: 'bg-[#F3E5F5]' },
-    { icon: '🍽️', label: 'Pets with Diet Plans', value: data?.stats.dietPlans, bg: 'bg-[#FFF3E0]' },
+    { icon: '🐾', label: 'Total Pets', value: data?.stats.totalPets, bg: 'bg-tint-blue' },
+    { icon: '🐕', label: 'Dogs',       value: data?.stats.dogs,      bg: 'bg-tint-green' },
+    { icon: '🐈', label: 'Cats',       value: data?.stats.cats,      bg: 'bg-tint-orange' },
+    { icon: '🔬', label: 'Breed Detections', value: data?.stats.detections, bg: 'bg-tint-purple' },
+    { icon: '🍽️', label: 'Pets with Diet Plans', value: data?.stats.dietPlans, bg: 'bg-tint-orange' },
   ]
 
   return (

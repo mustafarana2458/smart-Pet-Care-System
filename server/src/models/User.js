@@ -20,6 +20,17 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, maxlength: 20, default: '' },
     // Never returned by queries unless explicitly requested with .select('+passwordHash')
     passwordHash: { type: String, required: true, select: false },
+    // Display settings chosen on the Settings page (null until the user changes something)
+    preferences: {
+      appearance: {
+        accent: { type: String, match: /^#[0-9a-f]{6}$/i },
+        theme: { type: String, enum: ['light', 'dark', 'darker', 'accent-dark', 'accent-light', 'system'] },
+        tintEnabled: Boolean,
+        tint: { type: Number, min: 0, max: 100 },
+        fontSize: { type: String, enum: ['small', 'normal', 'large'] },
+        reduceMotion: Boolean,
+      },
+    },
   },
   { timestamps: true }
 );
@@ -34,6 +45,13 @@ userSchema.methods.verifyPassword = function verifyPassword(plain) {
   return bcrypt.compare(plain, this.passwordHash);
 };
 
+const APPEARANCE_FIELDS = ['accent', 'theme', 'tintEnabled', 'tint', 'fontSize', 'reduceMotion'];
+/** Saved appearance as a plain object, or null if the user never changed it. */
+function publicAppearance(a) {
+  if (!a?.theme) return null;
+  return Object.fromEntries(APPEARANCE_FIELDS.map((k) => [k, a[k]]));
+}
+
 /** Public, safe representation sent to the client. */
 userSchema.methods.toPublicJSON = function toPublicJSON() {
   return {
@@ -42,6 +60,7 @@ userSchema.methods.toPublicJSON = function toPublicJSON() {
     email: this.email,
     phone: this.phone,
     createdAt: this.createdAt,
+    preferences: { appearance: publicAppearance(this.preferences?.appearance) },
   };
 };
 

@@ -208,7 +208,7 @@ export default function PetFormModal({ open, pet, defaults, defaultPhotoUrl, tit
                 </button>
                 {currentPhoto && (
                   <button type="button" onClick={clearPhoto}
-                    className="btn-outline flex items-center gap-1.5 !py-1.5 !text-red-500 hover:!border-red-300">
+                    className="btn-outline flex items-center gap-1.5 !py-1.5 !text-red-700 hover:!border-red-300">
                     <Trash2 size={14} /> Remove
                   </button>
                 )}

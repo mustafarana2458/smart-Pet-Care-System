@@ -201,7 +201,7 @@ export default function PetProfile() {
                 </button>
                 <button onClick={() => setDeleteTarget(selected)}
                   className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border text-sm
-                             font-medium text-red-500 hover:bg-red-50 hover:border-red-200 transition-colors">
+                             font-medium text-red-700 hover:bg-red-50 hover:border-red-200 transition-colors">
                   <Trash2 size={14} /> Delete
                 </button>
               </div>

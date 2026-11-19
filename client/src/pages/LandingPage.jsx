@@ -7,11 +7,11 @@ import { useAuth } from '../context/AuthContext'
 import usePageTitle from '../hooks/usePageTitle'
 
 const features = [
-  { icon: Camera,          color: 'bg-[#FFF0E0]', label: 'AI Breed Detection', desc: 'Upload a photo to tell whether it is a cat or a dog and see its most likely breeds.' },
-  { icon: Dna,             color: 'bg-[#FCE7F3]', label: 'Breed Health',       desc: 'Common health issues, care and heat tolerance for 130+ breeds, plus local mixed breeds.' },
-  { icon: UtensilsCrossed, color: 'bg-[#E8F5E9]', label: 'Diet Plans',         desc: 'Daily calories, portions and foods to avoid, based on breed, age, weight and activity.' },
-  { icon: BookOpen,        color: 'bg-[#E8F0FD]', label: 'Health Guide',       desc: 'Diseases, parasites, emergencies and vaccination schedules for Pakistan.' },
-  { icon: MapPin,          color: 'bg-[#F3E5F5]', label: 'Vet Locator',        desc: 'Find veterinary clinics across Pakistan on a map, nearest first, with call and directions.' },
+  { icon: Camera,          color: 'bg-tint-orange', label: 'AI Breed Detection', desc: 'Upload a photo to tell whether it is a cat or a dog and see its most likely breeds.' },
+  { icon: Dna,             color: 'bg-tint-pink', label: 'Breed Health',       desc: 'Common health issues, care and heat tolerance for 130+ breeds, plus local mixed breeds.' },
+  { icon: UtensilsCrossed, color: 'bg-tint-green', label: 'Diet Plans',         desc: 'Daily calories, portions and foods to avoid, based on breed, age, weight and activity.' },
+  { icon: BookOpen,        color: 'bg-tint-blue', label: 'Health Guide',       desc: 'Diseases, parasites, emergencies and vaccination schedules for Pakistan.' },
+  { icon: MapPin,          color: 'bg-tint-purple', label: 'Vet Locator',        desc: 'Find veterinary clinics across Pakistan on a map, nearest first, with call and directions.' },
 ]
 
 const steps = [
@@ -25,7 +25,7 @@ export default function LandingPage() {
   const { isAuthenticated } = useAuth()
 
   return (
-    <div className="min-h-screen bg-[#F0E8D0] font-body">
+    <div className="min-h-screen bg-page font-body">
       {/* ── NAV ── */}
       <nav className="bg-parchment border-b border-border px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-50">
         <Link to="/" className="flex items-center gap-2 sm:gap-3">

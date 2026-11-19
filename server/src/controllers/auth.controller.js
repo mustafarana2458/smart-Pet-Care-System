@@ -45,6 +45,13 @@ export const logout = (_req, res) => {
 };
 
 /** GET /api/auth/me (protected) */
+/** PATCH /api/auth/me/preferences: save display settings (body checked by appearanceSchema). */
+export const updatePreferences = asyncHandler(async (req, res) => {
+  req.user.set('preferences.appearance', req.body.appearance);
+  await req.user.save();
+  res.json({ user: req.user.toPublicJSON() });
+});
+
 export const me = (req, res) => {
   res.json({ user: req.user.toPublicJSON() });
 };

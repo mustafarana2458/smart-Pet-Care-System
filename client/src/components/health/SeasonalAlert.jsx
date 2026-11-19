@@ -36,7 +36,7 @@ export default function SeasonalAlert() {
               <div className="flex flex-wrap gap-2 mt-2">
                 {a.slugs.map((slug) => (
                   <Link key={slug} to={`/health/${slug}`}
-                    className="text-xs font-semibold bg-white/70 border border-amber-200 rounded-full px-3 py-1 hover:bg-white">
+                    className="text-xs font-semibold bg-parchment/70 border border-amber-200 rounded-full px-3 py-1 hover:bg-parchment">
                     {TOPIC_TITLES[slug] || slug} →
                   </Link>
                 ))}

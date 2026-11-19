@@ -1,6 +1,6 @@
 /**
  * Vet Locator map: MapLibre GL (via react-map-gl) with OpenFreeMap vector tiles, no API key.
- *  - Warm brown/cream style with English labels and 3D buildings (see mapStyle.js)
+ *  - Map colours follow the user's theme (Settings > Appearance), English labels, 3D buildings
  *  - 2D/3D toggle; tilt and rotate in 3D (right-drag / two fingers)
  *  - Custom HTML pins (they still show when tiles can't load), highlighted selected clinic,
  *    pulsing "you are here" dot, clustering of nearby clinics (supercluster)
@@ -20,7 +20,10 @@ import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import Supercluster from 'supercluster'
 import { WifiOff, PawPrint, Box, Map as MapIcon, Navigation, Phone } from 'lucide-react'
 import { PAKISTAN_VIEW, directionsUrl, telHref } from '../../utils/clinics'
-import { mapStyle, BUILDING_3D_LAYER, TILES_URL } from './mapStyle'
+import { buildMapStyle, BUILDING_3D_LAYER, TILES_URL } from './mapStyle'
+import { useTheme } from '../../theme/ThemeContext'
+import { mapColors } from '../../theme/palette'
+import { reduceMotionActive } from '../../theme/applyTheme'
 
 setWorkerUrl(maplibreWorkerUrl)
 
@@ -53,7 +56,12 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
   const lastFitKey = useRef('')
 
   const selected = clinics.find((c) => c.id === selectedId) || null
-  const duration = (ms) => (lowPower ? Math.round(ms * 0.5) : ms)
+  // Reduce animations: camera moves become instant
+  const duration = (ms) => (reduceMotionActive() ? 0 : lowPower ? Math.round(ms * 0.5) : ms)
+
+  // Map colours from the current theme; MapLibre only re-paints the colours that changed
+  const { result: themeResult } = useTheme()
+  const mapStyle = useMemo(() => buildMapStyle(mapColors(themeResult)), [themeResult])
 
   // ── Clustering (the selected clinic is always drawn on its own) ──
   const index = useMemo(() => {
@@ -153,6 +161,18 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
   const tilesUnavailable = offline || (tilesFailed && !loadedAny)
   const tilesPartial = !tilesUnavailable && tilesFailed
 
+  // A theme change replaces the style: keep the 2D/3D choice for the buildings layer
+  useEffect(() => {
+    const map = mapRef.current?.getMap()
+    if (!map || !loaded) return undefined
+    const keep = () => {
+      if (map.getLayer(BUILDING_3D_LAYER)) map.setLayoutProperty(BUILDING_3D_LAYER, 'visibility', is3d ? 'visible' : 'none')
+    }
+    keep()
+    map.once('styledata', keep)
+    return () => map.off('styledata', keep)
+  }, [mapStyle]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── 2D / 3D ──
   useEffect(() => {
     const map = mapRef.current?.getMap()
@@ -248,7 +268,7 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
           const z = Math.floor(e.viewState.zoom)
           if (z !== zoom) setZoom(z)
         }}
-        style={{ width: '100%', height: '100%', background: '#F4ECD6' }}
+        style={{ width: '100%', height: '100%', background: 'rgb(var(--c-page))' }}
       >
         <NavigationControl position="top-right" visualizePitch showCompass={is3d} />
         {/* Credits (OpenFreeMap, OpenMapTiles, OpenStreetMap) come from the tile source itself */}
@@ -350,14 +370,14 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
       )}
 
       {tilesPartial && (
-        <div role="status" className="absolute left-3 right-14 top-3 z-10 rounded-lg bg-white/95 border border-border
+        <div role="status" className="absolute left-3 right-14 top-3 z-10 rounded-lg bg-parchment/95 border border-border
                         px-3 py-2 text-xs text-text-soft shadow-card">
           Some parts of the map couldn't load. Move the map a little to try again.
         </div>
       )}
 
       {tilesUnavailable && (
-        <div role="status" className="absolute left-3 right-14 top-3 z-10 flex items-start gap-2 rounded-lg bg-white/95 border border-border
+        <div role="status" className="absolute left-3 right-14 top-3 z-10 flex items-start gap-2 rounded-lg bg-parchment/95 border border-border
                         px-3 py-2 text-xs text-text-soft shadow-card">
           <WifiOff size={14} className="shrink-0 mt-0.5 text-red-500" />
           <span>

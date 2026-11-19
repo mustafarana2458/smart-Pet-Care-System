@@ -31,7 +31,7 @@ export default function AppLayout() {
   }, [menuOpen])
 
   return (
-    <div className="flex min-h-screen bg-[#F0E8D0]">
+    <div className="flex min-h-screen bg-page">
       <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
       {menuOpen && (
         <div className="fixed inset-0 bg-black/40 z-30 lg:hidden no-print" onClick={() => setMenuOpen(false)} aria-hidden="true" />

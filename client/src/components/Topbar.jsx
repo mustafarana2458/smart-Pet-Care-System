@@ -9,7 +9,7 @@ export default function Topbar({ onMenuClick }) {
   const initial = user?.name?.trim()?.charAt(0)?.toUpperCase() || '?'
 
   return (
-    <header className="no-print h-14 sm:h-16 bg-parchment border-b border-border px-3 sm:px-7 flex items-center
+    <header className="no-print h-14 sm:h-16 bg-chrome border-b border-border px-3 sm:px-7 flex items-center
                        justify-between sticky top-0 z-20 shrink-0">
       <div className="flex items-center gap-2">
         <button onClick={onMenuClick} aria-label="Open menu"

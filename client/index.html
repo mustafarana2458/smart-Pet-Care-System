@@ -4,6 +4,33 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Smart Pet Care System</title>
+    <!-- Page colour from the theme variables, before the stylesheet arrives (no white flash) -->
+    <style>
+      html { background-color: rgb(var(--c-page, 240 232 208)); color-scheme: light; }
+      html[data-scheme='dark'] { color-scheme: dark; }
+    </style>
+    <!-- Apply the saved theme before anything is drawn (no flash of the default colours).
+         Written by src/theme/applyTheme.js (localStorage "spc-appearance"). -->
+    <script>
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem('spc-appearance'));
+          if (!s || !s.sets) return;
+          var a = s.appearance || {};
+          var mm = window.matchMedia;
+          var set = a.theme === 'system'
+            ? (mm && mm('(prefers-color-scheme: dark)').matches ? s.sets.dark : s.sets.light)
+            : s.sets.main;
+          if (!set) return;
+          var r = document.documentElement;
+          for (var k in set.vars) r.style.setProperty(k, set.vars[k]);
+          r.setAttribute('data-scheme', set.dark ? 'dark' : 'light');
+          if (a.fontSize) r.setAttribute('data-font-size', a.fontSize);
+          var reduce = a.reduceMotion || (mm && mm('(prefers-reduced-motion: reduce)').matches);
+          r.setAttribute('data-reduce-motion', reduce ? 'true' : 'false');
+        } catch (e) { /* default theme */ }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />

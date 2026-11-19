@@ -4,24 +4,146 @@
 
 @layer base {
   :root {
-    --dark:         #622B14;
-    --mid:          #995F2F;
-    --sage:         #978F66;
-    --cream:        #E4D6A9;
-    --cream-light:  #F5EED8;
-    --cream-dark:   #D4C48A;
-    --parchment:    #FEFCF5;
-    --text:         #2C1A0E;
-    --text-soft:    #6B4C30;
-    --text-muted:   #9B836A;
-    --border:       #D9C99A;
+    /* Theme colours as "r g b" channels. These are the defaults (Warm Brown, accent light);
+       the theme engine (src/theme) overwrites them on <html> for the user's settings. */
+    --c-page: 240 232 208;
+    --c-chrome: 254 252 245;
+    --c-surface: 254 252 245;
+    --c-surface-2: 245 238 216;
+    --c-surface-3: 228 214 169;
+    --c-surface-4: 212 196 138;
+    --c-border: 217 201 154;
+    --c-text: 44 26 14;
+    --c-text-soft: 107 76 48;
+    --c-text-muted: 123 101 76;
+    --c-accent: 98 43 20;
+    --c-accent-hover: 136 80 30;
+    --c-on-accent: 228 214 169;
+    --c-accent-text: 98 43 20;
+    --c-accent-text-2: 149 91 43;
+    --c-accent-icon: 142 134 93;
+    --c-shadow: 98 43 20;
+    --c-tint-blue: 232 240 253;
+    --c-tint-green: 232 245 233;
+    --c-tint-orange: 255 243 224;
+    --c-tint-purple: 243 229 245;
+    --c-tint-pink: 252 231 243;
+    --c-tint-red: 255 228 228;
+    --c-s-red-50: 254 242 242;
+    --c-s-red-100: 254 226 226;
+    --c-s-red-200: 254 202 202;
+    --c-s-red-300: 252 165 165;
+    --c-s-red-400: 248 113 113;
+    --c-st-red-500: 239 68 68;
+    --c-st-red-600: 220 38 38;
+    --c-st-red-700: 185 28 28;
+    --c-st-red-800: 153 27 27;
+    --c-st-red-900: 127 29 29;
+    --c-s-amber-50: 255 251 235;
+    --c-s-amber-100: 254 243 199;
+    --c-s-amber-200: 253 230 138;
+    --c-s-amber-300: 252 211 77;
+    --c-s-amber-400: 251 191 36;
+    --c-st-amber-500: 245 158 11;
+    --c-st-amber-600: 217 119 6;
+    --c-st-amber-700: 180 83 9;
+    --c-st-amber-800: 146 64 14;
+    --c-st-amber-900: 120 53 15;
+    --c-s-green-50: 240 253 244;
+    --c-s-green-100: 220 252 231;
+    --c-s-green-200: 187 247 208;
+    --c-s-green-300: 134 239 172;
+    --c-s-green-400: 74 222 128;
+    --c-st-green-500: 34 197 94;
+    --c-st-green-600: 22 163 74;
+    --c-st-green-700: 21 128 61;
+    --c-st-green-800: 22 101 52;
+    --c-st-green-900: 20 83 45;
+    --c-s-blue-50: 239 246 255;
+    --c-s-blue-100: 219 234 254;
+    --c-s-blue-200: 191 219 254;
+    --c-s-blue-300: 147 197 253;
+    --c-s-blue-400: 96 165 250;
+    --c-st-blue-500: 59 130 246;
+    --c-st-blue-600: 37 99 235;
+    --c-st-blue-700: 29 78 216;
+    --c-st-blue-800: 30 64 175;
+    --c-st-blue-900: 30 58 138;
+    --c-s-orange-50: 255 247 237;
+    --c-s-orange-100: 255 237 213;
+    --c-s-orange-200: 254 215 170;
+    --c-s-orange-300: 253 186 116;
+    --c-s-orange-400: 251 146 60;
+    --c-st-orange-500: 249 115 22;
+    --c-st-orange-600: 234 88 12;
+    --c-st-orange-700: 194 65 12;
+    --c-st-orange-800: 154 52 18;
+    --c-st-orange-900: 124 45 18;
+    --c-s-yellow-50: 254 252 232;
+    --c-s-yellow-100: 254 249 195;
+    --c-s-yellow-200: 254 240 138;
+    --c-s-yellow-300: 253 224 71;
+    --c-s-yellow-400: 250 204 21;
+    --c-st-yellow-500: 234 179 8;
+    --c-st-yellow-600: 202 138 4;
+    --c-st-yellow-700: 161 98 7;
+    --c-st-yellow-800: 133 77 14;
+    --c-st-yellow-900: 113 63 18;
+    --c-s-purple-50: 250 245 255;
+    --c-s-purple-100: 243 232 255;
+    --c-s-purple-200: 233 213 255;
+    --c-s-purple-300: 216 180 254;
+    --c-s-purple-400: 192 132 252;
+    --c-st-purple-500: 168 85 247;
+    --c-st-purple-600: 147 51 234;
+    --c-st-purple-700: 126 34 206;
+    --c-st-purple-800: 107 33 168;
+    --c-st-purple-900: 88 28 135;
+
+    /* Older names used in plain CSS below */
+    --dark:        rgb(var(--c-accent));
+    --mid:         rgb(var(--c-accent-hover));
+    --sage:        rgb(var(--c-accent-icon));
+    --cream:       rgb(var(--c-surface-3));
+    --cream-light: rgb(var(--c-surface-2));
+    --cream-dark:  rgb(var(--c-surface-4));
+    --parchment:   rgb(var(--c-surface));
+    --text:        rgb(var(--c-text));
+    --text-soft:   rgb(var(--c-text-soft));
+    --text-muted:  rgb(var(--c-text-muted));
+    --border:      rgb(var(--c-border));
+    --on-accent:   rgb(var(--c-on-accent));
+  }
+
+  /* Dark themes: native controls (scrollbars, date pickers, selects) in dark too */
+  html[data-scheme='dark'] { color-scheme: dark; }
+
+  /* Font size (Settings > Appearance); Tailwind sizes are in rem, so everything scales */
+  html[data-font-size='small'] { font-size: 14px; }
+  html[data-font-size='large'] { font-size: 18px; }
+
+  /* Reduce animations (Settings, or the device's own setting) */
+  html[data-reduce-motion='true'] *,
+  html[data-reduce-motion='true'] *::before,
+  html[data-reduce-motion='true'] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Smooth colour change while a new theme is applied (only for a moment) */
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, fill 0.3s ease, box-shadow 0.3s ease !important;
   }
 
   * { box-sizing: border-box; }
 
   body {
     font-family: 'DM Sans', sans-serif;
-    background: #F0E8D0;
+    background: rgb(var(--c-page));
     color: var(--text);
     margin: 0;
   }
@@ -193,7 +315,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--cream);
+  color: var(--on-accent);
   background: linear-gradient(145deg, var(--mid), var(--dark));
   border: 2.5px solid #fffaf0;
   border-radius: 50% 50% 50% 0;
@@ -277,15 +399,15 @@
 /* Popups above every marker (markers use z-index 1–4: user dot < pins < clusters < selected) */
 .maplibregl-popup.clinic-popup { z-index: 5; }
 .clinic-popup .maplibregl-popup-content {
-  background: var(--parchment, #FEFCF5);
-  border: 1px solid #D9C99A;
+  background: var(--parchment);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
   box-shadow: 0 8px 28px rgba(98, 43, 20, 0.22);
   font-family: 'DM Sans', sans-serif;
 }
-.clinic-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: #FEFCF5; }
-.clinic-popup .maplibregl-popup-close-button { font-size: 18px; color: #9B836A; padding: 0 6px; }
+.clinic-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--parchment); }
+.clinic-popup .maplibregl-popup-close-button { font-size: 18px; color: var(--text-muted); padding: 0 6px; }
 .clinic-popup__btn {
   flex: 1;
   display: inline-flex;
@@ -307,9 +429,106 @@
 }
 
 /* ── Print (diet plans, health pages): only the content, no navigation ── */
+/* Printouts always use the default light theme, whatever the user picked on screen */
 @media print {
+  html, html[data-scheme] {
+    color-scheme: light;
+      --c-page: 240 232 208 !important;
+      --c-chrome: 254 252 245 !important;
+      --c-surface: 254 252 245 !important;
+      --c-surface-2: 245 238 216 !important;
+      --c-surface-3: 228 214 169 !important;
+      --c-surface-4: 212 196 138 !important;
+      --c-border: 217 201 154 !important;
+      --c-text: 44 26 14 !important;
+      --c-text-soft: 107 76 48 !important;
+      --c-text-muted: 123 101 76 !important;
+      --c-accent: 98 43 20 !important;
+      --c-accent-hover: 136 80 30 !important;
+      --c-on-accent: 228 214 169 !important;
+      --c-accent-text: 98 43 20 !important;
+      --c-accent-text-2: 149 91 43 !important;
+      --c-accent-icon: 142 134 93 !important;
+      --c-shadow: 98 43 20 !important;
+      --c-tint-blue: 232 240 253 !important;
+      --c-tint-green: 232 245 233 !important;
+      --c-tint-orange: 255 243 224 !important;
+      --c-tint-purple: 243 229 245 !important;
+      --c-tint-pink: 252 231 243 !important;
+      --c-tint-red: 255 228 228 !important;
+      --c-s-red-50: 254 242 242 !important;
+      --c-s-red-100: 254 226 226 !important;
+      --c-s-red-200: 254 202 202 !important;
+      --c-s-red-300: 252 165 165 !important;
+      --c-s-red-400: 248 113 113 !important;
+      --c-st-red-500: 239 68 68 !important;
+      --c-st-red-600: 220 38 38 !important;
+      --c-st-red-700: 185 28 28 !important;
+      --c-st-red-800: 153 27 27 !important;
+      --c-st-red-900: 127 29 29 !important;
+      --c-s-amber-50: 255 251 235 !important;
+      --c-s-amber-100: 254 243 199 !important;
+      --c-s-amber-200: 253 230 138 !important;
+      --c-s-amber-300: 252 211 77 !important;
+      --c-s-amber-400: 251 191 36 !important;
+      --c-st-amber-500: 245 158 11 !important;
+      --c-st-amber-600: 217 119 6 !important;
+      --c-st-amber-700: 180 83 9 !important;
+      --c-st-amber-800: 146 64 14 !important;
+      --c-st-amber-900: 120 53 15 !important;
+      --c-s-green-50: 240 253 244 !important;
+      --c-s-green-100: 220 252 231 !important;
+      --c-s-green-200: 187 247 208 !important;
+      --c-s-green-300: 134 239 172 !important;
+      --c-s-green-400: 74 222 128 !important;
+      --c-st-green-500: 34 197 94 !important;
+      --c-st-green-600: 22 163 74 !important;
+      --c-st-green-700: 21 128 61 !important;
+      --c-st-green-800: 22 101 52 !important;
+      --c-st-green-900: 20 83 45 !important;
+      --c-s-blue-50: 239 246 255 !important;
+      --c-s-blue-100: 219 234 254 !important;
+      --c-s-blue-200: 191 219 254 !important;
+      --c-s-blue-300: 147 197 253 !important;
+      --c-s-blue-400: 96 165 250 !important;
+      --c-st-blue-500: 59 130 246 !important;
+      --c-st-blue-600: 37 99 235 !important;
+      --c-st-blue-700: 29 78 216 !important;
+      --c-st-blue-800: 30 64 175 !important;
+      --c-st-blue-900: 30 58 138 !important;
+      --c-s-orange-50: 255 247 237 !important;
+      --c-s-orange-100: 255 237 213 !important;
+      --c-s-orange-200: 254 215 170 !important;
+      --c-s-orange-300: 253 186 116 !important;
+      --c-s-orange-400: 251 146 60 !important;
+      --c-st-orange-500: 249 115 22 !important;
+      --c-st-orange-600: 234 88 12 !important;
+      --c-st-orange-700: 194 65 12 !important;
+      --c-st-orange-800: 154 52 18 !important;
+      --c-st-orange-900: 124 45 18 !important;
+      --c-s-yellow-50: 254 252 232 !important;
+      --c-s-yellow-100: 254 249 195 !important;
+      --c-s-yellow-200: 254 240 138 !important;
+      --c-s-yellow-300: 253 224 71 !important;
+      --c-s-yellow-400: 250 204 21 !important;
+      --c-st-yellow-500: 234 179 8 !important;
+      --c-st-yellow-600: 202 138 4 !important;
+      --c-st-yellow-700: 161 98 7 !important;
+      --c-st-yellow-800: 133 77 14 !important;
+      --c-st-yellow-900: 113 63 18 !important;
+      --c-s-purple-50: 250 245 255 !important;
+      --c-s-purple-100: 243 232 255 !important;
+      --c-s-purple-200: 233 213 255 !important;
+      --c-s-purple-300: 216 180 254 !important;
+      --c-s-purple-400: 192 132 252 !important;
+      --c-st-purple-500: 168 85 247 !important;
+      --c-st-purple-600: 147 51 234 !important;
+      --c-st-purple-700: 126 34 206 !important;
+      --c-st-purple-800: 107 33 168 !important;
+      --c-st-purple-900: 88 28 135 !important;
+  }
   .no-print { display: none !important; }
-  body, main, .bg-\[\#F0E8D0\] { background: #fff !important; }
+  body, main, .bg-page { background: #fff !important; }
   main { overflow: visible !important; }
   .card, .stat-card { box-shadow: none !important; break-inside: avoid; }
   .print-section { break-inside: avoid; }

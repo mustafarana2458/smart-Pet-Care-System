@@ -7,7 +7,7 @@ import { Eye, EyeOff, AlertCircle } from 'lucide-react'
 
 export function AuthCard({ title, subtitle, children }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-cream-light via-cream to-[#C9B87A]
+    <div className="min-h-screen bg-gradient-to-br from-cream-light via-cream to-cream-dark
                     flex items-center justify-center p-4 font-body">
       <div className="bg-parchment rounded-2xl border border-border shadow-lg p-6 sm:p-10 w-full max-w-md">
         {/* Logo */}

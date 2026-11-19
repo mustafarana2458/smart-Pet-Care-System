@@ -4,7 +4,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, PawPrint, Camera, BookOpen, Dna,
-  UtensilsCrossed, MapPin, LogOut, X,
+  UtensilsCrossed, MapPin, LogOut, X, Settings,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
@@ -30,7 +30,7 @@ export default function Sidebar({ open = false, onClose = () => {} }) {
   return (
     <aside
       aria-label="Main navigation"
-      className={`no-print w-64 lg:w-60 bg-parchment border-r border-border flex flex-col shrink-0 h-screen overflow-y-auto
+      className={`no-print w-64 lg:w-60 bg-chrome border-r border-border flex flex-col shrink-0 h-screen overflow-y-auto
                   fixed inset-y-0 left-0 z-40 transition-transform duration-200
                   ${open ? 'translate-x-0 shadow-lg' : '-translate-x-full'}
                   lg:sticky lg:top-0 lg:translate-x-0 lg:shadow-none`}>
@@ -57,7 +57,11 @@ export default function Sidebar({ open = false, onClose = () => {} }) {
       </nav>
 
       {/* Bottom */}
-      <div className="p-3 border-t border-border">
+      <div className="p-3 border-t border-border space-y-0.5">
+        <NavLink to="/settings" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+          <Settings size={17} />
+          <span>Settings</span>
+        </NavLink>
         <button type="button" onClick={signOut}
           className="nav-item w-full text-red-600 hover:text-red-700 hover:bg-red-50">
           <LogOut size={17} />

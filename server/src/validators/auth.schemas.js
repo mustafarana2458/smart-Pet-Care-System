@@ -34,6 +34,18 @@ export const registerSchema = z.object({
     .regex(/[0-9]/, 'Password must contain at least one number.'),
 });
 
+/** Appearance settings (Settings page). Every field is required: the client sends the full set. */
+export const appearanceSchema = z.object({
+  appearance: z.object({
+    accent: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Accent must be a colour like #1A2B3C.').transform((v) => v.toLowerCase()),
+    theme: z.enum(['light', 'dark', 'darker', 'accent-dark', 'accent-light', 'system']),
+    tintEnabled: z.boolean(),
+    tint: z.number().int().min(0).max(100),
+    fontSize: z.enum(['small', 'normal', 'large']),
+    reduceMotion: z.boolean(),
+  }).strict(),
+}).strict();
+
 export const loginSchema = z.object({
   email,
   password: z.string({ error: 'Password is required.' }).min(1, 'Password is required.'),

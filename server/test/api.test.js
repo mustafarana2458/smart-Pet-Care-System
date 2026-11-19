@@ -216,6 +216,20 @@ describe('content', () => {
     assert.equal((await a.get('/api/clinics?lat=200&lng=74')).status, 400);
   });
 
+  test('appearance preferences: saved per user, validated, returned by /me', async () => {
+    const a = agentA(); await signUp(a, 'theme@test.com');
+    assert.equal((await a.get('/api/auth/me')).body.user.preferences.appearance, null);
+    const appearance = { accent: '#14B8A6', theme: 'accent-dark', tintEnabled: true, tint: 40, fontSize: 'large', reduceMotion: true };
+    const saved = await a.patch('/api/auth/me/preferences').send({ appearance });
+    assert.equal(saved.status, 200);
+    assert.deepEqual(saved.body.user.preferences.appearance, { ...appearance, accent: '#14b8a6' });
+    assert.deepEqual((await a.get('/api/auth/me')).body.user.preferences.appearance, { ...appearance, accent: '#14b8a6' });
+    for (const bad of [{ ...appearance, accent: 'red' }, { ...appearance, theme: 'neon' }, { ...appearance, tint: 150 }, { ...appearance, extra: 1 }]) {
+      assert.equal((await a.patch('/api/auth/me/preferences').send({ appearance: bad })).status, 400);
+    }
+    assert.equal((await request(app).patch('/api/auth/me/preferences').send({ appearance })).status, 401);
+  });
+
   test('vet clinics: all of Pakistan, city filter, city counts, areas per city', async () => {
     const a = agentA(); await signUp(a, 'cities@test.com');
     const all = await a.get('/api/clinics');

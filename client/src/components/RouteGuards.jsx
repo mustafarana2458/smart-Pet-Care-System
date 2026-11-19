@@ -9,7 +9,7 @@ import { useAuth } from '../context/AuthContext'
 
 function FullPageLoader() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F0E8D0]">
+    <div className="min-h-screen flex items-center justify-center bg-page">
       <div className="flex flex-col items-center gap-3">
         <div className="w-10 h-10 border-4 border-mid border-t-transparent rounded-full animate-spin" />
         <p className="text-sm text-text-muted font-body">Loading…</p>

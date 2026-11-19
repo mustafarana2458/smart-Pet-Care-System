@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
+import { ThemeProvider } from './theme/ThemeContext'
 import { ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards'
 import LandingPage    from './pages/LandingPage'
 import SignUp         from './pages/SignUp'
@@ -13,12 +14,14 @@ import Breeds         from './pages/Breeds'
 import BreedProfile   from './pages/BreedProfile'
 import DietPlan       from './pages/DietPlan'
 import VetLocator     from './pages/VetLocator'
+import Settings       from './pages/Settings'
 import AppLayout      from './components/AppLayout'
 import NotFound       from './pages/NotFound'
 
 export default function App() {
   return (
     <AuthProvider>
+      <ThemeProvider>
       <BrowserRouter>
         <Routes>
           {/* Public */}
@@ -42,12 +45,14 @@ export default function App() {
               <Route path="/breeds/:slug" element={<BreedProfile />} />
               <Route path="/diet"      element={<DietPlan />} />
               <Route path="/vets"      element={<VetLocator />} />
+              <Route path="/settings"  element={<Settings />} />
             </Route>
           </Route>
 
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
+      </ThemeProvider>
     </AuthProvider>
   )
 }

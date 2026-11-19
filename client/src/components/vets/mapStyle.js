@@ -23,29 +23,6 @@ const ATTRIBUTION =
 
 export const BUILDING_3D_LAYER = 'building-3d'
 
-const C = {
-  land: '#F4ECD6',
-  residential: '#EFE5C8',
-  green: '#D9D7AE',
-  greenDark: '#C9C796',
-  water: '#BFD0D2',
-  waterLine: '#A9C0C4',
-  building: '#E4D5B0',
-  buildingLine: '#D6C49A',
-  extrusion: '#DCC69C',
-  roadMinor: '#FFFDF7',
-  roadMajor: '#FBF2DA',
-  roadCasing: '#D9C99A',
-  motorway: '#F1D7A2',
-  motorwayCasing: '#C79A63',
-  rail: '#C8B791',
-  boundary: '#B59A72',
-  label: '#622B14',
-  labelSoft: '#6B4C30',
-  labelMuted: '#8C7358',
-  waterLabel: '#5E7E86',
-  halo: '#FEFCF5',
-}
 
 const NAME = ['coalesce', ['get', 'name:en'], ['get', 'name_en'], ['get', 'name:latin'], '']
 
@@ -66,15 +43,20 @@ const label = (size) => ({
   'text-max-width': 8,
 })
 
-export const mapStyle = {
+/**
+ * Builds the style from the current theme's map colours (palette.js mapColors): land, roads,
+ * labels and 3D buildings follow the user's Appearance settings, light or dark.
+ */
+export function buildMapStyle(C) {
+  return {
   version: 8,
   name: 'Smart Pet Care warm',
   glyphs: GLYPHS_URL,
   // Soft cream sky and haze on the horizon when the map is tilted in 3D
   sky: {
-    'sky-color': '#F7F0DC',
-    'horizon-color': '#EADFC0',
-    'fog-color': '#F4ECD6',
+    'sky-color': C.sky,
+    'horizon-color': C.horizon,
+    'fog-color': C.land,
     'sky-horizon-blend': 0.6,
     'horizon-fog-blend': 0.7,
     'fog-ground-blend': 0.35,
@@ -115,7 +97,7 @@ export const mapStyle = {
     {
       id: 'aeroway', type: 'fill', source: 'openmaptiles', 'source-layer': 'aeroway', minzoom: 11,
       filter: ['all', isPolygon, classIs('runway', 'taxiway')],
-      paint: { 'fill-color': '#E8DCC0' },
+      paint: { 'fill-color': C.residential },
     },
 
     // ── Buildings: flat footprints, then the 3D extrusion ──
@@ -132,7 +114,7 @@ export const mapStyle = {
     {
       id: 'road-path', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', minzoom: 14,
       filter: ['all', isLine, classIs('path')],
-      paint: { 'line-color': '#E3D3AE', 'line-width': 1, 'line-dasharray': [2, 2] },
+      paint: { 'line-color': C.roadCasing, 'line-width': 1, 'line-dasharray': [2, 2] },
     },
     {
       id: 'road-minor', type: 'line', source: 'openmaptiles', 'source-layer': 'transportation', minzoom: 12,
@@ -180,7 +162,7 @@ export const mapStyle = {
       id: BUILDING_3D_LAYER, type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14,
       paint: {
         'fill-extrusion-color': ['interpolate', ['linear'], ['coalesce', ['get', 'render_height'], 6],
-          0, '#E6D6AE', 20, C.extrusion, 60, '#C9A97A'],
+          0, C.extrusionLow, 20, C.extrusion, 60, C.extrusionHigh],
         // Buildings "grow" out of the ground between zoom 14 and 15.5
         'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'],
           14, 0, 15.5, ['coalesce', ['get', 'render_height'], 6]],
@@ -243,4 +225,5 @@ export const mapStyle = {
       paint: { 'text-color': C.label, 'text-halo-color': C.halo, 'text-halo-width': 2 },
     },
   ],
+  }
 }

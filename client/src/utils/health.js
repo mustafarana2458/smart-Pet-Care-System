@@ -1,13 +1,13 @@
 /** Labels, styles and small rules for the Health Guide. */
 
 export const CATEGORIES = [
-  { id: 'infectious',  label: 'Infectious diseases', emoji: '🦠', bg: 'bg-[#FFE4E4]' },
-  { id: 'parasites',   label: 'Parasites',           emoji: '🪲', bg: 'bg-[#FFF3E0]' },
-  { id: 'skin',        label: 'Skin & allergies',    emoji: '🩹', bg: 'bg-[#F3E5F5]' },
-  { id: 'emergency',   label: 'Emergencies',         emoji: '🚨', bg: 'bg-[#FDE2E2]' },
-  { id: 'conditions',  label: 'Long-term conditions', emoji: '🫀', bg: 'bg-[#FCE7F3]' },
-  { id: 'vaccination', label: 'Vaccination',         emoji: '💉', bg: 'bg-[#E8F0FD]' },
-  { id: 'care',        label: 'General care',        emoji: '💚', bg: 'bg-[#E8F5E9]' },
+  { id: 'infectious',  label: 'Infectious diseases', emoji: '🦠', bg: 'bg-tint-red' },
+  { id: 'parasites',   label: 'Parasites',           emoji: '🪲', bg: 'bg-tint-orange' },
+  { id: 'skin',        label: 'Skin & allergies',    emoji: '🩹', bg: 'bg-tint-purple' },
+  { id: 'emergency',   label: 'Emergencies',         emoji: '🚨', bg: 'bg-tint-red' },
+  { id: 'conditions',  label: 'Long-term conditions', emoji: '🫀', bg: 'bg-tint-pink' },
+  { id: 'vaccination', label: 'Vaccination',         emoji: '💉', bg: 'bg-tint-blue' },
+  { id: 'care',        label: 'General care',        emoji: '💚', bg: 'bg-tint-green' },
 ]
 export const CATEGORY_BY_ID = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]))
 
