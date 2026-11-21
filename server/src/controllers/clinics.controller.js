@@ -5,6 +5,7 @@
  *     - city / area: exact match
  *     - service: comma-separated; a clinic must offer ALL of them
  *     - lat/lng: sort by distance and include distanceKm
+ *     - radiusKm (with lat/lng, 0.5..100): only clinics within that distance (area search uses 5)
  *   GET /api/clinics/areas?city=     areas (optionally of one city)
  *   GET /api/clinics/cities          [{ city, count, major, lat, lng }] (lat/lng = average of its clinics)
  */
@@ -53,9 +54,19 @@ function parsePosition({ lat, lng }) {
   return { lat: la, lng: lo };
 }
 
+/** Optional search radius; only meaningful together with a position. */
+function parseRadius(value, position) {
+  if (value === undefined || value === '') return null;
+  const km = Number(value);
+  if (!position) throw new HttpError(400, 'radiusKm needs lat and lng.');
+  if (!Number.isFinite(km) || km < 0.5 || km > 100) throw new HttpError(400, 'radiusKm must be between 0.5 and 100.');
+  return km;
+}
+
 export const listClinics = asyncHandler(async (req, res) => {
   const filter = buildFilter(req.query);
   const position = parsePosition(req.query);
+  const radiusKm = parseRadius(req.query.radiusKm, position);
 
   if (position) {
     // Nearest first, using the 2dsphere index
@@ -66,6 +77,7 @@ export const listClinics = asyncHandler(async (req, res) => {
           distanceField: 'distanceMeters',
           spherical: true,
           query: filter,
+          ...(radiusKm ? { maxDistance: radiusKm * 1000 } : {}),
         },
       },
     ]);

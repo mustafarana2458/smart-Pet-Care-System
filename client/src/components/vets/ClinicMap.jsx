@@ -5,13 +5,14 @@
  *  - Custom HTML pins (they still show when tiles can't load), highlighted selected clinic,
  *    pulsing "you are here" dot, clustering of nearby clinics (supercluster)
  *  - Smooth fly-to when a clinic is selected (card click or pin click)
+ *  - Optional driving route line (`route`, from OSRM through our server)
  *  - Tiles come through our server's disk cache (see mapStyle.js). While tiles are still
  *    arriving a small "Loading map…" chip shows; a warning appears only when tiles really
  *    fail (after automatic retries) or the browser is offline. Slow is not an error.
  * If WebGL is missing, VetLocator shows ClinicMapLite (Leaflet) instead.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import Map, { Marker, Popup, NavigationControl, AttributionControl } from 'react-map-gl/maplibre'
+import Map, { Marker, Popup, NavigationControl, AttributionControl, Source, Layer } from 'react-map-gl/maplibre'
 import { setWorkerUrl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 // MapLibre looks for its tile worker next to its own file, which Vite moves when bundling;
@@ -34,7 +35,7 @@ const MIN_FPS_3D = 20
 /** In 3D the tilt grows with zoom: flat for the whole country, tilted in a city. */
 const pitchForZoom = (zoom) => (zoom < 8 ? 0 : zoom < 11 ? 30 : PITCH_3D) // below this while moving, 3D is switched off automatically
 
-export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowPower = false, autoDowngrade = true }) {
+export default function ClinicMap({ clinics, selectedId, onSelect, userPos, route = null, lowPower = false, autoDowngrade = true }) {
   const mapRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
   const [is3d, setIs3d] = useState(!lowPower)
@@ -104,7 +105,10 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
     map.on('sourcedata', (ev) => {
       if (ev.sourceId === 'openmaptiles' && ev.tile?.state === 'loaded') setLoadedAny(true)
     })
-    map.on('dataloading', () => {
+    map.on('dataloading', (ev) => {
+      // Only base-map tiles count. Our route line is added while React renders <Source>, and
+      // MapLibre reports that synchronously: setting state then would update during render.
+      if (ev?.sourceId && ev.sourceId !== 'openmaptiles') return
       setBusy(true)
       clearTimeout(watchdog.current) // the retry started a new load cycle
     })
@@ -238,6 +242,16 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
     if (camera) map.easeTo({ center: camera.center, zoom: camera.zoom, ...tilt(camera.zoom), ...animate })
   }, [clinics, userPos, loaded]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // ── Show the whole route when one is drawn ──
+  useEffect(() => {
+    const map = mapRef.current?.getMap()
+    if (!map || !loaded || !route?.coordinates?.length) return
+    const lngs = route.coordinates.map((p) => p[0])
+    const lats = route.coordinates.map((p) => p[1])
+    map.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]],
+      { padding: { top: 70, bottom: 60, left: 40, right: 40 }, maxZoom: 15, pitch: 0, bearing: 0, duration: duration(1000) })
+  }, [route, loaded]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const zoomIntoCluster = (cluster) => {
     const map = mapRef.current?.getMap()
     if (!map) return
@@ -273,6 +287,15 @@ export default function ClinicMap({ clinics, selectedId, onSelect, userPos, lowP
         <NavigationControl position="top-right" visualizePitch showCompass={is3d} />
         {/* Credits (OpenFreeMap, OpenMapTiles, OpenStreetMap) come from the tile source itself */}
         <AttributionControl position="bottom-right" compact />
+
+        {route && loaded && (
+          <Source id="route" type="geojson" data={{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route.coordinates } }}>
+            <Layer id="route-casing" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': '#ffffff', 'line-width': 8, 'line-opacity': 0.85 }} />
+            <Layer id="route-line" type="line" layout={{ 'line-cap': 'round', 'line-join': 'round' }}
+              paint={{ 'line-color': '#1A73E8', 'line-width': 5 }} />
+          </Source>
+        )}
 
         {clusters.map((f) => {
           const [lng, lat] = f.geometry.coordinates

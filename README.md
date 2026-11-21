@@ -71,6 +71,7 @@ on https or on the laptop itself; search by area still works on the phone.
 | `Python 3.13 not found` | Install Python 3.13 (step 1), open a **new** PowerShell window, run `npm run setup` again. |
 | **Port already in use** (5000, 5173 or 8000) | Another program (or an old `npm run dev`) is using it. Close other terminals, or find it with `netstat -ano \| findstr :5000` and end that PID in Task Manager. You can also change `PORT` in `server/.env` (then set `VITE_DEV_API_PROXY` in `client/.env` to match) or `AI_PORT` in `ai-service/.env` (then `AI_SERVICE_URL` in `server/.env`). |
 | Map shows no streets | The map tiles need internet. The clinic list, call and search still work offline. |
+| Vet Locator says **"Google Maps unavailable, showing our clinic map"** | Google could not be used (no key, key not allowed for this address, daily limit reached, offline or too slow). Everything still works on our own map. See *Google Maps key* below. |
 | `npm install` errors | Check the internet connection and run `npm run setup` again. |
 | Forgot the demo password | Run `npm run seed:demo` to reset the demo account. |
 
@@ -104,8 +105,40 @@ scripts/           setup, run and packaging scripts
   a topic or breed, fill in `reviewedBy` and run `npm run seed`.
 - **Map:** MapLibre GL with free OpenFreeMap vector tiles (3D buildings, English labels, no API
   key). Without WebGL the app falls back to a Leaflet map (Esri tiles); see `client/.env.example`.
+- **Vet Locator map modes:** a toggle above the map switches between **Google Map** (Google's vet
+  clinics with red pins + our clinics with paw pins, Google area search and routes) and
+  **Our Map** (MapLibre 3D map with our clinics, OpenStreetMap area search, OSRM routes).
+  Google Map is used when a key is set; if it fails for any reason the page switches to Our
+  Map by itself. Nothing Google returns is stored (Google's terms do not allow it).
 - **Configuration:** `server/.env`, `ai-service/.env`, `client/.env` (created by setup; the
   `.env.example` files explain every setting). Never share or commit `.env` files.
+
+## 7. Google Maps key (Vet Locator)
+
+The Vet Locator works without Google (it then shows our own clinic map). To add Google Maps:
+
+1. In [Google Cloud Console](https://console.cloud.google.com/google/maps-apis) create (or use) an
+   API key with these APIs enabled: **Maps JavaScript API**, **Places API (New)**, **Routes API**.
+2. Put it in `server/.env`: `GOOGLE_MAPS_API_KEY=AIza...` (the older name `GOOGLE_PLACES_API_KEY`
+   also works). Restart `npm run dev`. The API window prints `Google Maps: enabled`
+   (or `disabled` when no key is set).
+3. **Restrict the key** (Credentials → the key). The key reaches users' browsers by design, so
+   the restriction is what protects it:
+   - *Application restrictions* → **Websites**: add `http://localhost:5173/*`, and for phone testing
+     the `Network:` address, e.g. `http://192.168.1.5:5173/*`. Add your live site later, e.g.
+     `https://yourapp.example.com/*`.
+   - *API restrictions* → **Restrict key**: Maps JavaScript API, Places API (New), Routes API.
+4. To change the key, replace the value in `server/.env` and restart. To turn Google off, leave it empty.
+
+**How the fallback works:** the page loads Google for up to 5 seconds. If there is no key, the
+key is rejected for this address, the daily limit is reached, Google is slower than 5 seconds,
+or there is no internet, the page shows our own map with the note *"Google Maps unavailable,
+showing our clinic map"*. A free/demo key pauses at its daily limit (no charges); the page then
+falls back until the next day. Google results are never saved, so each city or area you open
+uses one Google request; "Search this area" on the map searches only when you press it.
+
+**Testing the fallback** (development only): open `/vets?gmaps=offline`, `?gmaps=timeout`,
+`?gmaps=quota` or `?gmaps=auth`.
 
 ---
 

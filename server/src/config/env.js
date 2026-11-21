@@ -57,6 +57,24 @@ const schema = z.object({
     .string()
     .default('https://tiles.openfreemap.org')
     .transform((v) => v.replace(/\/+$/, '')),
+
+  // Google Maps (Vet Locator "Google Map" mode). This is a BROWSER key: the server hands it to
+  // signed-in users' browsers, which load the Maps JavaScript API and Places API (New) with it.
+  // Restrict it in Google Cloud Console to your site addresses (HTTP referrers) and to those two
+  // APIs. Empty = Google mode off; the Vet Locator then uses our own clinic map.
+  // GOOGLE_PLACES_API_KEY is the older name for the same setting and is still accepted.
+  GOOGLE_MAPS_API_KEY: z.string().trim().default(''),
+  GOOGLE_PLACES_API_KEY: z.string().trim().default(''),
+  // Map ID for Google's Advanced Markers. DEMO_MAP_ID works for development; create your own
+  // Map ID in Google Cloud Console for production.
+  GOOGLE_MAPS_MAP_ID: z.string().trim().default('DEMO_MAP_ID'),
+
+  // "Our Map" mode helpers (free services, called only by this server):
+  // area search (OpenStreetMap Nominatim) and in-map driving routes (OSRM).
+  NOMINATIM_URL: z.string().default('https://nominatim.openstreetmap.org').transform((v) => v.replace(/\/+$/, '')),
+  OSRM_URL: z.string().default('https://router.project-osrm.org').transform((v) => v.replace(/\/+$/, '')),
+  // Slow connections are common, so these free services get a little longer than Google's 5 s
+  GEO_TIMEOUT_MS: z.coerce.number().int().positive().default(8000),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -74,4 +92,5 @@ export const env = {
   ...parsed.data,
   CLIENT_ORIGINS: parsed.data.CLIENT_URL.split(',').map((s) => s.trim()).filter(Boolean),
   isProduction: parsed.data.NODE_ENV === 'production',
+  GOOGLE_KEY: parsed.data.GOOGLE_MAPS_API_KEY || parsed.data.GOOGLE_PLACES_API_KEY,
 };

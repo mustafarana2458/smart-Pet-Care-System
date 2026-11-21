@@ -68,6 +68,11 @@ before(async () => {
     AI_SERVICE_URL: `http://127.0.0.1:${fakeAi.address().port}`,
     AI_SERVICE_TOKEN: '',
     AI_TIMEOUT_MS: '5000',
+    // No Google key in tests (an empty value also stops dotenv loading a real key from .env)
+    GOOGLE_MAPS_API_KEY: '',
+    GOOGLE_PLACES_API_KEY: '',
+    NOMINATIM_URL: 'http://nominatim.test',
+    OSRM_URL: 'http://osrm.test',
   });
   // Import only after the environment is set (config is read on import)
   const { connectDB, disconnectDB } = await import('../src/config/db.js');
@@ -214,6 +219,60 @@ describe('content', () => {
     const emergency = await a.get('/api/clinics?service=emergency&open24h=true');
     assert.ok(emergency.body.clinics.every((c) => c.open24h && c.services.includes('emergency')));
     assert.equal((await a.get('/api/clinics?lat=200&lng=74')).status, 400);
+  });
+
+  test('vet clinics: radius search keeps only nearby clinics, sorted by distance', async () => {
+    const a = agentA(); await signUp(a, 'radius@test.com');
+    const near = await a.get('/api/clinics?lat=31.5107&lng=74.3446&radiusKm=5');
+    assert.equal(near.status, 200);
+    assert.ok(near.body.clinics.length > 0);
+    assert.ok(near.body.clinics.every((c) => c.distanceKm <= 5));
+    const all = await a.get('/api/clinics?lat=31.5107&lng=74.3446');
+    assert.ok(all.body.clinics.length > near.body.clinics.length);
+    assert.equal((await a.get('/api/clinics?radiusKm=5')).status, 400, 'radius needs a position');
+    assert.equal((await a.get('/api/clinics?lat=31.5&lng=74.3&radiusKm=500')).status, 400);
+  });
+
+  test('geo: Google config off without a key, area search and route via stubbed services', async () => {
+    assert.equal((await request(app).get('/api/geo/google-config')).status, 401, 'signed-in users only');
+    const a = agentA(); await signUp(a, 'geo@test.com');
+    assert.deepEqual((await a.get('/api/geo/google-config')).body, { enabled: false });
+
+    // Stub only the two external hosts; everything else (supertest) uses the real fetch
+    const realFetch = globalThis.fetch;
+    let mode = 'ok';
+    const seen = [];
+    globalThis.fetch = async (url, opts) => {
+      const u = String(url);
+      if (!u.startsWith('http://nominatim.test') && !u.startsWith('http://osrm.test')) return realFetch(url, opts);
+      seen.push({ url: u, ua: opts?.headers?.['User-Agent'] });
+      if (mode === 'down') throw new TypeError('fetch failed');
+      const body = u.startsWith('http://nominatim.test')
+        ? (u.includes('nowhere') ? [] : [{ display_name: 'Valencia Town, Lahore, Pakistan', lat: '31.4029', lon: '74.2611' }])
+        : { code: 'Ok', routes: [{ distance: 11634.4, duration: 1260.2, geometry: { coordinates: [[74.27, 31.47], [74.35, 31.52]] } }] };
+      return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    };
+    try {
+      const g = await a.get('/api/geo/geocode?q=Valencia%20Lahore');
+      assert.equal(g.status, 200);
+      assert.deepEqual(g.body.result, { name: 'Valencia Town, Lahore, Pakistan', lat: 31.4029, lng: 74.2611 });
+      assert.ok(seen[0].url.includes('countrycodes=pk'));
+      assert.match(seen[0].ua, /SmartPetCare/);
+      assert.equal((await a.get('/api/geo/geocode?q=nowhere%20at%20all')).body.result, null);
+      assert.equal((await a.get('/api/geo/geocode?q=a')).status, 400);
+
+      const r = await a.get('/api/geo/route?from=31.47,74.27&to=31.52,74.35');
+      assert.equal(r.status, 200);
+      assert.deepEqual(r.body, { distanceMeters: 11634, durationSeconds: 1260, coordinates: [[74.27, 31.47], [74.35, 31.52]] });
+      assert.equal((await a.get('/api/geo/route?from=abc&to=31.52,74.35')).status, 400);
+
+      mode = 'down'; // a new trip (not cached) while the service is unreachable
+      const down = await a.get('/api/geo/route?from=31.40,74.20&to=31.52,74.35');
+      assert.equal(down.status, 502);
+      assert.match(down.body.message, /not reachable/);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
   });
 
   test('appearance preferences: saved per user, validated, returned by /me', async () => {

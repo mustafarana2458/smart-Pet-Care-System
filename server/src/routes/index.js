@@ -12,6 +12,7 @@ import clinicRoutes from './clinics.routes.js';
 import breedRoutes from './breeds.routes.js';
 import dietPlanRoutes from './dietPlans.routes.js';
 import mapRoutes from './map.routes.js';
+import geoRoutes from './geo.routes.js';
 
 const router = Router();
 
@@ -34,5 +35,6 @@ router.use('/clinics', clinicRoutes);
 router.use('/breeds', breedRoutes);
 router.use('/diet-plans', dietPlanRoutes);
 router.use('/map', mapRoutes);
+router.use('/geo', geoRoutes);
 
 export default router;

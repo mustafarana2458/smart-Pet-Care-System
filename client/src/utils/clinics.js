@@ -3,6 +3,42 @@
 /** Whole-country map view (used before results load and in the Leaflet fallback). */
 export const PAKISTAN_VIEW = { lat: 30.2, lng: 69.6, zoom: 4.6 }
 
+/**
+ * Centres of the major cities (public city-centre coordinates). Google Map mode searches
+ * Google Places around these, so a city with none of our clinics (e.g. Peshawar) still works.
+ */
+export const CITY_CENTERS = {
+  Karachi: { lat: 24.8607, lng: 67.0011, span: 0.22 },
+  Lahore: { lat: 31.5204, lng: 74.3587, span: 0.2 },
+  Islamabad: { lat: 33.6844, lng: 73.0479, span: 0.14 },
+  Rawalpindi: { lat: 33.5973, lng: 73.0479, span: 0.12 },
+  Faisalabad: { lat: 31.4504, lng: 73.135, span: 0.14 },
+  Multan: { lat: 30.1978, lng: 71.4711, span: 0.14 },
+  Peshawar: { lat: 34.0151, lng: 71.5249, span: 0.14 },
+  Quetta: { lat: 30.1798, lng: 66.975, span: 0.12 },
+  Hyderabad: { lat: 25.396, lng: 68.3578, span: 0.12 },
+  Sialkot: { lat: 32.4945, lng: 74.5229, span: 0.1 },
+  Gujranwala: { lat: 32.1877, lng: 74.1945, span: 0.12 },
+}
+
+/** Rectangle around a city for a Google Places search ({ south, west, north, east }). */
+export function cityBounds(name, cities = []) {
+  const known = CITY_CENTERS[name]
+  const fromList = cities.find((c) => c.city === name)
+  const center = known || fromList
+  if (!center) return null
+  const span = known?.span ?? 0.12
+  return { south: center.lat - span, west: center.lng - span * 1.15, north: center.lat + span, east: center.lng + span * 1.15 }
+}
+
+/** "12.3 km · 21 min" */
+export function formatTrip(meters, seconds) {
+  const km = meters >= 10000 ? Math.round(meters / 1000) : Math.round(meters / 100) / 10
+  const min = Math.max(1, Math.round(seconds / 60))
+  const time = min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min} min`
+  return `${km} km · ${time}`
+}
+
 /** A user within this distance of a city's clinics counts as being in that city. */
 export const MY_CITY_RADIUS_KM = 40
 

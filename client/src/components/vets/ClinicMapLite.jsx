@@ -11,7 +11,7 @@
  * Tile server is configurable: VITE_MAP_TILE_URL / VITE_MAP_ATTRIBUTION.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MapContainer, TileLayer, Marker, Popup, CircleMarker, useMap } from 'react-leaflet'
+import { MapContainer, TileLayer, Marker, Popup, CircleMarker, Polyline, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { WifiOff } from 'lucide-react'
@@ -35,7 +35,7 @@ function pinIcon(selected) {
 }
 
 /** Moves the map when the selection or the result set changes. */
-function MapController({ clinics, selected, userPos }) {
+function MapController({ clinics, selected, userPos, route }) {
   const map = useMap()
   const lastFitKey = useRef('')
 
@@ -56,10 +56,14 @@ function MapController({ clinics, selected, userPos }) {
     else if (points.length > 1) map.fitBounds(points, { padding: [30, 30], maxZoom: 14 })
   }, [clinics, userPos, map])
 
+  useEffect(() => {
+    if (route?.coordinates?.length) map.fitBounds(route.coordinates.map(([lng, lat]) => [lat, lng]), { padding: [30, 30], maxZoom: 15 })
+  }, [route, map])
+
   return null
 }
 
-export default function ClinicMapLite({ clinics, selectedId, onSelect, userPos }) {
+export default function ClinicMapLite({ clinics, selectedId, onSelect, userPos, route = null }) {
   const [tileStats, setTileStats] = useState({ loaded: 0, failed: 0 })
   const selected = clinics.find((c) => c.id === selectedId) || null
   const tilesUnavailable = tileStats.failed > 0 && tileStats.loaded === 0
@@ -90,7 +94,11 @@ export default function ClinicMapLite({ clinics, selectedId, onSelect, userPos }
             <Popup>You are here</Popup>
           </CircleMarker>
         )}
-        <MapController clinics={clinics} selected={selected} userPos={userPos} />
+        {route && (
+          <Polyline positions={route.coordinates.map(([lng, lat]) => [lat, lng])}
+            pathOptions={{ color: '#1A73E8', weight: 5, opacity: 0.9 }} />
+        )}
+        <MapController clinics={clinics} selected={selected} userPos={userPos} route={route} />
       </MapContainer>
 
       {tilesUnavailable && (

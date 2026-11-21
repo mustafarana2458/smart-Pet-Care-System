@@ -16,6 +16,9 @@ async function start() {
   const app = createApp();
   const server = app.listen(env.PORT, () => {
     console.log(`[api] Smart Pet Care API listening on http://localhost:${env.PORT}/api`);
+    console.log(env.GOOGLE_KEY
+      ? '[api] Google Maps: enabled (Vet Locator opens on the Google map)'
+      : '[api] Google Maps: disabled (Vet Locator uses our own clinic map)');
   });
 
   // Graceful shutdown (Ctrl+C locally, SIGTERM on hosting platforms)
