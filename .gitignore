@@ -27,6 +27,7 @@ ai-model/.cache/
 
 # ── Client documents (contain personal data; kept out of git on purpose) ──
 *.pdf
+!/PROJECT_GUIDE.pdf
 PROJECT_ANALYSIS.md
 
 # ── OS / editors ──

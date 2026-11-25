@@ -28,7 +28,7 @@ if (dirty) {
 
 // Safety net: none of these may be tracked by git
 const FORBIDDEN = [/(^|\/)node_modules\//, /(^|\/)\.venv\//, /^ai-model\/models\//, /^backend\/uploads\//, /^backend\/map-cache\//,
-  /(^|\/)\.env$/, /\.pdf$/i, /^PROJECT_ANALYSIS\.md$/, /^ai-model\/evaluation\/results\//,
+  /(^|\/)\.env$/, /^(?!PROJECT_GUIDE\.pdf$).*\.pdf$/i, /^PROJECT_ANALYSIS\.md$/, /^ai-model\/evaluation\/results\//,
   /^ai-model\/evaluation\/eval-data\/.*\.(jpe?g|png|webp)$/i];
 const tracked = git(['ls-files']).stdout.split('\n').filter(Boolean);
 const leaked = tracked.filter((f) => FORBIDDEN.some((re) => re.test(f)));
