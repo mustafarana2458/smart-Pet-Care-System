@@ -17,7 +17,7 @@ const isWin = process.platform === 'win32';
 
 const fail = (lines) => {
   console.log('');
-  for (const line of [].concat(lines)) console.log(`  ✖ ${line}`);
+  [].concat(lines).forEach((line, i) => console.log(`  ${i === 0 ? '✖' : ' '} ${line}`));
   console.log('');
   process.exit(1);
 };
