@@ -2,15 +2,28 @@
 
 A web app for cat and dog owners in Pakistan: **AI breed detection** (cat vs dog + breed from a
 photo), **breed health** profiles, **diet plans**, a **health guide** and a **vet locator** for
-Lahore. Final Year Project, Department of CS & IT, The University of Lahore.
+all of Pakistan. Final Year Project, Department of CS & IT, The University of Lahore.
 
 | Part | Technology |
 |---|---|
-| Website | React 18, Vite 8, Tailwind CSS, Leaflet maps |
-| API server | Node.js, Express, MongoDB (Mongoose), JWT login |
-| AI service | Python 3.13, FastAPI, PyTorch (CPU), Hugging Face models (see [ai-service/MODEL_CARD.md](ai-service/MODEL_CARD.md)) |
+| Website (`frontend/`) | React 18, Vite 8, Tailwind CSS, MapLibre GL and Google Maps |
+| API server (`backend/`) | Node.js, Express, MongoDB (Mongoose), JWT login |
+| AI model service (`ai-model/`) | Python 3.13, FastAPI, PyTorch (CPU), Hugging Face models (see [ai-model/MODEL_CARD.md](ai-model/MODEL_CARD.md)) |
+
+How the code is organised and where to change things: **[CODE_GUIDE.md](CODE_GUIDE.md)**.
 
 ---
+
+## Quick start (Windows)
+
+1. Double-click **SETUP.bat** (one time). It checks for Node.js, Python 3.13 and MongoDB, offers
+   to install anything missing with winget (Windows asks before each one), installs the project,
+   downloads the AI models and creates the demo account. It takes 5–20 minutes the first time.
+2. Double-click **START.bat** (every day). It starts MongoDB if needed, starts the app and opens
+   **http://localhost:5173**. Keep its window open; close it to stop the app.
+3. Sign in with **`demo@smartpetcare.test`** / **`Demo@1234`**.
+
+The sections below do the same steps by hand.
 
 ## 1. Install these first (Windows, one time)
 
@@ -33,7 +46,7 @@ npm run setup
 ```
 
 This checks Node.js, MongoDB and Python, installs all packages, creates the configuration
-files (`server/.env` with a generated secret), sets up the AI environment, downloads the
+files (`backend/.env` with a generated secret), sets up the AI environment, downloads the
 models and loads the content (health guide, vet clinics, breed profiles). It takes
 5–20 minutes the first time. If something is missing it says exactly what and where to
 download it. Fix it and run `npm run setup` again.
@@ -45,7 +58,7 @@ npm run seed:demo
 ```
 
 Sign in with **`demo@smartpetcare.test`** / **`Demo@1234`**.
-To include pet photos and real AI detections in the demo, see [server/demo/README.md](server/demo/README.md).
+To include pet photos and real AI detections in the demo, see [backend/demo/README.md](backend/demo/README.md).
 
 ## 3. Run (every day)
 
@@ -54,7 +67,7 @@ npm run dev
 ```
 
 Open **http://localhost:5173**. This starts three parts together: `web` (website), `api`
-(server) and `ai` (breed detection). The AI models take a few seconds to load; the line
+(backend) and `ai` (AI model service, breed detection). The AI models take a few seconds to load; the line
 `[ai] Models ready.` means detection is available. Stop everything with **Ctrl + C**.
 
 **On a phone (same Wi-Fi):** open the `Network:` address that `npm run dev` prints, e.g.
@@ -69,7 +82,7 @@ on https or on the laptop itself; search by area still works on the phone.
 | `Could not connect to MongoDB` / setup says MongoDB is not running | Open **Services** (Win + R → `services.msc`) → **MongoDB** → **Start**, or in an *Administrator* PowerShell: `net start MongoDB`. If it is not listed, install MongoDB (step 1). |
 | Breed Detection says **"The AI service is not running"** | Check the `ai` lines in the `npm run dev` window. If it says the AI service is not set up: `npm run setup:ai`. If it is still loading, wait for `[ai] Models ready.` and click **Check again**. |
 | `Python 3.13 not found` | Install Python 3.13 (step 1), open a **new** PowerShell window, run `npm run setup` again. |
-| **Port already in use** (5000, 5173 or 8000) | Another program (or an old `npm run dev`) is using it. Close other terminals, or find it with `netstat -ano \| findstr :5000` and end that PID in Task Manager. You can also change `PORT` in `server/.env` (then set `VITE_DEV_API_PROXY` in `client/.env` to match) or `AI_PORT` in `ai-service/.env` (then `AI_SERVICE_URL` in `server/.env`). |
+| **Port already in use** (5000, 5173 or 8000) | Another program (or an old `npm run dev`) is using it. Close other terminals, or find it with `netstat -ano \| findstr :5000` and end that PID in Task Manager. You can also change `PORT` in `backend/.env` (then set `VITE_DEV_API_PROXY` in `frontend/.env` to match) or `AI_PORT` in `ai-model/.env` (then `AI_SERVICE_URL` in `backend/.env`). |
 | Map shows no streets | The map tiles need internet. The clinic list, call and search still work offline. |
 | Vet Locator says **"Google Maps unavailable, showing our clinic map"** | Google could not be used (no key, key not allowed for this address, daily limit reached, offline or too slow). Everything still works on our own map. See *Google Maps key* below. |
 | `npm install` errors | Check the internet connection and run `npm run setup` again. |
@@ -79,38 +92,42 @@ on https or on the laptop itself; search by area still works on the phone.
 
 | Command | What it does |
 |---|---|
+| `SETUP.bat` / `START.bat` | Double-click setup and start (Windows) |
 | `npm run setup` | One-time setup (safe to run again) |
 | `npm run dev` | Start website + API + AI service |
 | `npm run seed` | Reload content (health guide, vet clinics, breed profiles) after editing it |
 | `npm run seed:demo` | Create / reset the demo account |
-| `npm test` | Run the automated tests (API, diet calculator, content checks) |
-| `npm run evaluate` | Measure AI accuracy on your own test photos ([ai-service/evaluation/README.md](ai-service/evaluation/README.md)) |
+| `npm test` | Run the automated tests (API, diet calculator, content checks, themes, clinic merge) |
+| `npm run evaluate` | Measure AI accuracy on your own test photos ([ai-model/evaluation/README.md](ai-model/evaluation/README.md)) |
 | `npm run package` | Create a clean handover zip next to the project folder |
 
 ## 6. Where things are
 
 ```
-client/            React website (pages in client/src/pages)
-server/            Express API
-  src/seed/data/   ALL content: healthGuides.js, vetClinics.js, breeds/ (edit, then npm run seed)
-  demo/            Optional demo photos
-ai-service/        Python AI service, MODEL_CARD.md (models, datasets, limitations)
+frontend/          React website (pages in frontend/src/pages)
+backend/           Express API
+  src/seed/data/   ALL content: healthGuides.js, vetClinics*.js, breeds/ (edit, then npm run seed)
+  demo/            Photos for the demo account
+ai-model/          Python AI model service, MODEL_CARD.md (models, datasets, limitations)
   evaluation/      Accuracy evaluation for the report
-scripts/           setup, run and packaging scripts
+scripts/           setup, start and packaging scripts
+SETUP.bat          one-time setup (double-click)
+START.bat          start the app (double-click)
+CODE_GUIDE.md      how the code works and where to change things
 ```
 
 - **Vet clinics:** all clinics are marked *unverified* until checked by phone. Edit
-  `server/src/seed/data/vetClinics.js`, set `verified: true` and `lastChecked`, then `npm run seed`.
+  `backend/src/seed/data/vetClinics.js`, set `verified: true` and `lastChecked`, then `npm run seed`.
 - **Health and breed content:** sources are listed with every topic. After a vet has reviewed
   a topic or breed, fill in `reviewedBy` and run `npm run seed`.
 - **Map:** MapLibre GL with free OpenFreeMap vector tiles (3D buildings, English labels, no API
-  key). Without WebGL the app falls back to a Leaflet map (Esri tiles); see `client/.env.example`.
+  key). Without WebGL the app falls back to a Leaflet map (Esri tiles); see `frontend/.env.example`.
 - **Vet Locator map modes:** a toggle above the map switches between **Google Map** (Google's vet
   clinics with red pins + our clinics with paw pins, Google area search and routes) and
   **Our Map** (MapLibre 3D map with our clinics, OpenStreetMap area search, OSRM routes).
   Google Map is used when a key is set; if it fails for any reason the page switches to Our
   Map by itself. Nothing Google returns is stored (Google's terms do not allow it).
-- **Configuration:** `server/.env`, `ai-service/.env`, `client/.env` (created by setup; the
+- **Configuration:** `backend/.env`, `ai-model/.env`, `frontend/.env` (created by setup; the
   `.env.example` files explain every setting). Never share or commit `.env` files.
 
 ## 7. Google Maps key (Vet Locator)
@@ -119,7 +136,7 @@ The Vet Locator works without Google (it then shows our own clinic map). To add 
 
 1. In [Google Cloud Console](https://console.cloud.google.com/google/maps-apis) create (or use) an
    API key with these APIs enabled: **Maps JavaScript API**, **Places API (New)**, **Routes API**.
-2. Put it in `server/.env`: `GOOGLE_MAPS_API_KEY=AIza...` (the older name `GOOGLE_PLACES_API_KEY`
+2. Put it in `backend/.env`: `GOOGLE_MAPS_API_KEY=AIza...` (the older name `GOOGLE_PLACES_API_KEY`
    also works). Restart `npm run dev`. The API window prints `Google Maps: enabled`
    (or `disabled` when no key is set).
 3. **Restrict the key** (Credentials → the key). The key reaches users' browsers by design, so
@@ -128,7 +145,7 @@ The Vet Locator works without Google (it then shows our own clinic map). To add 
      the `Network:` address, e.g. `http://192.168.1.5:5173/*`. Add your live site later, e.g.
      `https://yourapp.example.com/*`.
    - *API restrictions* → **Restrict key**: Maps JavaScript API, Places API (New), Routes API.
-4. To change the key, replace the value in `server/.env` and restart. To turn Google off, leave it empty.
+4. To change the key, replace the value in `backend/.env` and restart. To turn Google off, leave it empty.
 
 **How the fallback works:** the page loads Google for up to 5 seconds. If there is no key, the
 key is rejected for this address, the daily limit is reached, Google is slower than 5 seconds,

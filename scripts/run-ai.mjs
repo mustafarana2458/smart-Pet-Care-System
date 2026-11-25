@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const aiDir = path.join(root, 'ai-service');
+const aiDir = path.join(root, 'ai-model');
 const python = path.join(aiDir, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 
 if (!existsSync(python)) {

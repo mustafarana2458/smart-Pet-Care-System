@@ -1,6 +1,6 @@
 /**
  * npm run evaluate [-- --data <folder>]
- * Runs ai-service/evaluation/evaluate.py with the project's Python environment, installing
+ * Runs ai-model/evaluation/evaluate.py with the project's Python environment, installing
  * the chart package (matplotlib) the first time.
  */
 import { spawnSync } from 'node:child_process';
@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const aiDir = path.join(root, 'ai-service');
+const aiDir = path.join(root, 'ai-model');
 const python = path.join(aiDir, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 
 if (!existsSync(python)) {

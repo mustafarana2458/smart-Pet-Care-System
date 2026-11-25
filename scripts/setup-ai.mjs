@@ -1,6 +1,6 @@
 /**
  * One-time setup of the Python AI service (Windows, macOS, Linux):
- *   1. create ai-service/.venv (Python 3.13 via the Windows "py" launcher when available)
+ *   1. create ai-model/.venv (Python 3.13 via the Windows "py" launcher when available)
  *   2. install requirements (CPU-only PyTorch)
  *   3. download the models
  * Usage: npm run setup:ai
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const aiDir = path.join(root, 'ai-service');
+const aiDir = path.join(root, 'ai-model');
 const isWin = process.platform === 'win32';
 const venvPython = path.join(aiDir, '.venv', isWin ? 'Scripts/python.exe' : 'bin/python');
 
@@ -29,7 +29,7 @@ if (!existsSync(venvPython)) {
   if (isWin) run('py', ['-3.13', '-m', 'venv', '.venv'], 'Creating virtual environment (py -3.13)');
   else run('python3', ['-m', 'venv', '.venv'], 'Creating virtual environment (python3)');
 } else {
-  console.log('Virtual environment already exists: ai-service/.venv');
+  console.log('Virtual environment already exists: ai-model/.venv');
 }
 
 run(venvPython, ['-m', 'pip', 'install', '--upgrade', 'pip'], 'Upgrading pip');

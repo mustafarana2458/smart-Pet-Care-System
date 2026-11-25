@@ -2,7 +2,7 @@
  * Creates a clean handover zip:  npm run package
  *
  * Uses `git archive`, so the zip contains exactly the committed files. Everything that is
- * git-ignored is automatically left out: node_modules, ai-service/.venv, downloaded models,
+ * git-ignored is automatically left out: node_modules, ai-model/.venv, downloaded models,
  * uploaded photos, .env files, evaluation photos/results, the client's PDF and the analysis notes.
  * Output: ../smart-pet-care-handover-<YYYY-MM-DD>.zip (next to the project folder).
  */
@@ -27,9 +27,9 @@ if (dirty) {
 }
 
 // Safety net: none of these may be tracked by git
-const FORBIDDEN = [/(^|\/)node_modules\//, /(^|\/)\.venv\//, /^ai-service\/models\//, /^server\/uploads\//,
-  /(^|\/)\.env$/, /\.pdf$/i, /^PROJECT_ANALYSIS\.md$/, /^ai-service\/evaluation\/results\//,
-  /^ai-service\/evaluation\/eval-data\/.*\.(jpe?g|png|webp)$/i];
+const FORBIDDEN = [/(^|\/)node_modules\//, /(^|\/)\.venv\//, /^ai-model\/models\//, /^backend\/uploads\//, /^backend\/map-cache\//,
+  /(^|\/)\.env$/, /\.pdf$/i, /^PROJECT_ANALYSIS\.md$/, /^ai-model\/evaluation\/results\//,
+  /^ai-model\/evaluation\/eval-data\/.*\.(jpe?g|png|webp)$/i];
 const tracked = git(['ls-files']).stdout.split('\n').filter(Boolean);
 const leaked = tracked.filter((f) => FORBIDDEN.some((re) => re.test(f)));
 if (leaked.length) {

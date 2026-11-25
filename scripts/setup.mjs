@@ -2,8 +2,8 @@
  * One-time project setup:  npm run setup
  *
  *  1. Checks Node.js, MongoDB and Python 3.13 (with download links if missing)
- *  2. Installs all npm packages (root, server, client)
- *  3. Creates server/.env and ai-service/.env with generated secrets (never overwrites)
+ *  2. Installs all npm packages (root, backend, frontend)
+ *  3. Creates backend/.env and ai-model/.env with generated secrets (never overwrites)
  *  4. Sets up the Python AI environment and downloads the models
  *  5. Loads the content into MongoDB (health guide, vet clinics, breed profiles)
  *
@@ -64,8 +64,8 @@ function canConnect(host, port) {
 }
 
 function mongoTarget() {
-  // Use the address from server/.env if it is a plain local/remote mongodb:// URI
-  const envFile = path.join(root, 'server', '.env');
+  // Use the address from backend/.env if it is a plain local/remote mongodb:// URI
+  const envFile = path.join(root, 'backend', '.env');
   const uri = existsSync(envFile) ? (readFileSync(envFile, 'utf8').match(/^MONGO_URI=(.*)$/m)?.[1] || '').trim() : '';
   if (uri.startsWith('mongodb+srv://')) return { atlas: true };
   const m = uri.match(/^mongodb:\/\/(?:[^@/]+@)?([^:/?]+)(?::(\d+))?/);
@@ -94,7 +94,7 @@ async function main() {
   const target = mongoTarget();
   let mongoOk = false;
   if (target.atlas) {
-    warn('server/.env points to MongoDB Atlas; the connection is checked when seeding.');
+    warn('backend/.env points to MongoDB Atlas; the connection is checked when seeding.');
     mongoOk = true;
   } else {
     mongoOk = await canConnect(target.host, target.port);
@@ -121,8 +121,8 @@ async function main() {
   }
 
   // ── 2. npm packages ──────────────────────────────────────────────────────
-  step('Installing npm packages (root, server, client)');
-  for (const dir of ['.', 'server', 'client']) {
+  step('Installing npm packages (root, backend, frontend)');
+  for (const dir of ['.', 'backend', 'frontend']) {
     if (!run(npmCmd, ['install', '--no-audit', '--no-fund'], { cwd: path.join(root, dir) })) {
       fail(`npm install failed in ${dir}. Check your internet connection and run "npm run setup" again.`);
       process.exit(1);
@@ -132,12 +132,12 @@ async function main() {
 
   // ── 3. .env files ────────────────────────────────────────────────────────
   step('Creating configuration files');
-  const serverEnv = path.join(root, 'server', '.env');
-  const aiEnv = path.join(root, 'ai-service', '.env');
+  const serverEnv = path.join(root, 'backend', '.env');
+  const aiEnv = path.join(root, 'ai-model', '.env');
   const token = randomBytes(24).toString('hex');
-  if (existsSync(serverEnv)) ok('server/.env already exists (left unchanged)');
+  if (existsSync(serverEnv)) ok('backend/.env already exists (left unchanged)');
   else {
-    let text = readFileSync(path.join(root, 'server', '.env.example'), 'utf8');
+    let text = readFileSync(path.join(root, 'backend', '.env.example'), 'utf8');
     text = fillEnv(text, 'JWT_SECRET', randomBytes(48).toString('hex'));
     // Reuse the AI service's token if its .env already exists, otherwise generate one
     const aiToken = existsSync(aiEnv)
@@ -145,19 +145,19 @@ async function main() {
       : token;
     text = fillEnv(text, 'AI_SERVICE_TOKEN', aiToken);
     writeFileSync(serverEnv, text);
-    ok('server/.env created (local MongoDB, generated JWT secret and AI service token)');
+    ok('backend/.env created (local MongoDB, generated JWT secret and AI service token)');
   }
-  if (existsSync(aiEnv)) ok('ai-service/.env already exists (left unchanged)');
+  if (existsSync(aiEnv)) ok('ai-model/.env already exists (left unchanged)');
   else {
     const serverToken = readFileSync(serverEnv, 'utf8').match(/^AI_SERVICE_TOKEN=(.*)$/m)?.[1]?.trim() || '';
-    let text = readFileSync(path.join(root, 'ai-service', '.env.example'), 'utf8');
+    let text = readFileSync(path.join(root, 'ai-model', '.env.example'), 'utf8');
     text = fillEnv(text, 'AI_SERVICE_TOKEN', serverToken); // both sides must use the same token
     writeFileSync(aiEnv, text);
-    ok('ai-service/.env created (same service token as the server)');
+    ok('ai-model/.env created (same service token as the server)');
   }
-  if (!existsSync(path.join(root, 'client', '.env'))) {
-    copyFileSync(path.join(root, 'client', '.env.example'), path.join(root, 'client', '.env'));
-    ok('client/.env created (defaults)');
+  if (!existsSync(path.join(root, 'frontend', '.env'))) {
+    copyFileSync(path.join(root, 'frontend', '.env.example'), path.join(root, 'frontend', '.env'));
+    ok('frontend/.env created (defaults)');
   }
 
   // ── 4. AI service ────────────────────────────────────────────────────────
@@ -172,7 +172,7 @@ async function main() {
   // ── 5. Content ───────────────────────────────────────────────────────────
   if (mongoOk) {
     step('Loading content into MongoDB (health guide, vet clinics, breed profiles)');
-    if (run(npmCmd, ['run', 'seed', '--prefix', 'server'])) ok('Content loaded');
+    if (run(npmCmd, ['run', 'seed', '--prefix', 'backend'])) ok('Content loaded');
     else missing.push('Loading content failed (check that MongoDB is running, then run "npm run seed")');
   } else {
     step('Skipping content loading (MongoDB not running)');
