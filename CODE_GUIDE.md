@@ -48,7 +48,7 @@ frontend/
   src/main.jsx               entry point
   src/App.jsx                all routes (pages) and who may open them
   src/api/                   one file per backend area; http.js does fetch + cookies + errors
-  src/context/AuthContext.jsx  signed-in user, login/logout
+  src/context/AuthContext.jsx  signed-in user, login/logout (waits for a starting API: api/retry.js)
   src/pages/                 one file per page (Dashboard, PetProfile, BreedDetection, ...)
   src/components/            pieces used by the pages, grouped by feature
     vets/                    ClinicMap (MapLibre 3D), ClinicMapLite (Leaflet fallback),
@@ -70,6 +70,7 @@ backend/
     aiClient.js              calls the AI model service
     breedMatch.js            links an AI breed name to a breed health profile
     diet/                    diet plan maths (calculator.js) and food guidance
+    email/                   Gmail emails: welcome, confirm-email link, new sign-in alert
     geo.js                   OpenStreetMap area search + OSRM routes for "Our Map"
     mapCache.js              downloads map tiles/fonts once and serves them from disk
     storage/                 saves uploaded pet photos (local disk)
@@ -97,6 +98,30 @@ ai-model/
 password hash and sets an **httpOnly cookie** with a JWT (the browser's JavaScript cannot read it).
 Every protected route runs `middleware/requireAuth.js`, which reads that cookie.
 On page load `AuthContext` calls `GET /api/auth/me` to restore the session.
+
+Startup reliability (`api/retry.js`): only a **401** means "signed out". If the API is still
+starting (502/503/504 from the dev proxy, or no connection), the session check repeats for up to
+a minute ("Connecting to the server…") and sign-in / sign-up repeat for up to 15 seconds, so the
+first attempt after START.bat works. The forms read the values from the input boxes on submit,
+so browser autofill works on the first click. `scripts/open-when-ready.mjs` opens the browser
+only when the API answers too. Login is limited to 20 **failed** attempts per 15 minutes per IP
+(`routes/auth.routes.js`); successful sign-ins are not counted.
+
+### Emails and email confirmation
+`services/email/`: `mailer.js` (Nodemailer + Gmail SMTP from `SMTP_USER` / `SMTP_PASS`; never
+throws, logs one `[email]` warning on failure, skips `.test` addresses), `templates.js` (HTML +
+text emails), `device.js` (browser/device from the User-Agent), `accountEmails.js` (tokens and
+the three account emails). The auth controller sends emails **after** answering the browser, so
+Gmail can never slow down or break sign-up and sign-in.
+- Sign-up → welcome email + confirmation link. The link carries a random token; only its SHA-256
+  hash is stored on the user (`emailVerifyTokenHash`, `emailVerifyExpires` = 24 h).
+- `VerifyEmail.jsx` (`/verify-email?token=`) → `POST /api/auth/verify-email` sets `emailVerified`.
+- `VerifyEmailBanner.jsx` shows on signed-in pages until confirmed (hidden when email is off);
+  **Resend link** → `POST /api/auth/verify-email/resend` (one per minute per account).
+- Every successful sign-in → "New sign-in" email with date, time (`APP_TIMEZONE`) and device.
+- Test the Gmail settings: `npm run email:test` in `backend/`.
+Tests: the `account emails and sign-in reliability` section of `backend/test/api.test.js`,
+`backend/test/emailDevice.test.js` and `frontend/src/api/retry.test.js`.
 
 ### AI breed detection
 `BreedDetection.jsx` uploads the photo → `POST /api/detections` → `services/aiClient.js` sends it
@@ -146,11 +171,11 @@ Every setting is explained in the example files.
 
 | File | Main settings |
 |---|---|
-| `backend/.env` | `MONGO_URI`, `JWT_SECRET`, `PORT`, `CLIENT_URL`, `GOOGLE_MAPS_API_KEY`, `AI_SERVICE_URL`, `AI_SERVICE_TOKEN` |
+| `backend/.env` | `MONGO_URI`, `JWT_SECRET`, `PORT`, `CLIENT_URL`, `GOOGLE_MAPS_API_KEY`, `AI_SERVICE_URL`, `AI_SERVICE_TOKEN`, `SMTP_USER` / `SMTP_PASS` (optional Gmail emails) |
 | `ai-model/.env` | `AI_PORT`, `AI_SERVICE_TOKEN` (same as backend), thresholds |
 | `frontend/.env` | `VITE_DEV_API_PROXY` and map options |
 
-Never share or commit `.env` files: they contain the login secret and the Google key.
+Never share or commit `.env` files: they contain the login secret, the Google key and the Gmail App Password.
 
 ---
 

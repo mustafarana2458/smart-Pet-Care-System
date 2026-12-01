@@ -12,6 +12,7 @@ Smart Pet Care System is a web app for cat and dog owners in Pakistan. It works 
 | Module | What the user can do |
 |---|---|
 | **Login and dashboard** | Create an account and sign in. The dashboard shows your pets, recent AI detections and diet plans. |
+| **Account emails** | A welcome email and an email confirmation link on sign-up, and a "new sign-in" alert (date, time, browser and device) every time the account is signed in to. |
 | **Pet profiles** | Add, edit and delete pets: name, cat or dog, breed, gender, age, weight, neutered or not, activity level, notes and a photo. |
 | **AI breed detection** | Upload a photo. The app says if it is a cat or a dog and which breed it most likely is (top 3 with confidence). The result can be saved to a pet. |
 | **Health guidance** | 32 health topics (diseases, parasites, skin, emergencies, vaccination, care), seasonal alerts and 133 breed health profiles. |
@@ -49,6 +50,8 @@ Double-click **START.bat**. It checks that MongoDB is running (and starts it if 
 | "Port 5000 or 5173 is already in use" | The app is probably already open in another window. Use that window, or close it and run START.bat again. |
 | Breed Detection says "The AI service is not running" | The AI takes a few seconds to load after START.bat. Wait for `[ai] Models ready.` in the window, then click **Check again**. If it never appears, run SETUP.bat again. |
 | Vet Locator shows "Google Maps unavailable, showing our clinic map" | Google could not be reached (no internet, or the key is not allowed for this address). The app keeps working on our own clinic map. |
+| The sign-in page says "Connecting to the server…" | The server is still starting. Wait a few seconds; the page continues by itself. |
+| No emails arrive | Emails are switched off until a Gmail account is added (see *Account emails* below). Everything else works without them. |
 
 ---
 
@@ -57,7 +60,7 @@ Double-click **START.bat**. It checks that MongoDB is running (and starts it if 
 | Part | Folder | Technology |
 |---|---|---|
 | Website | `frontend/` | React 18, Vite, Tailwind CSS, MapLibre GL, Google Maps JavaScript API |
-| Server (API) | `backend/` | Node.js, Express, Mongoose, JWT login in an httpOnly cookie, Zod validation |
+| Server (API) | `backend/` | Node.js, Express, Mongoose, JWT login in an httpOnly cookie, Zod validation, Nodemailer (Gmail emails) |
 | Database | (installed service) | MongoDB Community Server |
 | AI service | `ai-model/` | Python 3.13, FastAPI, PyTorch (CPU), Hugging Face Transformers |
 
@@ -171,6 +174,19 @@ The Vet Locator has two map modes, with a switch above the map:
 ## 8. APIs
 
 The Vet Locator uses a **Google Maps API key** for the **Maps JavaScript API** and the **Places API**. The key is stored in the backend's settings file, **`backend\.env`**, as `GOOGLE_MAPS_API_KEY`. To change it, replace the value in that file and restart the app with START.bat.
+
+### Account emails
+
+The app sends its emails through **Gmail** (with the Nodemailer library). They are **off until a Gmail account is added**; sign-up and sign-in work the same either way, and if sending ever fails the app simply carries on.
+
+To switch them on:
+
+1. Use a Gmail account with **2-Step Verification** turned on.
+2. Open **myaccount.google.com/apppasswords**, create an **App Password** (for example named *Smart Pet Care System*) and copy the 16-letter password.
+3. In **`backend\.env`** fill in `SMTP_USER` (the Gmail address) and `SMTP_PASS` (the App Password, not the normal Gmail password).
+4. Restart START.bat. To check, open a terminal in the `backend` folder and run `npm run email:test`: a test email arrives in that Gmail inbox.
+
+Email confirmation is gentle: until a user confirms, a reminder with a **Resend link** button is shown at the top of the app, but nothing is blocked. A confirmation link works once, for 24 hours.
 
 ---
 

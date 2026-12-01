@@ -87,6 +87,9 @@ on https or on the laptop itself; search by area still works on the phone.
 | Vet Locator says **"Google Maps unavailable, showing our clinic map"** | Google could not be used (no key, key not allowed for this address, daily limit reached, offline or too slow). Everything still works on our own map. See *Google Maps key* below. |
 | `npm install` errors | Check the internet connection and run `npm run setup` again. |
 | Forgot the demo password | Run `npm run seed:demo` to reset the demo account. |
+| Sign-in page says **"Connecting to the server…"** | The API is still starting (it usually takes a few seconds after START.bat). The page continues by itself. If it never does, check the `api` lines in the START window (MongoDB not running?). |
+| **"Too many attempts"** when signing in | 20 wrong passwords in 15 minutes from this computer. Wait 15 minutes, or restart START.bat. Correct sign-ins never count. |
+| No emails arrive | Emails are optional; see *Emails* below. Run `npm run email:test` in the `backend` folder: it prints the reason (for example Gmail rejected the App Password). Check the Spam folder. |
 
 ## 5. Useful commands
 
@@ -100,6 +103,7 @@ on https or on the laptop itself; search by area still works on the phone.
 | `npm test` | Run the automated tests (API, diet calculator, content checks, themes, clinic merge) |
 | `npm run evaluate` | Measure AI accuracy on your own test photos ([ai-model/evaluation/README.md](ai-model/evaluation/README.md)) |
 | `npm run package` | Create a clean handover zip next to the project folder |
+| `npm run email:test` (in `backend/`) | Send a test email to check the Gmail settings |
 
 ## 6. Where things are
 
@@ -156,6 +160,46 @@ uses one Google request; "Search this area" on the map searches only when you pr
 
 **Testing the fallback** (development only): open `/vets?gmaps=offline`, `?gmaps=timeout`,
 `?gmaps=quota` or `?gmaps=auth`.
+
+## 8. Emails (Gmail)
+
+The app can send three emails, all in the app's style and signed *Smart Pet Care System*:
+
+| When | Email |
+|---|---|
+| Sign-up | **Welcome** email, plus a **Confirm your email** link (works once, for 24 hours) |
+| Every sign-in | **New sign-in to your Smart Pet Care System account**, with date, time (Pakistan time) and browser/device |
+| On request | A fresh confirmation link: the reminder at the top of the app has **Resend link** (one per minute) |
+
+Confirmation is *soft*: until the email is confirmed, signed-in pages show a reminder, but
+nothing is blocked. **Emails are optional and off until you set them up.** Without them, or if
+Gmail fails (wrong password, no internet), sign-up and sign-in work exactly the same; the API
+window prints one `[email] ...` warning and the reminder is hidden.
+
+**Set up (about 5 minutes):**
+
+1. Choose the Gmail account that will send the emails. Turn on **2-Step Verification** for it
+   (Google Account → Security).
+2. Open <https://myaccount.google.com/apppasswords>, create an App Password (name it e.g.
+   *Smart Pet Care System*) and copy the 16-letter password. This is **not** the normal Gmail
+   password, and spaces in it do not matter.
+3. In `backend/.env` set:
+   ```
+   SMTP_USER=yourname@gmail.com
+   SMTP_PASS=abcdefghijklmnop
+   ```
+4. Restart START.bat (or `npm run dev`). Check it works: in the `backend` folder run
+   `npm run email:test`. It sends a test email to the `SMTP_USER` address and prints
+   `✔ Sent` (look in Spam too the first time).
+
+**Notes**
+- Links in emails point to `CLIENT_URL` (default `http://localhost:5173`), so they open on the
+  computer running the app. For a live site set `APP_URL=https://yourapp.example.com`.
+- Never share or commit `backend/.env`: the App Password gives access to sending mail from that
+  Gmail account. To revoke it, delete it on the App passwords page.
+- Gmail allows about 500 emails a day from a normal account, which is plenty for this app.
+- No emails are sent to test addresses ending in `.test`, `.example`, `.invalid`, `.localhost`
+  or to `example.com`, so the demo account never causes bounce emails.
 
 ---
 
