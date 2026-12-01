@@ -5,7 +5,10 @@
  *   POST  /logout            clear the cookie
  *   GET   /me                the signed-in user (used on page load to restore the session)
  *   PATCH /me/preferences    save appearance settings (theme, accent colour)
- * Register and login are rate-limited per IP against password guessing.
+ * Register and login are rate-limited per IP against password guessing: login allows 20 FAILED
+ * attempts per 15 minutes (successful sign-ins are not counted, so normal use and testing never
+ * lock anyone out); register allows 20 per 15 minutes.
+ * Automated tests switch the limits off, except when RATE_LIMIT_IN_TESTS=1 (the limit test).
  */
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
@@ -17,18 +20,21 @@ import { registerSchema, loginSchema, appearanceSchema } from '../validators/aut
 
 const router = Router();
 
-// Slow down brute-force attempts: 20 login/register requests per 15 minutes per IP.
-const authLimiter = rateLimit({
+const limiter = (limit, extra = {}) => rateLimit({
   windowMs: 15 * 60 * 1000,
-  limit: 20,
+  limit,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
   message: { message: 'Too many attempts. Please wait a few minutes and try again.' },
-  skip: () => env.NODE_ENV === 'test', // automated tests sign up many users
+  skip: () => env.NODE_ENV === 'test' && process.env.RATE_LIMIT_IN_TESTS !== '1',
+  ...extra,
 });
 
-router.post('/register', authLimiter, validateBody(registerSchema), register);
-router.post('/login', authLimiter, validateBody(loginSchema), login);
+const loginLimiter = limiter(20, { skipSuccessfulRequests: true });
+const registerLimiter = limiter(20);
+
+router.post('/register', registerLimiter, validateBody(registerSchema), register);
+router.post('/login', loginLimiter, validateBody(loginSchema), login);
 router.post('/logout', logout);
 router.get('/me', requireAuth, me);
 router.patch('/me/preferences', requireAuth, validateBody(appearanceSchema), updatePreferences);

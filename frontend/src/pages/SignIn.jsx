@@ -29,6 +29,7 @@ export default function SignIn() {
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [connecting, setConnecting] = useState(false) // API still starting: retrying quietly
 
   const handle = (e) => {
     const { name, value } = e.target
@@ -39,15 +40,22 @@ export default function SignIn() {
   const submit = async (e) => {
     e.preventDefault()
     setFormError('')
-    const v = validate(form)
+    // Read what is actually in the boxes: browser autofill and password managers can fill
+    // them without telling React, and the first click would then send empty values.
+    const data = new FormData(e.currentTarget)
+    const current = { email: String(data.get('email') ?? ''), password: String(data.get('password') ?? '') }
+    setForm(current)
+    const v = validate(current)
     setErrors(v)
     if (Object.keys(v).length) return
 
     setLoading(true)
+    setConnecting(false)
     try {
-      await login({ email: form.email.trim(), password: form.password })
+      await login({ email: current.email.trim(), password: current.password }, { onRetry: () => setConnecting(true) })
       // Return to the page the user originally requested, if any
-      navigate(location.state?.from?.pathname || '/dashboard', { replace: true })
+      const from = location.state?.from
+      navigate(from?.pathname ? `${from.pathname}${from.search || ''}` : '/dashboard', { replace: true })
     } catch (err) {
       setErrors(err.fieldErrors || {})
       setFormError(err.message)
@@ -64,7 +72,7 @@ export default function SignIn() {
           value={form.email} onChange={handle} error={errors.email} placeholder="Enter your email" />
         <Field label="Password" name="password" type="password" icon={Lock} autoComplete="current-password"
           value={form.password} onChange={handle} error={errors.password} placeholder="Enter your password" />
-        <SubmitButton loading={loading} loadingText="Signing in…">Sign In →</SubmitButton>
+        <SubmitButton loading={loading} loadingText={connecting ? 'Connecting to the server…' : 'Signing in…'}>Sign In →</SubmitButton>
       </form>
 
       <p className="text-center text-sm text-text-muted mt-6">

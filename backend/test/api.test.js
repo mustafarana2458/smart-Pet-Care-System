@@ -122,6 +122,28 @@ describe('auth', () => {
   });
 });
 
+describe('sign-in reliability', () => {
+  test('successful sign-ins never use up the login limit; failed attempts still do', async () => {
+    const a = agentA();
+    await signUp(a, 'limit@test.com');
+    process.env.RATE_LIMIT_IN_TESTS = '1';
+    try {
+      // Regression: the limit used to count every sign-in, so after 20 sign-ins in
+      // 15 minutes even the correct password was refused.
+      for (let i = 0; i < 25; i++) {
+        const ok = await a.post('/api/auth/login').send({ email: 'limit@test.com', password: 'secret123' });
+        assert.equal(ok.status, 200, `sign-in ${i + 1}: ${ok.status}`);
+      }
+      for (let i = 0; i < 20; i++) {
+        assert.equal((await a.post('/api/auth/login').send({ email: 'limit@test.com', password: 'nope1234' })).status, 401);
+      }
+      assert.equal((await a.post('/api/auth/login').send({ email: 'limit@test.com', password: 'nope1234' })).status, 429);
+    } finally {
+      delete process.env.RATE_LIMIT_IN_TESTS;
+    }
+  });
+});
+
 describe('pets', () => {
   test('create with photo and breed link, update, ownership, delete', async () => {
     const owner = agentA(); const other = agentA();

@@ -43,6 +43,7 @@ export default function SignUp() {
   const [errors, setErrors] = useState({})
   const [formError, setFormError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [connecting, setConnecting] = useState(false) // API still starting: retrying quietly
 
   const handle = (e) => {
     const { name, type, checked, value } = e.target
@@ -53,18 +54,24 @@ export default function SignUp() {
   const submit = async (e) => {
     e.preventDefault()
     setFormError('')
-    const v = validate(form)
+    // Read what is actually in the boxes (browser autofill can fill them without telling React)
+    const data = new FormData(e.currentTarget)
+    const text = (k) => String(data.get(k) ?? '')
+    const current = { name: text('name'), email: text('email'), phone: text('phone'), password: text('password'), confirm: text('confirm'), agree: data.get('agree') === 'on' }
+    setForm(current)
+    const v = validate(current)
     setErrors(v)
     if (Object.keys(v).length) return
 
     setLoading(true)
+    setConnecting(false)
     try {
       await register({
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        password: form.password,
-      })
+        name: current.name.trim(),
+        email: current.email.trim(),
+        phone: current.phone.trim(),
+        password: current.password,
+      }, { onRetry: () => setConnecting(true) })
       navigate('/dashboard', { replace: true })
     } catch (err) {
       setErrors(err.fieldErrors || {})
@@ -102,7 +109,7 @@ export default function SignUp() {
           {errors.agree && <p className="text-xs text-red-600 mt-1">{errors.agree}</p>}
         </div>
 
-        <SubmitButton loading={loading} loadingText="Creating account…">Create Account →</SubmitButton>
+        <SubmitButton loading={loading} loadingText={connecting ? 'Connecting to the server…' : 'Creating account…'}>Create Account →</SubmitButton>
       </form>
 
       <p className="text-center text-sm text-text-muted mt-6">

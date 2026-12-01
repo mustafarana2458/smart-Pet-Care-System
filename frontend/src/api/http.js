@@ -31,7 +31,10 @@ async function request(method, path, body) {
 
   const data = await res.json().catch(() => ({}))
   if (!res.ok) {
-    const fallback = res.status >= 500 ? 'The server had a problem. Please try again.' : 'Request failed.'
+    // 502/504 without a message come from the dev proxy: the API is not running (yet)
+    const fallback = [502, 504].includes(res.status)
+      ? 'The server is not answering yet. If the app was just started, wait a few seconds and try again.'
+      : res.status >= 500 ? 'The server had a problem. Please try again.' : 'Request failed.'
     throw new ApiError(res.status, data.message || fallback, data.errors || {})
   }
   return data
