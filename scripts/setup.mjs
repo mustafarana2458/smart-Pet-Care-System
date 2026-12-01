@@ -171,7 +171,7 @@ async function main() {
 
   // ── 5. Content ───────────────────────────────────────────────────────────
   if (mongoOk) {
-    step('Loading content into MongoDB (health guide, vet clinics, breed profiles)');
+    step('Loading content into MongoDB (health guide, vet clinics, breed profiles, admin account)');
     if (run(npmCmd, ['run', 'seed', '--prefix', 'backend'])) ok('Content loaded');
     else missing.push('Loading content failed (check that MongoDB is running, then run "npm run seed")');
   } else {
@@ -188,6 +188,7 @@ async function main() {
   } else {
     console.log('✔ Setup complete.\n');
     console.log('  Optional demo account:  npm run seed:demo');
+    console.log('  Admin Panel account:    created by the content step (npm run seed:admin resets it)');
     console.log('  Start the app:          npm run dev   → open http://localhost:5173\n');
   }
 }

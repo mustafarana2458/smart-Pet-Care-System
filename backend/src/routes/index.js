@@ -13,6 +13,7 @@ import breedRoutes from './breeds.routes.js';
 import dietPlanRoutes from './dietPlans.routes.js';
 import mapRoutes from './map.routes.js';
 import geoRoutes from './geo.routes.js';
+import adminRoutes from './admin.routes.js';
 
 const router = Router();
 
@@ -36,5 +37,6 @@ router.use('/breeds', breedRoutes);
 router.use('/diet-plans', dietPlanRoutes);
 router.use('/map', mapRoutes);
 router.use('/geo', geoRoutes);
+router.use('/admin', adminRoutes); // Admin Panel: admins only (see admin.routes.js)
 
 export default router;

@@ -1,12 +1,14 @@
 /**
  * Main navigation. Always visible on large screens; a slide-in drawer below 1024 px.
+ * The "Admin Panel" link appears only for admin accounts (the server checks the role too).
  */
 import { NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, PawPrint, Camera, BookOpen, Dna,
-  UtensilsCrossed, MapPin, LogOut, X, Settings,
+  UtensilsCrossed, MapPin, LogOut, X, Settings, ShieldCheck,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { isAdmin } from '../utils/roles'
 
 const links = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -19,7 +21,7 @@ const links = [
 ]
 
 export default function Sidebar({ open = false, onClose = () => {} }) {
-  const { logout } = useAuth()
+  const { logout, user } = useAuth()
   const navigate = useNavigate()
 
   const signOut = async () => {
@@ -58,6 +60,12 @@ export default function Sidebar({ open = false, onClose = () => {} }) {
 
       {/* Bottom */}
       <div className="p-3 border-t border-border space-y-0.5">
+        {isAdmin(user) && (
+          <NavLink to="/admin" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+            <ShieldCheck size={17} />
+            <span>Admin Panel</span>
+          </NavLink>
+        )}
         <NavLink to="/settings" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
           <Settings size={17} />
           <span>Settings</span>

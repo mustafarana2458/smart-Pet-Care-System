@@ -18,7 +18,8 @@
     "test": "node --test",
     "seed:demo": "node src/seed/demo.js",
     "map:warm": "node scripts/warm-map-cache.mjs",
-    "email:test": "node scripts/send-test-email.mjs"
+    "email:test": "node scripts/send-test-email.mjs",
+    "seed:admin": "node src/seed/run.js admin"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

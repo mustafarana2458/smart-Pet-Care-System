@@ -5,6 +5,7 @@
 import { HeartPulse } from 'lucide-react'
 import useBreedMatch from './useBreedMatch'
 import BreedHealthSummary from './BreedHealthSummary'
+import { DISCLAIMER_TEXT } from '../health/HealthDisclaimer'
 import { Spinner } from '../ui/States'
 
 export default function DetectionBreedHealth({ detection }) {
@@ -29,7 +30,7 @@ export default function DetectionBreedHealth({ detection }) {
       ) : (
         <BreedHealthSummary profile={profile} mixedProfile={mixedProfile} guessName={detection.breed} />
       )}
-      <p className="text-[11px] text-text-muted mt-3">General guidance only, not a diagnosis. Your vet can advise on screening for your pet.</p>
+      <p className="text-[11px] text-text-muted mt-3">{DISCLAIMER_TEXT}</p>
     </div>
   )
 }

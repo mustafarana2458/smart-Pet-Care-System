@@ -1,9 +1,28 @@
 /**
  * Request body schemas for the auth endpoints.
- * Shared rules: name 2–80 chars, valid email, password 8–72 chars with a letter and a number
- * (72 is bcrypt's maximum input length), optional phone.
+ * Shared rules: name 2–80 chars, valid email, optional phone, and the password policy of the
+ * supervisor SRS FR-1.6 (see passwordProblems). 72 is bcrypt's maximum input length.
+ * Sign-in only checks that a password was entered, so accounts created under the older,
+ * simpler rules can still sign in.
  */
 import { z } from 'zod';
+
+/**
+ * Password policy (SRS FR-1.6). Returns the problems as user-facing sentences (empty = OK).
+ * The website shows the same rules as a checklist (frontend/src/utils/passwordRules.js).
+ */
+export function passwordProblems(password) {
+  const p = String(password ?? '');
+  const problems = [];
+  if (p.length < 8) problems.push('Password must be at least 8 characters.');
+  if (p.length > 72) problems.push('Password must be at most 72 characters.');
+  if (!/[A-Z]/.test(p)) problems.push('Password must contain an uppercase letter (A–Z).');
+  if (!/[a-z]/.test(p)) problems.push('Password must contain a lowercase letter (a–z).');
+  if (!/[0-9]/.test(p)) problems.push('Password must contain a digit (0–9).');
+  if (!/[^A-Za-z0-9\s]/.test(p)) problems.push('Password must contain a special character, e.g. ! @ # $ % ^ & *.');
+  if (p !== p.trim()) problems.push('Password must not start or end with a space.');
+  return problems;
+}
 
 const email = z
   .string({ error: 'Email is required.' })
@@ -28,10 +47,11 @@ export const registerSchema = z.object({
     .default(''),
   password: z
     .string({ error: 'Password is required.' })
-    .min(8, 'Password must be at least 8 characters.')
-    .max(72, 'Password must be at most 72 characters.')
-    .regex(/[A-Za-z]/, 'Password must contain at least one letter.')
-    .regex(/[0-9]/, 'Password must contain at least one number.'),
+    .superRefine((value, ctx) => {
+      const problems = passwordProblems(value);
+      // One clear message for the field: the first rule that is not met
+      if (problems.length) ctx.addIssue({ code: 'custom', message: problems[0] });
+    }),
 });
 
 /** Appearance settings (Settings page). Every field is required: the client sends the full set. */

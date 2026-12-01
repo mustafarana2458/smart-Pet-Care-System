@@ -7,6 +7,7 @@
  *  - basic: name and size group only; the app falls back to general species guidance
  */
 import mongoose from 'mongoose';
+import { adminContentPlugin } from './plugins/adminContent.js';
 
 export const BREED_TIERS = ['full', 'short', 'basic'];
 export const SIZE_GROUPS = ['toy', 'small', 'medium', 'large', 'giant'];
@@ -109,5 +110,8 @@ breedProfileSchema.methods.toDetailJSON = function toDetailJSON() {
     reviewedBy: this.reviewedBy,
   };
 };
+
+// Admin edits and soft deletes (see plugins/adminContent.js)
+breedProfileSchema.plugin(adminContentPlugin);
 
 export const BreedProfile = mongoose.model('BreedProfile', breedProfileSchema);

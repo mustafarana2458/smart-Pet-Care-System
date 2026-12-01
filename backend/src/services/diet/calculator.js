@@ -6,12 +6,15 @@
  *   MER  = RER × factor   (factor from life stage, neuter status and activity)
  *   food grams/day = MER ÷ (kcal per kg of food) × 1000
  *   water ml/day   ≈ MER (1 ml per kcal)
+ *
+ * The admin-editable values (energy factors, treat %, water per kcal, weight tolerance) come in
+ * as `rules` (see DEFAULT_DIET_RULES in constants.js); they default to the original values.
  */
 import {
-  RER_COEFFICIENT, RER_EXPONENT, FACTORS, DOG_GROWTH_END_MONTHS, DEFAULT_DOG_GROWTH_END_MONTHS,
+  RER_COEFFICIENT, RER_EXPONENT, DOG_GROWTH_END_MONTHS, DEFAULT_DOG_GROWTH_END_MONTHS,
   SENIOR_FRACTION_OF_LIFESPAN, TYPICAL_DOG_LIFESPAN_BY_SIZE, TYPICAL_DOG_LIFESPAN_DEFAULT,
-  CAT_KITTEN_END_MONTHS, CAT_SENIOR_START_MONTHS, DEFAULT_KCAL_PER_KG, TREAT_FRACTION,
-  WATER_ML_PER_KCAL, WEIGHT_FLAG_TOLERANCE, FOODS, HOME_COOKED_SPLIT, FORMULA_VERSION,
+  CAT_KITTEN_END_MONTHS, CAT_SENIOR_START_MONTHS, DEFAULT_KCAL_PER_KG,
+  FOODS, HOME_COOKED_SPLIT, FORMULA_VERSION, DEFAULT_DIET_RULES,
 } from './constants.js';
 
 const round = (x, step = 1) => Math.round(x / step) * step;
@@ -58,7 +61,7 @@ export function getLifeStage({ species, ageMonths, sizeGroup = null, lifeExpecta
  * Energy factor and a plain-language reason.
  * neutered: 'yes' | 'no' | 'unknown'; activity: 'low' | 'normal' | 'active' | 'working'
  */
-export function getFactor({ species, stage, ageMonths, neutered, activity }) {
+export function getFactor({ species, stage, ageMonths, neutered, activity }, factors = DEFAULT_DIET_RULES.factors) {
   const notes = [];
   const intact = neutered === 'no';
   if (neutered === 'unknown' && stage !== 'young') {
@@ -66,7 +69,7 @@ export function getFactor({ species, stage, ageMonths, neutered, activity }) {
   }
 
   if (species === 'dog') {
-    const F = FACTORS.dog;
+    const F = factors.dog;
     if (stage === 'young') {
       return ageMonths < 4
         ? { factor: F.puppyUnder4Months, reason: 'Puppy under 4 months', notes }
@@ -87,7 +90,7 @@ export function getFactor({ species, stage, ageMonths, neutered, activity }) {
       : { factor: F.adult.normalNeutered, reason: 'Adult dog, neutered, normal activity', notes };
   }
 
-  const F = FACTORS.cat;
+  const F = factors.cat;
   if (stage === 'young') return { factor: F.kitten, reason: 'Kitten (growing)', notes };
   if (stage === 'senior') {
     notes.push('Some cats over 12 years need more food as they lose muscle; watch their weight closely.');
@@ -113,7 +116,8 @@ export function formatRange(min, max) {
 }
 
 /** Compare an adult's weight with the breed's typical range. */
-export function assessWeight({ stage, weightKg, sex, breedWeightKg }) {
+export function assessWeight({ stage, weightKg, sex, breedWeightKg }, tolerancePercent = DEFAULT_DIET_RULES.weightFlagPercent) {
+  const tolerance = tolerancePercent / 100;
   if (stage === 'young') return { status: 'not-assessed', message: 'Weight is not compared with adult ranges while still growing.' };
   if (!breedWeightKg) return { status: 'not-assessed', message: 'No typical weight range is available for this breed.' };
 
@@ -128,10 +132,10 @@ export function assessWeight({ stage, weightKg, sex, breedWeightKg }) {
   if (min == null && max == null) return { status: 'not-assessed', message: 'No typical weight range is available for this breed.' };
   const rangeText = `${formatRange(min, max)}${range ? '' : ' (males and females)'}`;
 
-  if (max != null && weightKg > max * (1 + WEIGHT_FLAG_TOLERANCE)) {
+  if (max != null && weightKg > max * (1 + tolerance)) {
     return { status: 'over', min, max, message: `Your pet may be overweight: the typical adult range for this breed is ${rangeText}. Please confirm with a vet: body shape matters more than the number. Do not cut food suddenly; ask your vet for a safe weight-loss plan.` };
   }
-  if (min != null && weightKg < min * (1 - WEIGHT_FLAG_TOLERANCE)) {
+  if (min != null && weightKg < min * (1 - tolerance)) {
     return { status: 'under', min, max, message: `Your pet may be underweight: the typical adult range for this breed is ${rangeText}. Some individuals are naturally small, so please confirm with a vet, who can check for health problems.` };
   }
   return { status: 'in-range', min, max, message: `Within the typical range for the breed (${rangeText}).` };
@@ -171,18 +175,19 @@ export function homeCookedDogPlan(kcalPerDay, protein = 'chicken') {
  * @param {object} input
  *   species, ageMonths, weightKg, sex, neutered, activity, foodType ('dry'|'wet'|'home'),
  *   foodKcalPerKg (optional), sizeGroup, lifeExpectancyYears, breedWeightKg
+ * @param {object} [rules] admin diet rules (DEFAULT_DIET_RULES shape)
  */
-export function calculateDietPlan(input) {
+export function calculateDietPlan(input, rules = DEFAULT_DIET_RULES) {
   const { species, ageMonths, weightKg, sex, neutered, activity, foodType, foodKcalPerKg, sizeGroup, lifeExpectancyYears, breedWeightKg } = input;
 
   const life = getLifeStage({ species, ageMonths, sizeGroup, lifeExpectancyYears });
   const rer = calcRer(weightKg);
-  const { factor, reason, notes: factorNotes } = getFactor({ species, stage: life.stage, ageMonths, neutered, activity });
+  const { factor, reason, notes: factorNotes } = getFactor({ species, stage: life.stage, ageMonths, neutered, activity }, rules.factors);
   const kcalPerDay = rer * factor;
   const kcal = round(kcalPerDay);
 
   const meals = getMeals({ species, stage: life.stage, ageMonths, sizeGroup });
-  const weight = assessWeight({ stage: life.stage, weightKg, sex, breedWeightKg });
+  const weight = assessWeight({ stage: life.stage, weightKg, sex, breedWeightKg }, rules.weightFlagPercent);
 
   let portion = null;
   if (foodType === 'dry' || foodType === 'wet') {
@@ -203,8 +208,8 @@ export function calculateDietPlan(input) {
     ? { chicken: homeCookedDogPlan(kcalPerDay, 'chicken'), fish: homeCookedDogPlan(kcalPerDay, 'fish') }
     : null;
 
-  // Cats: home-cooked items only as treats (max 10% of calories)
-  const treatKcal = round(kcalPerDay * TREAT_FRACTION);
+  // Cats: home-cooked items only as treats (max treatPercent of calories, 10% by default)
+  const treatKcal = round(kcalPerDay * (rules.treatPercent / 100));
   const catTreatChickenGrams = species === 'cat' ? round((treatKcal * 100) / FOODS.chicken.kcalPer100g, 5) : null;
 
   return {
@@ -223,8 +228,8 @@ export function calculateDietPlan(input) {
     weight,
     portion,
     homeCooked,
-    treats: { maxKcal: treatKcal, catChickenGrams: catTreatChickenGrams },
-    waterMlPerDay: round(kcalPerDay * WATER_ML_PER_KCAL, 10),
+    treats: { maxKcal: treatKcal, percent: rules.treatPercent, catChickenGrams: catTreatChickenGrams },
+    waterMlPerDay: round(kcalPerDay * rules.waterMlPerKcal, 10),
     notes: [...life.notes, ...factorNotes],
   };
 }

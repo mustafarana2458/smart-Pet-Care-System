@@ -21,6 +21,12 @@ echo.
 node scripts\start-check.mjs
 if errorlevel 1 goto :failed
 
+rem Make sure the Admin Panel account exists (password from backend\.env, see README)
+call npm run -s seed:admin --prefix backend >nul 2>&1
+if errorlevel 1 echo   ! The admin account could not be prepared. Run "npm run seed:admin --prefix backend" to see why.
+echo.
+node scripts\print-logins.mjs
+
 rem Opens the browser as soon as the website answers (runs in the background)
 start "" /b node scripts\open-when-ready.mjs
 

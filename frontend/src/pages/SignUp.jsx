@@ -8,6 +8,7 @@ import { User, Mail, Phone, Lock } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { AuthCard, Field, FormAlert, SubmitButton } from '../components/auth/AuthLayout'
 import usePageTitle from '../hooks/usePageTitle'
+import { PASSWORD_RULES, passwordProblems } from '../utils/passwordRules'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const PHONE_RE = /^\+?[0-9\s-]{7,20}$/
@@ -25,14 +26,30 @@ function validate(f) {
   if (f.phone.trim() && !PHONE_RE.test(f.phone.trim()))
     e.phone = 'Please enter a valid phone number (digits, spaces, + or -).'
 
-  if (f.password.length < 8) e.password = 'Password must be at least 8 characters.'
-  else if (f.password.length > 72) e.password = 'Password must be at most 72 characters.'
-  else if (!/[A-Za-z]/.test(f.password) || !/[0-9]/.test(f.password))
-    e.password = 'Password must contain at least one letter and one number.'
+  // Password policy (SRS FR-1.6): show the first rule that is not met
+  const problems = passwordProblems(f.password)
+  if (problems.length) e.password = problems[0]
 
   if (f.confirm !== f.password) e.confirm = 'Passwords do not match.'
   if (!f.agree) e.agree = 'Please accept the terms to continue.'
   return e
+}
+
+/** Live checklist of the password rules under the password field. */
+function PasswordChecklist({ password }) {
+  return (
+    <ul id="password-rules" className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 -mt-2 text-xs" aria-label="Password rules">
+      {PASSWORD_RULES.map((r) => {
+        const ok = password !== '' && r.test(password)
+        return (
+          <li key={r.id} className={`flex items-start gap-1.5 ${ok ? 'text-green-700' : 'text-text-muted'}`}>
+            <span aria-hidden="true" className="font-bold w-3 shrink-0">{ok ? '✓' : '•'}</span>
+            <span>{r.label}<span className="sr-only">{ok ? ' (done)' : ' (not yet)'}</span></span>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 export default function SignUp() {
@@ -93,7 +110,8 @@ export default function SignUp() {
           value={form.phone} onChange={handle} error={errors.phone} placeholder="+92 300 1234567" />
         <Field label="Password" name="password" type="password" icon={Lock} autoComplete="new-password"
           value={form.password} onChange={handle} error={errors.password}
-          placeholder="At least 8 characters, with a letter and a number" />
+          placeholder="Create a strong password" aria-describedby="password-rules" />
+        <PasswordChecklist password={form.password} />
         <Field label="Confirm Password" name="confirm" type="password" icon={Lock} autoComplete="new-password"
           value={form.confirm} onChange={handle} error={errors.confirm} placeholder="Re-enter your password" />
 

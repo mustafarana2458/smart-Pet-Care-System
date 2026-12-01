@@ -101,7 +101,7 @@ after(async () => {
 });
 
 async function signUp(agent, email) {
-  const res = await agent.post('/api/auth/register').send({ name: 'Test User', email, password: 'secret123' });
+  const res = await agent.post('/api/auth/register').send({ name: 'Test User', email, password: 'Secret@123' });
   assert.equal(res.status, 201, JSON.stringify(res.body));
   return res.body.user;
 }
@@ -114,7 +114,7 @@ describe('auth', () => {
     assert.equal(bad.status, 400);
     assert.ok(bad.body.errors.email && bad.body.errors.password && bad.body.errors.name);
     await signUp(a, 'auth@test.com');
-    assert.equal((await a.post('/api/auth/register').send({ name: 'Again', email: 'AUTH@test.com', password: 'secret123' })).status, 409);
+    assert.equal((await a.post('/api/auth/register').send({ name: 'Again', email: 'AUTH@test.com', password: 'Secret@123' })).status, 409);
     const me = await a.get('/api/auth/me');
     assert.equal(me.status, 200);
     assert.equal(me.body.user.email, 'auth@test.com');
@@ -122,7 +122,7 @@ describe('auth', () => {
     await a.post('/api/auth/logout');
     assert.equal((await a.get('/api/auth/me')).status, 401);
     assert.equal((await a.post('/api/auth/login').send({ email: 'auth@test.com', password: 'wrong123' })).status, 401);
-    assert.equal((await a.post('/api/auth/login').send({ email: 'auth@test.com', password: 'secret123' })).status, 200);
+    assert.equal((await a.post('/api/auth/login').send({ email: 'auth@test.com', password: 'Secret@123' })).status, 200);
   });
 });
 
@@ -143,7 +143,7 @@ describe('account emails and sign-in reliability', () => {
   test('sign-up sends a welcome email and a 24-hour verification link; the link works once', async () => {
     mailer.setTestTransport(fakeGmail); sent.length = 0;
     const a = agentA();
-    const res = await a.post('/api/auth/register').send({ name: 'Ayesha Khan', email: 'verify@test.com', password: 'secret123' });
+    const res = await a.post('/api/auth/register').send({ name: 'Ayesha Khan', email: 'verify@test.com', password: 'Secret@123' });
     assert.equal(res.status, 201);
     assert.equal(res.body.user.emailVerified, false);
     assert.equal(res.body.features.email, true);
@@ -199,7 +199,7 @@ describe('account emails and sign-in reliability', () => {
     const a = agentA();
     await signUp(a, 'alert@test.com');
     await mailer.flushEmails(); sent.length = 0;
-    const res = await a.post('/api/auth/login').set('User-Agent', CHROME_WIN).send({ email: 'alert@test.com', password: 'secret123' });
+    const res = await a.post('/api/auth/login').set('User-Agent', CHROME_WIN).send({ email: 'alert@test.com', password: 'Secret@123' });
     assert.equal(res.status, 200);
     await mailer.flushEmails();
     assert.equal(sent.length, 1);
@@ -221,7 +221,7 @@ describe('account emails and sign-in reliability', () => {
     const warn = console.warn; const warnings = []; console.warn = (m) => warnings.push(String(m));
     try {
       await signUp(a, 'broken@test.com');
-      assert.equal((await a.post('/api/auth/login').send({ email: 'broken@test.com', password: 'secret123' })).status, 200);
+      assert.equal((await a.post('/api/auth/login').send({ email: 'broken@test.com', password: 'Secret@123' })).status, 200);
       await mailer.flushEmails();
       await User.updateOne({ email: 'broken@test.com' }, { emailVerifySentAt: new Date(0) });
       const resend = await a.post('/api/auth/verify-email/resend');
@@ -233,10 +233,10 @@ describe('account emails and sign-in reliability', () => {
 
     mailer.setTestTransport(null); // SMTP_USER/SMTP_PASS are empty in tests: email is off
     const b = agentA();
-    const res = await b.post('/api/auth/register').send({ name: 'No Mail', email: 'nomail@test.com', password: 'secret123' });
+    const res = await b.post('/api/auth/register').send({ name: 'No Mail', email: 'nomail@test.com', password: 'Secret@123' });
     assert.equal(res.status, 201);
     assert.equal(res.body.features.email, false);
-    assert.equal((await b.post('/api/auth/login').send({ email: 'nomail@test.com', password: 'secret123' })).status, 200);
+    assert.equal((await b.post('/api/auth/login').send({ email: 'nomail@test.com', password: 'Secret@123' })).status, 200);
     assert.equal((await b.post('/api/auth/verify-email/resend')).body.code, 'EMAIL_OFF');
   });
 
@@ -256,7 +256,7 @@ describe('account emails and sign-in reliability', () => {
       // Regression: the limit used to count every sign-in, so after 20 sign-ins in
       // 15 minutes even the correct password was refused.
       for (let i = 0; i < 25; i++) {
-        const ok = await a.post('/api/auth/login').send({ email: 'limit@test.com', password: 'secret123' });
+        const ok = await a.post('/api/auth/login').send({ email: 'limit@test.com', password: 'Secret@123' });
         assert.equal(ok.status, 200, `sign-in ${i + 1}: ${ok.status}`);
       }
       for (let i = 0; i < 20; i++) {

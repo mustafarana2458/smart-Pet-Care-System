@@ -22,6 +22,8 @@ How the code is organised and where to change things: **[CODE_GUIDE.md](CODE_GUI
 2. Double-click **START.bat** (every day). It starts MongoDB if needed, starts the app and opens
    **http://localhost:5173**. Keep its window open; close it to stop the app.
 3. Sign in with **`demo@smartpetcare.test`** / **`Demo@1234`**.
+4. **Admin Panel:** sign in with **`admin@smartpetcare.test`** / **`Admin@1234`**, then click
+   **Admin Panel** at the bottom of the menu (see *Admin Panel* below). START.bat prints both logins.
 
 The sections below do the same steps by hand.
 
@@ -87,6 +89,8 @@ on https or on the laptop itself; search by area still works on the phone.
 | Vet Locator says **"Google Maps unavailable, showing our clinic map"** | Google could not be used (no key, key not allowed for this address, daily limit reached, offline or too slow). Everything still works on our own map. See *Google Maps key* below. |
 | `npm install` errors | Check the internet connection and run `npm run setup` again. |
 | Forgot the demo password | Run `npm run seed:demo` to reset the demo account. |
+| Forgot the admin password / admin cannot sign in | Run `npm run seed:admin --prefix backend`: it resets the admin password to `ADMIN_PASSWORD` in `backend/.env` (default `Admin@1234`). |
+| Sign-up says the password is not strong enough | New passwords need 8+ characters with an uppercase letter, a lowercase letter, a digit and a special character (e.g. `!@#$%`), and no space at the start or end. The checklist under the box turns green as each rule is met. Older accounts keep signing in with their existing password. |
 | Sign-in page says **"Connecting to the server…"** | The API is still starting (it usually takes a few seconds after START.bat). The page continues by itself. If it never does, check the `api` lines in the START window (MongoDB not running?). |
 | **"Too many attempts"** when signing in | 20 wrong passwords in 15 minutes from this computer. Wait 15 minutes, or restart START.bat. Correct sign-ins never count. |
 | No emails arrive | Emails are optional; see *Emails* below. Run `npm run email:test` in the `backend` folder: it prints the reason (for example Gmail rejected the App Password). Check the Spam folder. |
@@ -98,7 +102,9 @@ on https or on the laptop itself; search by area still works on the phone.
 | `SETUP.bat` / `START.bat` | Double-click setup and start (Windows) |
 | `npm run setup` | One-time setup (safe to run again) |
 | `npm run dev` | Start website + API + AI service |
-| `npm run seed` | Reload content (health guide, vet clinics, breed profiles) after editing it |
+| `npm run seed` | Reload content (health guide, vet clinics, breed profiles) after editing the files; keeps changes made in the Admin Panel |
+| `npm run seed --prefix backend -- --reset` | Restore the original health and breed content (replaces Admin Panel edits, brings deleted items back) |
+| `npm run seed:admin --prefix backend` | Create the admin account or reset its password from `backend/.env` |
 | `npm run seed:demo` | Create / reset the demo account |
 | `npm test` | Run the automated tests (API, diet calculator, content checks, themes, clinic merge) |
 | `npm run evaluate` | Measure AI accuracy on your own test photos ([ai-model/evaluation/README.md](ai-model/evaluation/README.md)) |
@@ -204,3 +210,34 @@ window prints one `[email] ...` warning and the reminder is hidden.
 ---
 
 *All health, breed and diet information is general guidance and not a substitute for a veterinarian.*
+
+## 9. Admin Panel
+
+For the administrator (report FR-12 to FR-15). Sign in with the admin account and click
+**Admin Panel** at the bottom of the menu. Ordinary users never see the link, and the server
+refuses every admin request from them (`403`), so typing `/admin` does not help either.
+
+| Login | Email | Password |
+|---|---|---|
+| Admin (demo) | `admin@smartpetcare.test` | `Admin@1234` |
+
+| Tab | What the admin can do |
+|---|---|
+| **Overview** | System reports: number of users, pets, AI detections, diet plans, breed profiles and health topics, and the last 30 days |
+| **Users** | Search by name, email or phone; view an account (pets, detections, diet plans); delete an account with all its data (admin accounts cannot be deleted) |
+| **Breeds** | Edit any breed health profile (overview, weight and life span, health issues and their linked Health Guide topic, care, diet notes, sources, reviewer); delete outdated profiles |
+| **Health Guide** | Edit any health topic (title, summary, category, severity, symptoms, prevention and the other lists, Pakistan note, sources, reviewer); remove outdated topics |
+| **Diet Rules** | Edit the diet calculator's values (energy factors for dogs and cats, treat %, water per kcal, weight warning). Each save is a new version; **Restore** brings back any earlier version or the original values. New diet plans use the newest version; saved plans keep theirs. |
+
+Every form has **Cancel** (it asks before discarding changes) and shows problems next to the field.
+
+**Admin account.** `npm run seed` (part of SETUP.bat) creates it and START.bat checks it on every
+start, both using `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` from `backend/.env` (defaults
+above). **Before going live, set your own email and a strong password there** and run
+`npm run seed:admin --prefix backend` (anyone with the default password could otherwise sign in
+as admin). An ordinary account is never turned into an admin; there is one admin account.
+
+**Edits are kept.** Content changed or deleted in the Admin Panel is marked as such, and
+`npm run seed` leaves it alone. Deleting only hides an item, so nothing is lost: to bring back the
+original health and breed content (and undo all Admin Panel edits and deletes), run
+`npm run seed --prefix backend -- --reset`.

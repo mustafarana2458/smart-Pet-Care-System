@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { UtensilsCrossed, RefreshCw, AlertTriangle } from 'lucide-react'
 import { dietPlansApi } from '../../api/dietPlans'
 import { Spinner } from '../ui/States'
+import { DISCLAIMER_TEXT } from '../health/HealthDisclaimer'
 
 export default function LatestDietCard({ pet }) {
   const [state, setState] = useState({ status: 'loading', plan: null, outdated: [] })
@@ -60,6 +61,7 @@ export default function LatestDietCard({ pet }) {
           )}
         </>
       )}
+      <p className="text-[11px] text-text-muted mt-3">{DISCLAIMER_TEXT}</p>
     </div>
   )
 }

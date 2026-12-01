@@ -10,6 +10,7 @@ import { dietPlansApi } from '../api/dietPlans'
 import PetAvatar from '../components/pets/PetAvatar'
 import DietPlanForm from '../components/diet/DietPlanForm'
 import DietPlanView from '../components/diet/DietPlanView'
+import HealthDisclaimer from '../components/health/HealthDisclaimer'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { LoadingState, ErrorState, EmptyState, Spinner } from '../components/ui/States'
 import usePageTitle from '../hooks/usePageTitle'
@@ -116,6 +117,9 @@ export default function DietPlan() {
         <h1 className="font-display text-2xl font-bold text-text-main">Diet Plan</h1>
         <p className="text-sm text-text-muted mt-0.5">A daily feeding plan based on type, breed, age, weight, neuter status and activity.</p>
       </div>
+
+      {/* Disclaimer (SRS FR-5.2): shown on screen and printed at the top of the plan */}
+      <div className="mb-5"><HealthDisclaimer compact /></div>
 
       {status === 'loading' && <LoadingState label="Loading your pets…" />}
       {status === 'error' && <ErrorState message={error} onRetry={loadPets} />}

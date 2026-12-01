@@ -8,6 +8,7 @@ import { HeartPulse } from 'lucide-react'
 import { healthApi } from '../../api/healthGuides'
 import { CATEGORY_BY_ID, recommendedTopicsForPet } from '../../utils/health'
 import { Spinner } from '../ui/States'
+import { DISCLAIMER_TEXT } from './HealthDisclaimer'
 
 export default function PetHealthTips({ pet }) {
   const [topics, setTopics] = useState(null)
@@ -53,6 +54,7 @@ export default function PetHealthTips({ pet }) {
           ))}
         </div>
       )}
+      <p className="text-[11px] text-text-muted mt-3">{DISCLAIMER_TEXT}</p>
     </div>
   )
 }

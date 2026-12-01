@@ -6,6 +6,7 @@ import { HeartPulse } from 'lucide-react'
 import useBreedMatch from './useBreedMatch'
 import BreedHealthSummary from './BreedHealthSummary'
 import { Spinner } from '../ui/States'
+import { DISCLAIMER_TEXT } from '../health/HealthDisclaimer'
 
 export default function PetBreedHealthCard({ pet, onEditBreed }) {
   const { status, profile, mixedProfile } = useBreedMatch({ slug: pet.breedSlug, name: pet.breed, species: pet.type })
@@ -36,6 +37,7 @@ export default function PetBreedHealthCard({ pet, onEditBreed }) {
           <BreedHealthSummary profile={profile?.isMixed ? null : profile} mixedProfile={profile?.isMixed ? profile : mixedProfile} />
         </>
       )}
+      <p className="text-[11px] text-text-muted mt-3">{DISCLAIMER_TEXT}</p>
     </div>
   )
 }

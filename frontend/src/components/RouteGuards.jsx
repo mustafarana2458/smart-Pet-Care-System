@@ -2,10 +2,12 @@
  * Route guards:
  *  - ProtectedRoute: only for signed-in users (otherwise → /signin, remembering where they wanted to go)
  *  - PublicOnlyRoute: sign-in / sign-up pages, signed-in users are sent to the dashboard
+ *  - AdminRoute: Admin Panel pages, only for accounts with the admin role (others → dashboard)
  * The server enforces the same rules; these guards only improve the user experience.
  */
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { adminRouteDecision } from '../utils/roles'
 
 function FullPageLoader() {
   const { connecting } = useAuth()
@@ -35,5 +37,15 @@ export function PublicOnlyRoute() {
   // Same destination as the sign-in page uses: the page the user originally asked for
   const from = location.state?.from
   if (isAuthenticated) return <Navigate to={from?.pathname ? `${from.pathname}${from.search || ''}` : '/dashboard'} replace />
+  return <Outlet />
+}
+
+export function AdminRoute() {
+  const { status, user } = useAuth()
+  const location = useLocation()
+  const decision = adminRouteDecision({ status, user })
+  if (decision === 'wait') return <FullPageLoader />
+  if (decision === 'signin') return <Navigate to="/signin" replace state={{ from: location }} />
+  if (decision === 'dashboard') return <Navigate to="/dashboard" replace />
   return <Outlet />
 }

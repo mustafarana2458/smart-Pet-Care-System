@@ -9,6 +9,7 @@ import { LoadingState, ErrorState, EmptyState } from '../components/ui/States'
 import { SIZE_LABEL } from '../utils/breeds'
 import { PET_TYPE_EMOJI } from '../utils/pets'
 import usePageTitle from '../hooks/usePageTitle'
+import HealthDisclaimer from '../components/health/HealthDisclaimer'
 
 const TABS = [{ id: 'dog', label: '🐕 Dogs' }, { id: 'cat', label: '🐈 Cats' }]
 
@@ -50,6 +51,8 @@ export default function Breeds() {
         <h1 className="font-display text-2xl font-bold text-text-main">Breed Health</h1>
         <p className="text-sm text-text-muted mt-0.5">Common health issues, care and heat tolerance by breed.</p>
       </div>
+
+      <div className="mb-5"><HealthDisclaimer compact /></div>
 
       <div className="flex flex-col md:flex-row gap-3 mb-5">
         <div className="flex bg-parchment border border-border rounded-xl p-1 shadow-card shrink-0" role="tablist">

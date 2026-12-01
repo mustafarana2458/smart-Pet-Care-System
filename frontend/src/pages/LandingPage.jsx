@@ -139,7 +139,7 @@ export default function LandingPage() {
       {/* ── FOOTER ── */}
       <footer className="bg-parchment border-t border-border py-6 px-4 text-center text-xs text-text-muted">
         © {new Date().getFullYear()} Smart Pet Care System: Final Year Project, The University of Lahore.
-        <br />General guidance only, not a substitute for a veterinarian.
+        <br />This information is for general awareness and does not constitute veterinary diagnosis or treatment.
       </footer>
     </div>
   )

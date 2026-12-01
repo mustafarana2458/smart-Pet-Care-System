@@ -87,7 +87,7 @@ export default function DietPlanView({ plan }) {
 
       <div className="flex items-start gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
         <Info size={16} className="shrink-0 mt-0.5" />
-        <span>{guidance.disclaimer}</span>
+        <span>{guidance.usageNote}</span>
       </div>
 
       {/* Key numbers */}
@@ -161,7 +161,7 @@ export default function DietPlanView({ plan }) {
           ) : (
             <p className="text-sm text-text-soft">
               As a treat, about <strong>{result.treats.catChickenGrams} g of plain boiled chicken</strong> per day (≈ {result.treats.maxKcal} kcal,
-              10% of daily calories) is fine. The rest should be a complete commercial cat food.
+              {result.treats.percent ?? 10}% of daily calories) is fine. The rest should be a complete commercial cat food.
             </p>
           )}
         </Section>
@@ -216,7 +216,7 @@ export default function DietPlanView({ plan }) {
             </li>
           ))}
         </ul>
-        <p className="text-[11px] text-text-muted mt-2">Formula version {result.formulaVersion}. Smart Pet Care System: general guidance, not veterinary advice.</p>
+        <p className="text-[11px] text-text-muted mt-2">Smart Pet Care System · formula version {result.formulaVersion}{result.rulesVersion != null ? `, diet rules version ${result.rulesVersion}` : ''}.</p>
       </section>
     </div>
   )

@@ -11,13 +11,14 @@ Smart Pet Care System is a web app for cat and dog owners in Pakistan. It works 
 
 | Module | What the user can do |
 |---|---|
-| **Login and dashboard** | Create an account and sign in. The dashboard shows your pets, recent AI detections and diet plans. |
+| **Login and dashboard** | Create an account and sign in. New passwords need at least 8 characters with an uppercase and a lowercase letter, a digit and a special character. The dashboard shows your pets, recent AI detections and diet plans. |
 | **Account emails** | A welcome email and an email confirmation link on sign-up, and a "new sign-in" alert (date, time, browser and device) every time the account is signed in to. |
 | **Pet profiles** | Add, edit and delete pets: name, cat or dog, breed, gender, age, weight, neutered or not, activity level, notes and a photo. |
 | **AI breed detection** | Upload a photo. The app says if it is a cat or a dog and which breed it most likely is (top 3 with confidence). The result can be saved to a pet. |
 | **Health guidance** | 32 health topics (diseases, parasites, skin, emergencies, vaccination, care), seasonal alerts and 133 breed health profiles. |
 | **Diet plan** | Daily calories, food grams, meals per day, water and treats for each pet, saved per pet and printable. |
 | **Vet locator** | Find vet clinics across Pakistan on a map: search by city or area, nearest to me, call, and directions. |
+| **Admin Panel** | For the administrator only: system reports, search and delete users, edit or delete breed profiles and health topics, and change the diet rules (with version history and restore). |
 | **Appearance** | Choose an accent colour (9 presets or your own), a theme (Light, Dark, Darker, Accent dark, Accent light, System), background tint and font size. Colours are checked automatically for readable contrast (WCAG AA). |
 
 ---
@@ -41,6 +42,8 @@ It takes **5 to 20 minutes** the first time, depending on the internet speed. It
 Double-click **START.bat**. It checks that MongoDB is running (and starts it if needed), starts the website, the server and the AI service together, and opens **http://localhost:5173** in the browser. Keep its window open while using the app; close it to stop the app.
 
 **Demo login:** `demo@smartpetcare.test` / `Demo@1234`
+
+**Admin login:** `admin@smartpetcare.test` / `Admin@1234` (opens the **Admin Panel**; see section 9). START.bat prints both logins.
 
 ### Common problems
 
@@ -125,7 +128,7 @@ Full details, the threshold tests and references: **[ai-model/MODEL_CARD.md](ai-
 
 **Sources used:** Merck Veterinary Manual, Cornell Feline Health Center, WSAVA vaccination and nutrition guidelines, American Veterinary Medical Association, International Cat Care, Companion Animal Parasite Council (CAPC), ESCCAP, ASPCA Animal Poison Control, WHO and CDC fact sheets; for breeds also *Breed Predispositions to Disease in Dogs and Cats* (Gough, Thomas, O'Neill), UC Davis Veterinary Genetics Laboratory, Orthopedic Foundation for Animals, University of Cambridge (BOAS), American Kennel Club and The Cat Fanciers' Association.
 
-All content is general guidance and **not a substitute for a veterinarian**.
+Every health, breed health and diet screen (and the diet printout) shows: *"This information is for general awareness and does not constitute veterinary diagnosis or treatment."* with a **Find a vet** button.
 
 ---
 
@@ -155,6 +158,8 @@ Dogs are puppies until 10 to 18 months depending on adult size, and seniors in t
 - Daily energy = 662 × 1.6 = **1,059 kcal/day**
 - Dry food (3,500 kcal per kg if the label value is not entered) = 1,059 ÷ 3,500 × 1,000 = **about 303 g per day**, split into 2 meals
 - Treats: at most 10% of daily energy (about 106 kcal). Water: about 1 ml per kcal (about 1.1 litres)
+
+The numbers above are the original **diet rules**. The administrator can change the factors, the treat limit, the water amount and the weight warning in **Admin Panel → Diet Rules**. Each change is saved as a new version, any earlier version can be restored, and every saved plan keeps the rules it was made with.
 
 ---
 
@@ -190,7 +195,25 @@ Email confirmation is gentle: until a user confirms, a reminder with a **Resend 
 
 ---
 
-## 9. Folder map
+## 9. Admin Panel
+
+The Admin Panel covers the report's administration requirements (FR-12 to FR-15). Only the admin account can open it: ordinary users do not see the link, and the server refuses their admin requests (NFR-11).
+
+**Login:** `admin@smartpetcare.test` / `Admin@1234`, then **Admin Panel** at the bottom of the menu. The email and password are set in **`backend\.env`** (`ADMIN_EMAIL`, `ADMIN_PASSWORD`); change the password before the app goes live.
+
+| Tab | What the admin can do |
+|---|---|
+| **Overview** | System reports: totals of users, pets, AI detections, diet plans, breed profiles and health topics, plus the last 30 days |
+| **Users** | Search users, view an account with its pets and activity, and delete an account with all its data |
+| **Breeds** | Edit a breed profile (overview, weight, life span, health issues, care, diet notes, sources, reviewer) or delete an outdated one |
+| **Health Guide** | Edit a health topic (summary, symptoms, prevention, first aid, sources, reviewer and more) or remove an outdated one |
+| **Diet Rules** | Change the diet calculator's values, save them as a new version, or restore a previous version |
+
+Every form has **Cancel**, and mistakes are shown next to the field. Changes made in the Admin Panel are kept when the content is reloaded; the original content can be restored with `npm run seed --prefix backend -- --reset` (see README).
+
+---
+
+## 10. Folder map
 
 ```
 smart-pet-care/

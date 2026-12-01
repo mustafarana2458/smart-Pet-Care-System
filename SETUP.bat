@@ -67,7 +67,7 @@ echo.
 echo  ===========================================================================
 echo   Setup complete.
 echo   Now double-click START.bat to run Smart Pet Care System.
-echo   Demo login:  demo@smartpetcare.test   /   Demo@1234
+node scripts\print-logins.mjs
 echo  ===========================================================================
 echo.
 pause

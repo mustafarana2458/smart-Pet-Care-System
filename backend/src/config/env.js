@@ -89,6 +89,12 @@ const schema = z.object({
   APP_URL: z.string().trim().default('').transform((v) => v.replace(/\/+$/, '')),
   // Time zone for the date/time shown in sign-in alerts
   APP_TIMEZONE: z.string().trim().default('Asia/Karachi'),
+
+  // Admin Panel account, created (or its password reset) by `npm run seed` / `npm run seed:admin`.
+  // The defaults are for the demo; set your own before going live.
+  ADMIN_EMAIL: z.string().trim().toLowerCase().default('admin@smartpetcare.test'),
+  ADMIN_PASSWORD: z.string().default('Admin@1234'),
+  ADMIN_NAME: z.string().trim().default('Admin'),
 });
 
 const parsed = schema.safeParse(process.env);

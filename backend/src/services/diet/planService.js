@@ -6,6 +6,7 @@ import { BreedProfile } from '../../models/BreedProfile.js';
 import { DietPlan, MAX_PLANS_PER_PET } from '../../models/DietPlan.js';
 import { findBreedProfile } from '../breedMatch.js';
 import { calculateDietPlan } from './calculator.js';
+import { getCurrentRules } from './rules.js';
 import { situationNotes } from './foodGuide.js';
 import { ageFromBirthDate, birthDateFromAge } from '../../utils/age.js';
 import { HttpError } from '../../utils/httpError.js';
@@ -69,6 +70,8 @@ export async function createDietPlanForPet(pet, body) {
     medicalCondition: !!body.medicalCondition,
   };
 
+  // The admin's current diet rules (Admin Panel → Diet Rules); the version is saved with the plan
+  const { version: rulesVersion, rules } = await getCurrentRules();
   const result = calculateDietPlan({
     species: inputs.species,
     ageMonths,
@@ -81,7 +84,8 @@ export async function createDietPlanForPet(pet, body) {
     sizeGroup,
     lifeExpectancyYears,
     breedWeightKg,
-  });
+  }, rules);
+  result.rulesVersion = rulesVersion;
 
   const plan = await DietPlan.create({
     owner: pet.owner,

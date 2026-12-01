@@ -1,10 +1,13 @@
 /**
- * User account (pet owner).
+ * User account. `role` is 'user' (pet owner, the default) or 'admin' (Admin Panel access,
+ * report NFR-11). Admin routes check it with middleware/requireRole.js.
  */
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
 const BCRYPT_ROUNDS = 12;
+
+export const USER_ROLES = ['user', 'admin'];
 
 const userSchema = new mongoose.Schema(
   {
@@ -18,6 +21,7 @@ const userSchema = new mongoose.Schema(
       maxlength: 254,
     },
     phone: { type: String, trim: true, maxlength: 20, default: '' },
+    role: { type: String, enum: USER_ROLES, default: 'user', index: true },
     // Never returned by queries unless explicitly requested with .select('+passwordHash')
     passwordHash: { type: String, required: true, select: false },
     // Email verification ("soft": unverified users can use the app and see a reminder banner).
@@ -65,6 +69,7 @@ userSchema.methods.toPublicJSON = function toPublicJSON() {
     name: this.name,
     email: this.email,
     phone: this.phone,
+    role: this.role || 'user',
     emailVerified: !!this.emailVerified,
     createdAt: this.createdAt,
     preferences: { appearance: publicAppearance(this.preferences?.appearance) },

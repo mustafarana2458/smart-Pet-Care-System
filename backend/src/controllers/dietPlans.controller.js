@@ -13,7 +13,7 @@ import { getLifeStage } from '../services/diet/calculator.js';
 import { createDietPlanForPet } from '../services/diet/planService.js';
 import { DIET_SOURCES } from '../services/diet/constants.js';
 import {
-  FOODS_TO_AVOID, SAFE_FOODS, WATER_AND_SUMMER_TIPS, HOME_COOKED_WARNINGS, DIET_DISCLAIMER,
+  FOODS_TO_AVOID, SAFE_FOODS, WATER_AND_SUMMER_TIPS, HOME_COOKED_WARNINGS, DIET_DISCLAIMER, DIET_USAGE_NOTE,
 } from '../services/diet/foodGuide.js';
 import { ageFromBirthDate } from '../utils/age.js';
 import { HttpError, asyncHandler } from '../utils/httpError.js';
@@ -43,10 +43,12 @@ export function toDetailJSON(plan) {
     situationNotes: plan.situationNotes,
     guidance: {
       foodsToAvoid: FOODS_TO_AVOID.filter((f) => f.species.includes(species)),
-      safeFoods: SAFE_FOODS[species],
+      // The cat treat limit follows the rules this plan was calculated with (10% by default)
+      safeFoods: SAFE_FOODS[species].map((f) => ({ ...f, note: f.note.replace('max 10%', `max ${plan.result?.treats?.percent ?? 10}%`) })),
       waterAndSummerTips: WATER_AND_SUMMER_TIPS,
       homeCookedWarning: HOME_COOKED_WARNINGS[species],
       disclaimer: DIET_DISCLAIMER,
+      usageNote: DIET_USAGE_NOTE,
       sources: DIET_SOURCES,
     },
   };

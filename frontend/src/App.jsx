@@ -3,12 +3,13 @@
  *   AuthProvider  keeps the signed-in user (restored from the cookie on page load)
  *   ThemeProvider applies the saved appearance settings (colours, light/dark)
  *   ProtectedRoute sends signed-out visitors to /signin; PublicOnlyRoute sends signed-in users to /dashboard
+ *   AdminRoute    Admin Panel pages, only for admin accounts (the API checks the role too)
  *   AppLayout     is the sidebar + top bar frame around every signed-in page
  */
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './theme/ThemeContext'
-import { ProtectedRoute, PublicOnlyRoute } from './components/RouteGuards'
+import { ProtectedRoute, PublicOnlyRoute, AdminRoute } from './components/RouteGuards'
 import LandingPage    from './pages/LandingPage'
 import SignUp         from './pages/SignUp'
 import SignIn         from './pages/SignIn'
@@ -23,6 +24,14 @@ import DietPlan       from './pages/DietPlan'
 import VetLocator     from './pages/VetLocator'
 import Settings       from './pages/Settings'
 import VerifyEmail    from './pages/VerifyEmail'
+import AdminLayout    from './pages/admin/AdminLayout'
+import AdminOverview  from './pages/admin/AdminOverview'
+import AdminUsers     from './pages/admin/AdminUsers'
+import AdminBreeds    from './pages/admin/AdminBreeds'
+import AdminBreedEdit from './pages/admin/AdminBreedEdit'
+import AdminHealth    from './pages/admin/AdminHealth'
+import AdminHealthEdit from './pages/admin/AdminHealthEdit'
+import AdminDietRules from './pages/admin/AdminDietRules'
 import AppLayout      from './components/AppLayout'
 import NotFound       from './pages/NotFound'
 
@@ -56,6 +65,19 @@ export default function App() {
               <Route path="/diet"      element={<DietPlan />} />
               <Route path="/vets"      element={<VetLocator />} />
               <Route path="/settings"  element={<Settings />} />
+
+              {/* Admin Panel (report FR-12 to FR-15): admins only */}
+              <Route element={<AdminRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<AdminOverview />} />
+                  <Route path="users" element={<AdminUsers />} />
+                  <Route path="breeds" element={<AdminBreeds />} />
+                  <Route path="breeds/:slug" element={<AdminBreedEdit />} />
+                  <Route path="health" element={<AdminHealth />} />
+                  <Route path="health/:slug" element={<AdminHealthEdit />} />
+                  <Route path="diet-rules" element={<AdminDietRules />} />
+                </Route>
+              </Route>
             </Route>
           </Route>
 

@@ -54,8 +54,13 @@ export const HOME_COOKED_WARNINGS = {
   cat: 'Home-cooked food is not recommended as a cat’s main diet: without expert balancing it causes deficiencies such as taurine deficiency (heart and eye disease). Use a complete commercial cat food; home-cooked chicken or fish only as a treat.',
 };
 
+/** Disclaimer shown on every health, breed health and diet screen (supervisor SRS FR-5.2). */
 export const DIET_DISCLAIMER =
-  'General guidance only, not a replacement for a veterinarian. Calorie needs vary between individual pets: this is a starting estimate. Weigh your pet every 2–4 weeks and adjust portions by about 10%. Pets with medical conditions should follow their vet’s diet.';
+  'This information is for general awareness and does not constitute veterinary diagnosis or treatment.';
+
+/** Practical advice shown with every diet plan (separate from the disclaimer). */
+export const DIET_USAGE_NOTE =
+  'Calorie needs vary between individual pets: this is a starting estimate. Weigh your pet every 2–4 weeks and adjust portions by about 10%. Pets with medical conditions should follow their vet’s diet.';
 
 /** Breed-independent notes added automatically from the pet's situation. */
 export function situationNotes({ species, stage, sizeGroup, medicalCondition, weightStatus }) {

@@ -82,3 +82,16 @@ export const DIET_SOURCES = [
   { title: 'USDA FoodData Central (energy values of foods)', url: 'https://fdc.nal.usda.gov/' },
   { title: 'ASPCA Animal Poison Control: people foods to avoid', url: 'https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets' },
 ];
+
+/**
+ * The diet RULES the admin can change in the Admin Panel (report FR-15, "Manage Diet Rules"):
+ * the energy factors above plus the treat share, water per kcal and the weight-warning
+ * tolerance. These are the original values (rule set version 0). Saved versions live in
+ * MongoDB (models/DietRuleSet.js); new diet plans use the newest version.
+ */
+export const DEFAULT_DIET_RULES = Object.freeze({
+  factors: FACTORS,
+  treatPercent: TREAT_FRACTION * 100,
+  waterMlPerKcal: WATER_ML_PER_KCAL,
+  weightFlagPercent: WEIGHT_FLAG_TOLERANCE * 100,
+});

@@ -3,6 +3,7 @@
  * Content comes from backend/src/seed/data/healthGuides.js via `npm run seed:health`.
  */
 import mongoose from 'mongoose';
+import { adminContentPlugin } from './plugins/adminContent.js';
 
 export const HEALTH_SPECIES = ['dog', 'cat'];
 export const HEALTH_CATEGORIES = ['infectious', 'parasites', 'skin', 'emergency', 'conditions', 'vaccination', 'care'];
@@ -86,4 +87,7 @@ healthGuideSchema.methods.toDetailJSON = function toDetailJSON() {
 };
 
 export { SEVERITY_ORDER };
+// Admin edits and soft deletes (see plugins/adminContent.js)
+healthGuideSchema.plugin(adminContentPlugin);
+
 export const HealthGuide = mongoose.model('HealthGuide', healthGuideSchema);
