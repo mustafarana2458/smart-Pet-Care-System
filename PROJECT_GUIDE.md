@@ -7,7 +7,7 @@ Final Year Project, Department of CS & IT, The University of Lahore.
 
 ## 1. Overview
 
-Smart Pet Care is a web app for cat and dog owners in Pakistan. It works on computers and phones.
+Smart Pet Care System is a web app for cat and dog owners in Pakistan. It works on computers and phones.
 
 | Module | What the user can do |
 |---|---|

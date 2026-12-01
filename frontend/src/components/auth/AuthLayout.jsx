@@ -14,7 +14,7 @@ export function AuthCard({ title, subtitle, children }) {
         <Link to="/" className="flex items-center gap-3 mb-7 w-fit">
           <div className="w-11 h-11 bg-dark rounded-xl flex items-center justify-center text-xl">🐾</div>
           <div>
-            <p className="font-display font-bold text-base text-text-main">Smart Pet Care</p>
+            <p className="font-display font-bold text-base text-text-main">Smart Pet Care System</p>
             <p className="text-[10px] text-text-muted">AI-Powered Pet Management</p>
           </div>
         </Link>

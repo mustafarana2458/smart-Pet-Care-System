@@ -30,7 +30,7 @@ export default function LandingPage() {
       <nav className="bg-parchment border-b border-border px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between sticky top-0 z-50">
         <Link to="/" className="flex items-center gap-2 sm:gap-3">
           <div className="w-9 h-9 bg-dark rounded-xl flex items-center justify-center text-lg">🐾</div>
-          <span className="font-display font-bold text-base sm:text-lg text-text-main">Smart Pet Care</span>
+          <span className="font-display font-bold text-base sm:text-lg text-text-main">Smart Pet Care System</span>
         </Link>
         <div className="flex items-center gap-1 sm:gap-3">
           {isAuthenticated ? (

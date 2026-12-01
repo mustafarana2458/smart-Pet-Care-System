@@ -44,7 +44,7 @@ if (fs.existsSync(OUT)) {
 }
 fs.mkdirSync(OUT, { recursive: true });
 // Marker first, so the folder can be recreated even if this run stops half-way
-fs.writeFileSync(path.join(OUT, MARKER), 'Created by "npm run package:vets" in the Smart Pet Care project. Safe to delete.\n');
+fs.writeFileSync(path.join(OUT, MARKER), 'Created by "npm run package:vets" in the Smart Pet Care System project. Safe to delete.\n');
 
 /** Copy one file, optionally rewriting its text. */
 function copy(from, to, transform) {
@@ -176,7 +176,7 @@ copy(path.join(CLIENT, 'src/theme/ThemeContext.jsx'), F('src/theme/ThemeContext.
     + '// theme is only kept in this browser (localStorage).\nconst useAuth = () => ({ user: null })'],
 ]));
 copy(path.join(CLIENT, 'index.html'), F('index.html'), replaceExact([
-  ['<title>Smart Pet Care System</title>', '<title>Vet Locator · Smart Pet Care</title>'],
+  ['<title>Smart Pet Care System</title>', '<title>Vet Locator · Smart Pet Care System</title>'],
 ]));
 
 const clientPkg = JSON.parse(fs.readFileSync(path.join(CLIENT, 'package.json'), 'utf8'));
@@ -217,7 +217,7 @@ fs.writeFileSync(path.join(OUT, 'package.json'), `${JSON.stringify({
   name: 'vet-locator-standalone',
   version: '1.0.0',
   private: true,
-  description: 'Smart Pet Care Vet Locator as a standalone app (Node.js only, no database, no login)',
+  description: 'Smart Pet Care System Vet Locator as a standalone app (Node.js only, no database, no login)',
   type: 'module',
   engines: { node: '>=20.12' },
   scripts: {

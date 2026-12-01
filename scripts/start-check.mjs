@@ -79,7 +79,7 @@ const apiPort = Number((envText.match(/^PORT=(\d+)/m) || [])[1] || 5000);
 for (const [port, what] of [[apiPort, 'the API server'], [5173, 'the website']]) {
   if (await canConnect('127.0.0.1', port)) {
     fail([`Port ${port} (needed by ${what}) is already in use.`,
-      'If Smart Pet Care is already running in another window, use that window (http://localhost:5173).',
+      'If Smart Pet Care System is already running in another window, use that window (http://localhost:5173).',
       'Otherwise close that window or the other program, then start again.']);
   }
 }

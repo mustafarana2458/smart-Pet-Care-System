@@ -1,4 +1,4 @@
-# Smart Pet Care: Code Guide
+# Smart Pet Care System: Code Guide
 
 This guide explains how the code is organised, how the parts talk to each other and where to
 make common changes. For installing and running the app, see [README.md](README.md).

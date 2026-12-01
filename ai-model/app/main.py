@@ -47,7 +47,7 @@ async def lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Smart Pet Care AI service", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Smart Pet Care System AI service", version="1.0.0", lifespan=lifespan)
 
 
 def _error(status: int, code: str, message: str, **extra) -> JSONResponse:

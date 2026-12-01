@@ -50,7 +50,7 @@ const label = (size) => ({
 export function buildMapStyle(C) {
   return {
   version: 8,
-  name: 'Smart Pet Care warm',
+  name: 'Smart Pet Care System warm',
   glyphs: GLYPHS_URL,
   // Soft cream sky and haze on the horizon when the map is tilted in 3D
   sky: {

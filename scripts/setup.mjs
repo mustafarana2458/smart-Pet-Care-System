@@ -78,7 +78,7 @@ function fillEnv(text, key, value) {
 }
 
 async function main() {
-  console.log('\nSmart Pet Care: setup\n=====================');
+  console.log('\nSmart Pet Care System: setup\n=====================');
   const missing = [];
 
   // ── 1. Requirements ──────────────────────────────────────────────────────

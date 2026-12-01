@@ -3,7 +3,7 @@
  * package folder (created from .env.example by SETUP.bat). Every setting has a safe default,
  * so the app also starts without a .env file.
  *
- * The names match the full Smart Pet Care server, so the shared service files
+ * The names match the full Smart Pet Care System server, so the shared service files
  * (services/geo.js, services/mapCache.js) work unchanged.
  */
 import fs from 'node:fs';

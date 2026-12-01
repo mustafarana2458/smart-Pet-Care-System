@@ -16,7 +16,7 @@ export default function Topbar({ onMenuClick }) {
           className="lg:hidden p-2 -ml-1 rounded-lg text-text-soft hover:bg-cream-light">
           <Menu size={22} />
         </button>
-        <span className="lg:hidden font-display font-bold text-text-main">🐾 Smart Pet Care</span>
+        <span className="lg:hidden font-display font-bold text-text-main">🐾 Smart Pet Care System</span>
       </div>
 
       <div className="flex items-center gap-3 min-w-0">

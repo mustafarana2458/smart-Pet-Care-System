@@ -2,7 +2,7 @@
   "name": "smart-pet-care-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "Smart Pet Care REST API (Express + MongoDB)",
+  "description": "Smart Pet Care System REST API (Express + MongoDB)",
   "type": "module",
   "main": "src/server.js",
   "engines": {

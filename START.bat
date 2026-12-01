@@ -1,6 +1,6 @@
 @echo off
 rem ===========================================================================
-rem  Smart Pet Care - start the app (double-click this file)
+rem  Smart Pet Care System - start the app (double-click this file)
 rem
 rem  Checks that setup was done and MongoDB is running (starts it if needed),
 rem  then starts the website, the API and the AI model service together and
@@ -8,7 +8,7 @@ rem  opens http://localhost:5173 in the browser when it is ready.
 rem  Close this window (or press Ctrl + C) to stop everything.
 rem ===========================================================================
 setlocal EnableExtensions
-title Smart Pet Care
+title Smart Pet Care System
 cd /d "%~dp0"
 chcp 65001 >nul
 
@@ -16,7 +16,7 @@ where node >nul 2>&1
 if errorlevel 1 goto :nosetup
 
 echo.
-echo  Smart Pet Care - starting...
+echo  Smart Pet Care System - starting...
 echo.
 node scripts\start-check.mjs
 if errorlevel 1 goto :failed

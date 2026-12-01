@@ -38,7 +38,7 @@ export default function Sidebar({ open = false, onClose = () => {} }) {
       <div className="px-5 py-5 border-b border-border flex items-center gap-3">
         <div className="w-10 h-10 bg-dark rounded-xl flex items-center justify-center text-xl shrink-0">🐾</div>
         <div className="flex-1">
-          <p className="font-display font-bold text-sm text-text-main leading-tight">Smart Pet Care</p>
+          <p className="font-display font-bold text-sm text-text-main leading-tight">Smart Pet Care System</p>
           <p className="text-[10px] text-text-muted">Pet health made simple</p>
         </div>
         <button onClick={onClose} aria-label="Close menu" className="lg:hidden p-1.5 rounded-lg text-text-muted hover:bg-cream-light">

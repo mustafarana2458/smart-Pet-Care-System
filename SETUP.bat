@@ -1,6 +1,6 @@
 @echo off
 rem ===========================================================================
-rem  Smart Pet Care - one-time setup (double-click this file)
+rem  Smart Pet Care System - one-time setup (double-click this file)
 rem
 rem  1. Checks for Node.js, Python 3.13 and MongoDB. Anything missing can be
 rem     installed with winget (Windows asks before installing each one).
@@ -12,12 +12,12 @@ rem
 rem  Safe to run again at any time.
 rem ===========================================================================
 setlocal EnableExtensions
-title Smart Pet Care - Setup
+title Smart Pet Care System - Setup
 cd /d "%~dp0"
 chcp 65001 >nul
 
 echo.
-echo  Smart Pet Care - Setup
+echo  Smart Pet Care System - Setup
 echo  ======================
 echo.
 
@@ -66,7 +66,7 @@ if errorlevel 1 goto :setupfailed
 echo.
 echo  ===========================================================================
 echo   Setup complete.
-echo   Now double-click START.bat to run Smart Pet Care.
+echo   Now double-click START.bat to run Smart Pet Care System.
 echo   Demo login:  demo@smartpetcare.test   /   Demo@1234
 echo  ===========================================================================
 echo.

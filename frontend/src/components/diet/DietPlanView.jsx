@@ -216,7 +216,7 @@ export default function DietPlanView({ plan }) {
             </li>
           ))}
         </ul>
-        <p className="text-[11px] text-text-muted mt-2">Formula version {result.formulaVersion}. Smart Pet Care: general guidance, not veterinary advice.</p>
+        <p className="text-[11px] text-text-muted mt-2">Formula version {result.formulaVersion}. Smart Pet Care System: general guidance, not veterinary advice.</p>
       </section>
     </div>
   )

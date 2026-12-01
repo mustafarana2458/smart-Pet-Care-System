@@ -1,6 +1,6 @@
-# Smart Pet Care: Vet Locator (standalone)
+# Smart Pet Care System: Vet Locator (standalone)
 
-The Vet Locator from the Smart Pet Care system as a small app that runs on its own:
+The Vet Locator from the Smart Pet Care System as a small app that runs on its own:
 veterinary clinics across Pakistan on a map, with search, city filter, "Nearest to me",
 area search, driving routes, Call and Directions. No login and no database: it only needs Node.js.
 

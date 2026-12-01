@@ -67,7 +67,7 @@ function lanAddress() {
 const server = app.listen(env.PORT, () => {
   const url = `http://localhost:${env.PORT}`;
   const lan = lanAddress();
-  console.log('\n  Smart Pet Care - Vet Locator is running\n');
+  console.log('\n  Smart Pet Care System - Vet Locator is running\n');
   console.log(`  On this laptop:   ${url}`);
   if (lan) console.log(`  On a phone:       http://${lan}:${env.PORT}  (same Wi-Fi)`);
   console.log(`  Clinics loaded:   ${clinics.length}`);

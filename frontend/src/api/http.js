@@ -1,5 +1,5 @@
 /**
- * Minimal fetch wrapper for talking to the Smart Pet Care API.
+ * Minimal fetch wrapper for talking to the Smart Pet Care System API.
  * - Base URL from VITE_API_URL (defaults to "/api", proxied by Vite in development)
  * - Sends/receives the httpOnly auth cookie (credentials: 'include')
  * - Throws ApiError with the server's message and per-field errors
