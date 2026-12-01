@@ -553,7 +553,7 @@ export default function VetLocator() {
               action={hasFilters && <button onClick={clearAll} className="btn-outline">Clear filters</button>} />
           )}
           {status === 'ready' && shown.length > 0 && (
-            <div className="space-y-3">
+            <div className="stagger space-y-3">
               {shown.slice(0, visible).map((c) => (
                 <ClinicCard key={c.id} clinic={c} selected={selectedId === c.id} onSelect={select}
                   onRoute={onRoute} routeActive={route?.clinicId === c.id} routeBusy={routeBusyId === c.id}

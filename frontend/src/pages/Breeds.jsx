@@ -78,9 +78,9 @@ export default function Breeds() {
       {status === 'ready' && breeds.length === 0 && <EmptyState emoji="🔍" title="No breeds found" description="Try another name." />}
 
       {status === 'ready' && detailed.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+        <div className="stagger grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
           {detailed.map((b) => (
-            <Link key={b.slug} to={`/breeds/${b.slug}`} className="card !p-4 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+            <Link key={b.slug} to={`/breeds/${b.slug}`} className="card lift !p-4">
               <p className="font-semibold text-text-main">{PET_TYPE_EMOJI[b.species]} {b.name}</p>
               <p className="text-xs text-text-muted mt-1">
                 {b.isMixed ? 'Mixed / local guidance' : `${SIZE_LABEL[b.sizeGroup] || 'Size varies'} · ${b.issueCount} health issue${b.issueCount === 1 ? '' : 's'}`}

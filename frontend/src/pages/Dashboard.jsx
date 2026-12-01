@@ -8,6 +8,7 @@ import { Plus } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { dashboardApi } from '../api/pets'
 import PetAvatar from '../components/pets/PetAvatar'
+import CountUp from '../components/ui/CountUp'
 import { ErrorState, Spinner } from '../components/ui/States'
 import { formatAge, PET_TYPE_LABEL } from '../utils/pets'
 import usePageTitle from '../hooks/usePageTitle'
@@ -62,12 +63,12 @@ export default function Dashboard() {
 
       {/* Stats */}
       {status !== 'error' && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-7 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
+        <div className="stagger grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-7 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
           {stats.map(({ icon, label, value, bg }) => (
             <div key={label} className="stat-card">
               <div className={`w-11 h-11 ${bg} rounded-xl flex items-center justify-center text-xl mb-3`}>{icon}</div>
               <p className="font-display text-3xl font-bold text-text-main h-9 flex items-center">
-                {status === 'loading' ? <Spinner size="sm" /> : value}
+                {status === 'loading' ? <Spinner size="sm" /> : <CountUp value={value} />}
               </p>
               <p className="text-xs text-text-muted mt-1">{label}</p>
             </div>
@@ -77,7 +78,7 @@ export default function Dashboard() {
 
       {/* Quick Actions */}
       <h2 className="font-display text-lg font-bold text-text-main mb-4">Quick Actions</h2>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7">
+      <div className="stagger grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-7">
         {quickActions.map(({ icon, title, sub, path }) => (
           <button key={title} onClick={() => navigate(path)} className="qa-card text-left">
             <div className="text-3xl mb-3">{icon}</div>
@@ -118,7 +119,7 @@ export default function Dashboard() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
+            <div className="stagger grid grid-cols-1 md:grid-cols-2 gap-x-6">
               {data.recentPets.map((pet) => (
                 <button key={pet.id} onClick={() => navigate(`/pets?id=${pet.id}`)}
                   className="flex items-center gap-3 py-3 border-b border-border text-left

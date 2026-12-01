@@ -127,12 +127,12 @@ export default function HealthGuide() {
       )}
 
       {status === 'ready' && guides.length > 0 && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="stagger grid grid-cols-1 lg:grid-cols-2 gap-4">
           {guides.map((g) => {
             const cat = CATEGORY_BY_ID[g.category]
             return (
               <Link key={g.slug} to={`/health/${g.slug}`}
-                className="card flex gap-3 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                className="card lift flex gap-3">
                 <div className={`w-11 h-11 ${cat.bg} rounded-xl flex items-center justify-center text-2xl shrink-0`}>{cat.emoji}</div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-base font-bold text-text-main leading-snug">{g.title}</h3>

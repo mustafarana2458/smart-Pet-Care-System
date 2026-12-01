@@ -16,7 +16,7 @@ const ClinicCard = forwardRef(function ClinicCard({ clinic: c, selected, onSelec
   const google = c.google === true
   return (
     <div ref={ref} onClick={() => onSelect(c.id)}
-      className={`card cursor-pointer transition-all duration-150 hover:shadow-lg hover:border-sage
+      className={`card lift cursor-pointer hover:border-sage
                   ${google ? 'clinic-card--google' : ''} ${selected ? 'ring-2 ring-dark border-dark' : ''}`}>
       <div className="flex items-start gap-3 mb-2">
         <div className="w-11 h-11 bg-cream-light rounded-xl flex items-center justify-center text-2xl shrink-0">{google ? '📍' : '🏥'}</div>

@@ -121,7 +121,7 @@ export default function PetProfile() {
           {/* Pet List */}
           <div className="card">
             <p className="font-display font-bold text-sm text-text-main mb-3">My Pets ({pets.length})</p>
-            <div className="space-y-1 max-h-72 lg:max-h-none overflow-y-auto">
+            <div className="stagger space-y-1 max-h-72 lg:max-h-none overflow-y-auto">
               {pets.map((pet) => {
                 const active = selected.id === pet.id
                 return (

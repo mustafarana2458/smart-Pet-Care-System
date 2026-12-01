@@ -12,7 +12,7 @@ const pct = (x) => `${Math.round(x * 100)}%`
 export default function DetectionResult({ detection, onCreatePet, onApplyToPet, onReset }) {
   const { species, breed, confidence, top3, lowConfidence, pet } = detection
   return (
-    <div className="card">
+    <div className="card pop-in">
       <div className="flex flex-col sm:flex-row items-start gap-5">
         <img src={assetUrl(detection.imageUrl)} alt="Uploaded pet"
           className="w-full sm:w-44 h-56 sm:h-44 object-cover rounded-xl border border-border shrink-0" />
@@ -50,7 +50,7 @@ export default function DetectionResult({ detection, onCreatePet, onApplyToPet, 
                   <span className="w-5 text-text-muted font-semibold">{i + 1}.</span>
                   <span className="flex-1 truncate text-text-main">{p.breed}</span>
                   <span className="w-24 h-1.5 bg-cream rounded-full overflow-hidden hidden sm:block">
-                    <span className="block h-full bg-mid rounded-full" style={{ width: pct(p.confidence) }} />
+                    <span className="block h-full bg-mid rounded-full confidence-bar" style={{ width: pct(p.confidence) }} />
                   </span>
                   <span className="w-10 text-right text-text-soft font-medium">{pct(p.confidence)}</span>
                 </li>
