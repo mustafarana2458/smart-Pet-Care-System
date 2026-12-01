@@ -87,6 +87,7 @@ export async function seedDemo() {
     email: DEMO_EMAIL,
     phone: '',
     passwordHash: await User.hashPassword(DEMO_PASSWORD),
+    emailVerified: true, // demo address cannot receive mail, so skip the verification banner
   });
 
   let aiAvailable = true;

@@ -20,6 +20,12 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, maxlength: 20, default: '' },
     // Never returned by queries unless explicitly requested with .select('+passwordHash')
     passwordHash: { type: String, required: true, select: false },
+    // Email verification ("soft": unverified users can use the app and see a reminder banner).
+    // Only a SHA-256 hash of the emailed link's token is stored; the link expires after 24 hours.
+    emailVerified: { type: Boolean, default: false },
+    emailVerifyTokenHash: { type: String, select: false, index: { sparse: true } },
+    emailVerifyExpires: { type: Date, select: false },
+    emailVerifySentAt: { type: Date, select: false },
     // Display settings chosen on the Settings page (null until the user changes something)
     preferences: {
       appearance: {
@@ -59,6 +65,7 @@ userSchema.methods.toPublicJSON = function toPublicJSON() {
     name: this.name,
     email: this.email,
     phone: this.phone,
+    emailVerified: !!this.emailVerified,
     createdAt: this.createdAt,
     preferences: { appearance: publicAppearance(this.preferences?.appearance) },
   };

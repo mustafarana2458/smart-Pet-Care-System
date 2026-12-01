@@ -17,6 +17,8 @@ const SESSION_CHECK_MAX_WAIT_MS = 60_000
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
+  // Server facts sent with the user, e.g. { email: true } when emails are set up
+  const [features, setFeatures] = useState({ email: false })
   // 'loading' until the first /me check finishes, then 'ready'
   const [status, setStatus] = useState('loading')
   // true while waiting for an API that is still starting
@@ -24,6 +26,7 @@ export function AuthProvider({ children }) {
 
   const accept = useCallback((data) => {
     setUser(data.user)
+    if (data.features) setFeatures(data.features)
     return data.user
   }, [])
 
@@ -42,6 +45,10 @@ export function AuthProvider({ children }) {
   const login = useCallback(async (credentials, opts) => accept(await authApi.login(credentials, opts)), [accept])
   const register = useCallback(async (data, opts) => accept(await authApi.register(data, opts)), [accept])
 
+  /** Reload the user from the server (e.g. after confirming the email address). */
+  const refreshUser = useCallback(async () => {
+    try { return accept(await authApi.me()) } catch { return null }
+  }, [accept])
 
   const logout = useCallback(async () => {
     try {
@@ -52,8 +59,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ user, status, connecting, isAuthenticated: !!user, login, register, logout }),
-    [user, status, connecting, login, register, logout]
+    () => ({ user, features, status, connecting, isAuthenticated: !!user, login, register, logout, refreshUser }),
+    [user, features, status, connecting, login, register, logout, refreshUser]
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

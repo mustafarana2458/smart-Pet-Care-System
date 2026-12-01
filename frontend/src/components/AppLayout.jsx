@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Topbar from './Topbar'
+import VerifyEmailBanner from './VerifyEmailBanner'
 import ErrorBoundary from './ui/ErrorBoundary'
 import { ErrorState } from './ui/States'
 
@@ -38,6 +39,7 @@ export default function AppLayout() {
       )}
       <div className="flex-1 flex flex-col min-w-0">
         <Topbar onMenuClick={() => setMenuOpen(true)} />
+        <VerifyEmailBanner />
         <main className="flex-1 min-w-0">
           {/* A crash in one page shows an error card instead of a blank screen */}
           <ErrorBoundary key={location.pathname} fallback={

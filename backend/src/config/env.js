@@ -75,6 +75,20 @@ const schema = z.object({
   OSRM_URL: z.string().default('https://router.project-osrm.org').transform((v) => v.replace(/\/+$/, '')),
   // Slow connections are common, so these free services get a little longer than Google's 5 s
   GEO_TIMEOUT_MS: z.coerce.number().int().positive().default(8000),
+
+  // Emails (welcome, email verification, new sign-in alert), sent through Gmail SMTP.
+  // SMTP_USER = the Gmail address that sends them; SMTP_PASS = a Gmail App Password (16 letters,
+  // spaces are ignored). Both empty = emails are off; sign-up and sign-in work as normal.
+  SMTP_USER: z.string().trim().default(''),
+  SMTP_PASS: z.string().default('').transform((v) => v.replace(/\s+/g, '')),
+  SMTP_HOST: z.string().trim().default('smtp.gmail.com'),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  // Sender name shown in the inbox
+  EMAIL_FROM_NAME: z.string().trim().default('Smart Pet Care System'),
+  // Website address used in email links (default: the first CLIENT_URL)
+  APP_URL: z.string().trim().default('').transform((v) => v.replace(/\/+$/, '')),
+  // Time zone for the date/time shown in sign-in alerts
+  APP_TIMEZONE: z.string().trim().default('Asia/Karachi'),
 });
 
 const parsed = schema.safeParse(process.env);
@@ -93,4 +107,5 @@ export const env = {
   CLIENT_ORIGINS: parsed.data.CLIENT_URL.split(',').map((s) => s.trim()).filter(Boolean),
   isProduction: parsed.data.NODE_ENV === 'production',
   GOOGLE_KEY: parsed.data.GOOGLE_MAPS_API_KEY || parsed.data.GOOGLE_PLACES_API_KEY,
+  APP_URL: parsed.data.APP_URL || parsed.data.CLIENT_URL.split(',')[0].trim().replace(/\/+$/, ''),
 };

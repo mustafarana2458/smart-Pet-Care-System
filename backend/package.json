@@ -17,7 +17,8 @@
     "seed:breeds": "node src/seed/run.js breeds",
     "test": "node --test",
     "seed:demo": "node src/seed/demo.js",
-    "map:warm": "node scripts/warm-map-cache.mjs"
+    "map:warm": "node scripts/warm-map-cache.mjs",
+    "email:test": "node scripts/send-test-email.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -30,6 +31,7 @@
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.2",
     "multer": "^2.5.0",
+    "nodemailer": "^10.6.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {

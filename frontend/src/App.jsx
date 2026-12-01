@@ -22,6 +22,7 @@ import BreedProfile   from './pages/BreedProfile'
 import DietPlan       from './pages/DietPlan'
 import VetLocator     from './pages/VetLocator'
 import Settings       from './pages/Settings'
+import VerifyEmail    from './pages/VerifyEmail'
 import AppLayout      from './components/AppLayout'
 import NotFound       from './pages/NotFound'
 
@@ -33,6 +34,8 @@ export default function App() {
         <Routes>
           {/* Public */}
           <Route path="/" element={<LandingPage />} />
+          {/* Link from the verification email: works signed in or not */}
+          <Route path="/verify-email" element={<VerifyEmail />} />
 
           {/* Only for signed-out users */}
           <Route element={<PublicOnlyRoute />}>

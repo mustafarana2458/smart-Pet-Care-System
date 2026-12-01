@@ -50,3 +50,11 @@ export const loginSchema = z.object({
   email,
   password: z.string({ error: 'Password is required.' }).min(1, 'Password is required.'),
 });
+
+/** Email-verification link token (43 base64url characters when issued). */
+export const verifyEmailSchema = z.object({
+  token: z
+    .string({ error: 'The link is missing its code.' })
+    .trim()
+    .regex(/^[A-Za-z0-9_-]{20,200}$/, 'This link is not valid.'),
+});

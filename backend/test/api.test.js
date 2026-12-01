@@ -71,6 +71,10 @@ before(async () => {
     // No Google key in tests (an empty value also stops dotenv loading a real key from .env)
     GOOGLE_MAPS_API_KEY: '',
     GOOGLE_PLACES_API_KEY: '',
+    // Never use the real Gmail account in tests (empty values stop dotenv loading them from .env)
+    SMTP_USER: '',
+    SMTP_PASS: '',
+    APP_URL: 'http://app.test',
     NOMINATIM_URL: 'http://nominatim.test',
     OSRM_URL: 'http://osrm.test',
   });
@@ -122,8 +126,129 @@ describe('auth', () => {
   });
 });
 
-describe('sign-in reliability', () => {
+describe('account emails and sign-in reliability', () => {
+  const CHROME_WIN = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36';
+  let mailer; let User;
+  const sent = [];
+  const fakeGmail = { sendMail: async (msg) => { sent.push(msg); return { messageId: 'x' }; } };
+  const brokenGmail = { sendMail: async () => { const e = new Error('Invalid login'); e.code = 'EAUTH'; throw e; } };
+  const tokenFrom = (msg) => /verify-email\?token=([A-Za-z0-9_-]+)/.exec(msg.text)[1];
+
+  before(async () => {
+    mailer = await import('../src/services/email/mailer.js');
+    ({ User } = await import('../src/models/User.js'));
+  });
+  after(() => mailer.setTestTransport(null));
+
+  test('sign-up sends a welcome email and a 24-hour verification link; the link works once', async () => {
+    mailer.setTestTransport(fakeGmail); sent.length = 0;
+    const a = agentA();
+    const res = await a.post('/api/auth/register').send({ name: 'Ayesha Khan', email: 'verify@test.com', password: 'secret123' });
+    assert.equal(res.status, 201);
+    assert.equal(res.body.user.emailVerified, false);
+    assert.equal(res.body.features.email, true);
+    await mailer.flushEmails();
+
+    assert.deepEqual(sent.map((m) => m.subject), ['Welcome to Smart Pet Care System', 'Confirm your email for Smart Pet Care System']);
+    assert.ok(sent.every((m) => m.to === 'verify@test.com' && m.html.includes('Smart Pet Care System')));
+    const token = tokenFrom(sent[1]);
+    assert.ok(sent[1].text.startsWith('Hi Ayesha'));
+
+    const stored = await User.findOne({ email: 'verify@test.com' }).select('+emailVerifyTokenHash +emailVerifyExpires');
+    assert.notEqual(stored.emailVerifyTokenHash, token, 'only a hash of the token is stored');
+    const hours = (stored.emailVerifyExpires - Date.now()) / 3_600_000;
+    assert.ok(hours > 23.9 && hours <= 24, `expires in ${hours} h`);
+
+    // The link works without being signed in (e.g. opened on a phone)
+    const ok = await request(app).post('/api/auth/verify-email').send({ token });
+    assert.equal(ok.status, 200);
+    assert.equal((await a.get('/api/auth/me')).body.user.emailVerified, true);
+    const again = await request(app).post('/api/auth/verify-email').send({ token });
+    assert.equal(again.status, 400);
+    assert.equal(again.body.code, 'LINK_INVALID');
+    assert.equal((await a.post('/api/auth/verify-email/resend')).body.alreadyVerified, true);
+  });
+
+  test('expired link is refused; resend waits 60 s, then sends a new link that replaces the old one', async () => {
+    mailer.setTestTransport(fakeGmail); sent.length = 0;
+    const a = agentA();
+    await signUp(a, 'expired@test.com');
+    await mailer.flushEmails();
+    const oldToken = tokenFrom(sent.find((m) => m.subject.startsWith('Confirm')));
+
+    await User.updateOne({ email: 'expired@test.com' }, { emailVerifyExpires: new Date(Date.now() - 1000) });
+    const expired = await request(app).post('/api/auth/verify-email').send({ token: oldToken });
+    assert.equal(expired.status, 410);
+    assert.equal(expired.body.code, 'LINK_EXPIRED');
+
+    const tooSoon = await a.post('/api/auth/verify-email/resend');
+    assert.equal(tooSoon.status, 429);
+    assert.equal(tooSoon.body.code, 'TOO_SOON');
+
+    await User.updateOne({ email: 'expired@test.com' }, { emailVerifySentAt: new Date(Date.now() - 61_000) });
+    sent.length = 0;
+    const resent = await a.post('/api/auth/verify-email/resend');
+    assert.equal(resent.status, 200, JSON.stringify(resent.body));
+    const newToken = tokenFrom(sent[0]);
+    assert.equal((await request(app).post('/api/auth/verify-email').send({ token: oldToken })).status, 400);
+    assert.equal((await request(app).post('/api/auth/verify-email').send({ token: newToken })).status, 200);
+  });
+
+  test('every sign-in sends a "new sign-in" alert with date, time and browser/device', async () => {
+    mailer.setTestTransport(fakeGmail);
+    const a = agentA();
+    await signUp(a, 'alert@test.com');
+    await mailer.flushEmails(); sent.length = 0;
+    const res = await a.post('/api/auth/login').set('User-Agent', CHROME_WIN).send({ email: 'alert@test.com', password: 'secret123' });
+    assert.equal(res.status, 200);
+    await mailer.flushEmails();
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].subject, 'New sign-in to your Smart Pet Care System account');
+    assert.match(sent[0].text, /Date: +\w+day, \d{1,2} \w+ \d{4}/);
+    assert.match(sent[0].text, /Time: +\d{1,2}:\d{2} [ap]m \(Pakistan time\)/);
+    assert.match(sent[0].text, /Browser: Chrome 142 on Windows \(computer\)/);
+
+    // A wrong password sends nothing
+    sent.length = 0;
+    await a.post('/api/auth/login').send({ email: 'alert@test.com', password: 'wrong999' });
+    await mailer.flushEmails();
+    assert.equal(sent.length, 0);
+  });
+
+  test('sign-up and sign-in still work when Gmail fails or email is not configured', async () => {
+    mailer.setTestTransport(brokenGmail);
+    const a = agentA();
+    const warn = console.warn; const warnings = []; console.warn = (m) => warnings.push(String(m));
+    try {
+      await signUp(a, 'broken@test.com');
+      assert.equal((await a.post('/api/auth/login').send({ email: 'broken@test.com', password: 'secret123' })).status, 200);
+      await mailer.flushEmails();
+      await User.updateOne({ email: 'broken@test.com' }, { emailVerifySentAt: new Date(0) });
+      const resend = await a.post('/api/auth/verify-email/resend');
+      assert.equal(resend.status, 502);
+      assert.equal(resend.body.code, 'SEND_FAILED');
+    } finally { console.warn = warn; }
+    assert.ok(warnings.length >= 3 && warnings.every((w) => w.startsWith('[email]')), warnings.join('\n'));
+    assert.ok(warnings.some((w) => /App Password/.test(w)));
+
+    mailer.setTestTransport(null); // SMTP_USER/SMTP_PASS are empty in tests: email is off
+    const b = agentA();
+    const res = await b.post('/api/auth/register').send({ name: 'No Mail', email: 'nomail@test.com', password: 'secret123' });
+    assert.equal(res.status, 201);
+    assert.equal(res.body.features.email, false);
+    assert.equal((await b.post('/api/auth/login').send({ email: 'nomail@test.com', password: 'secret123' })).status, 200);
+    assert.equal((await b.post('/api/auth/verify-email/resend')).body.code, 'EMAIL_OFF');
+  });
+
+  test('no email is sent to reserved test domains (demo account)', async () => {
+    mailer.setTestTransport(fakeGmail); sent.length = 0;
+    await signUp(agentA(), 'someone@smartpetcare.test');
+    await mailer.flushEmails();
+    assert.equal(sent.length, 0);
+  });
+
   test('successful sign-ins never use up the login limit; failed attempts still do', async () => {
+    mailer.setTestTransport(fakeGmail);
     const a = agentA();
     await signUp(a, 'limit@test.com');
     process.env.RATE_LIMIT_IN_TESTS = '1';
@@ -140,6 +265,7 @@ describe('sign-in reliability', () => {
       assert.equal((await a.post('/api/auth/login').send({ email: 'limit@test.com', password: 'nope1234' })).status, 429);
     } finally {
       delete process.env.RATE_LIMIT_IN_TESTS;
+      await mailer.flushEmails();
     }
   });
 });
